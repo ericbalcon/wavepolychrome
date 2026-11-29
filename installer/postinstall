@@ -1,0 +1,14 @@
+#!/bin/bash
+# WavePolyChrome postinstall: make macOS pick up the new Audio Unit without touching any cache.
+# Removes old MANUAL copies of WavePolyChrome only (they would shadow the new version).
+# NEVER delete the AU caches: that would force Logic to rescan every plug-in.
+CONSOLE_USER=$(stat -f%Su /dev/console 2>/dev/null)
+if [ -n "$CONSOLE_USER" ] && [ "$CONSOLE_USER" != "root" ]; then
+  USER_HOME=$(dscl . -read "/Users/$CONSOLE_USER" NFSHomeDirectory 2>/dev/null | awk '{print $2}')
+  if [ -n "$USER_HOME" ]; then
+    rm -rf "$USER_HOME/Library/Audio/Plug-Ins/Components/WavePolyChrome.component"
+    rm -rf "$USER_HOME/Library/Audio/Plug-Ins/VST3/WavePolyChrome.vst3"
+  fi
+fi
+killall -9 AudioComponentRegistrar 2>/dev/null || true
+exit 0

@@ -1,0 +1,8 @@
+WavePolyChrome - Polyphonic Combo Synthesizer by Eric Tripper
+
+This installer puts the WavePolyChrome Audio Unit, VST3 and standalone application in the system folders:
+  /Library/Audio/Plug-Ins/Components/WavePolyChrome.component
+  /Library/Audio/Plug-Ins/VST3/WavePolyChrome.vst3
+  /Applications/WavePolyChrome.app
+
+Works on Intel and Apple Silicon Macs, macOS 10.13 or later.

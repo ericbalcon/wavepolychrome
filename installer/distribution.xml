@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>WavePolyChrome __VERSION__</title>
+    <organization>com.trippermusic</organization>
+    <welcome file="welcome.txt" mime-type="text/plain"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="x86_64,arm64"/>
+    <allowed-os-versions>
+        <os-version min="10.13"/>
+    </allowed-os-versions>
+    <domains enable_localSystem="true"/>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="app"/>
+    </choices-outline>
+    <choice id="au" title="WavePolyChrome Audio Unit" description="Installs WavePolyChrome.component in /Library/Audio/Plug-Ins/Components">
+        <pkg-ref id="com.trippermusic.wavepolychrome.au"/>
+    </choice>
+    <choice id="vst3" title="WavePolyChrome VST3" description="Installs WavePolyChrome.vst3 in /Library/Audio/Plug-Ins/VST3">
+        <pkg-ref id="com.trippermusic.wavepolychrome.vst3"/>
+    </choice>
+    <choice id="app" title="WavePolyChrome Standalone" description="Installs WavePolyChrome.app in /Applications">
+        <pkg-ref id="com.trippermusic.wavepolychrome.app"/>
+    </choice>
+    <pkg-ref id="com.trippermusic.wavepolychrome.au" version="__VERSION__">WavePolyChrome-AU.pkg</pkg-ref>
+    <pkg-ref id="com.trippermusic.wavepolychrome.vst3" version="__VERSION__">WavePolyChrome-VST3.pkg</pkg-ref>
+    <pkg-ref id="com.trippermusic.wavepolychrome.app" version="__VERSION__">WavePolyChrome-App.pkg</pkg-ref>
+</installer-gui-script>

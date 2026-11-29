@@ -1,0 +1,213 @@
+name: Build WavePolyChrome
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PLUGIN: WavePolyChrome
+  AU_CODE: Wpch
+  AU_MANU: Trip
+  JUCE_TAG: 8.0.15
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build UI (index.html) and check Catalina WebKit compatibility
+        run: python3 tools/build_ui.py
+
+      - name: Guard - never touch the AU caches
+        run: |
+          if grep -rnE "AudioUnitCache|InfoHelper|audiounits\.cache" --exclude-dir=.git --exclude=build.yml --exclude=CLAUDE.md . ; then
+            echo "::error::A file references the AU caches. Never delete them (bump VERSION instead)."; exit 1; fi
+
+      - name: Configure (universal, macOS 10.13)
+        run: |
+          cmake -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+
+      - name: Build
+        run: cmake --build build --config Release --target WavePolyChrome_All -j 4
+
+      - name: Universal binaries and minimum OS
+        run: |
+          set -e
+          A=build/WavePolyChrome_artefacts/Release
+          for B in "$A/VST3/WavePolyChrome.vst3/Contents/MacOS/WavePolyChrome" "$A/AU/WavePolyChrome.component/Contents/MacOS/WavePolyChrome" "$A/Standalone/WavePolyChrome.app/Contents/MacOS/WavePolyChrome"; do
+            echo "== $B"; lipo -archs "$B"
+            lipo -archs "$B" | grep -q x86_64 || { echo "::error::x86_64 slice missing"; exit 1; }
+            lipo -archs "$B" | grep -q arm64 || { echo "::error::arm64 slice missing"; exit 1; }
+            MINOS=$(otool -arch x86_64 -l "$B" | awk '/LC_BUILD_VERSION/{f=1} f&&/minos/{print $2; exit} /LC_VERSION_MIN_MACOSX/{g=1} g&&/version/{print $2; exit}')
+            echo "x86_64 minimum macOS: $MINOS"
+            python3 -c "import sys; v=[int(x) for x in '$MINOS'.split('.')]; sys.exit(0 if v<=[10,13] else 1)" || { echo "::error::x86_64 minos $MINOS > 10.13"; exit 1; }
+          done
+
+      - name: Ad-hoc codesign
+        run: |
+          set -e
+          A=build/WavePolyChrome_artefacts/Release
+          for B in "$A/VST3/WavePolyChrome.vst3" "$A/AU/WavePolyChrome.component" "$A/Standalone/WavePolyChrome.app"; do
+            codesign --force --deep -s - "$B"
+            codesign --verify --deep --strict --verbose=2 "$B"
+          done
+
+      - name: Build installer (.pkg)
+        run: |
+          set -e
+          VERSION=$(sed -nE 's/^project\(WavePolyChrome VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          A=build/WavePolyChrome_artefacts/Release
+          rm -rf pkg && mkdir -p pkg/au/Library/Audio/Plug-Ins/Components pkg/vst3/Library/Audio/Plug-Ins/VST3 pkg/app/Applications pkg/scripts
+          ditto "$A/AU/WavePolyChrome.component" pkg/au/Library/Audio/Plug-Ins/Components/WavePolyChrome.component
+          ditto "$A/VST3/WavePolyChrome.vst3" pkg/vst3/Library/Audio/Plug-Ins/VST3/WavePolyChrome.vst3
+          ditto "$A/Standalone/WavePolyChrome.app" pkg/app/Applications/WavePolyChrome.app
+          cp installer/postinstall pkg/scripts/postinstall && chmod +x pkg/scripts/postinstall
+          for C in au vst3 app; do
+            pkgbuild --analyze --root pkg/$C pkg/$C.plist
+            N=$(/usr/libexec/PlistBuddy -c "Print" pkg/$C.plist | grep -c "RootRelativeBundlePath" || true)
+            for ((i=0;i<N;i++)); do
+              /usr/libexec/PlistBuddy -c "Delete :$i:BundleIsRelocatable" pkg/$C.plist 2>/dev/null || true
+              /usr/libexec/PlistBuddy -c "Add :$i:BundleIsRelocatable bool false" pkg/$C.plist
+            done
+          done
+          pkgbuild --root pkg/au --component-plist pkg/au.plist --identifier com.trippermusic.wavepolychrome.au --version $VERSION --install-location / --scripts pkg/scripts pkg/WavePolyChrome-AU.pkg
+          pkgbuild --root pkg/vst3 --component-plist pkg/vst3.plist --identifier com.trippermusic.wavepolychrome.vst3 --version $VERSION --install-location / pkg/WavePolyChrome-VST3.pkg
+          pkgbuild --root pkg/app --component-plist pkg/app.plist --identifier com.trippermusic.wavepolychrome.app --version $VERSION --install-location / pkg/WavePolyChrome-App.pkg
+          sed "s/__VERSION__/$VERSION/g" installer/distribution.xml > pkg/distribution.xml
+          productbuild --distribution pkg/distribution.xml --package-path pkg --resources installer/resources "WavePolyChrome-$VERSION-macOS.pkg"
+          ls -la *.pkg
+
+      - name: Install the .pkg and check files
+        run: |
+          set -e
+          sudo installer -pkg "WavePolyChrome-$VERSION-macOS.pkg" -target /
+          ls -la /Library/Audio/Plug-Ins/Components/WavePolyChrome.component/Contents/MacOS/WavePolyChrome
+          ls -la /Library/Audio/Plug-Ins/VST3/WavePolyChrome.vst3/Contents/MacOS/WavePolyChrome
+          ls -la /Applications/WavePolyChrome.app/Contents/MacOS/WavePolyChrome
+
+      - name: auval (arm64 native and x86_64 under Rosetta)
+        run: |
+          set -e
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 3
+          auval -a | grep -i wavepolychrome || true
+          auval -strict -v aumu $AU_CODE $AU_MANU | tail -25
+          auval -strict -v aumu $AU_CODE $AU_MANU > auval-arm64.txt 2>&1 || { tail -60 auval-arm64.txt; exit 1; }
+          grep -q "AU VALIDATION SUCCEEDED" auval-arm64.txt
+          softwareupdate --install-rosetta --agree-to-license >/dev/null 2>&1 || true
+          arch -x86_64 auval -strict -v aumu $AU_CODE $AU_MANU > auval-x86_64.txt 2>&1 || { tail -60 auval-x86_64.txt; exit 1; }
+          grep -q "AU VALIDATION SUCCEEDED" auval-x86_64.txt
+          echo "auval arm64: SUCCEEDED / auval x86_64 (Rosetta): SUCCEEDED"
+
+      - name: pluginval (strictness 5) on VST3 and AU
+        run: |
+          set -e
+          curl -sL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_macOS.zip
+          unzip -q -o pluginval.zip
+          PV=pluginval.app/Contents/MacOS/pluginval
+          $PV --strictness-level 5 --validate /Library/Audio/Plug-Ins/VST3/WavePolyChrome.vst3 --output-dir pv-vst3 || { cat pv-vst3/*.txt 2>/dev/null | tail -80; exit 1; }
+          $PV --strictness-level 5 --validate /Library/Audio/Plug-Ins/Components/WavePolyChrome.component --output-dir pv-au || { cat pv-au/*.txt 2>/dev/null | tail -80; exit 1; }
+          echo "pluginval VST3 + AU strictness 5: SUCCESS"
+
+      - name: Screenshot of the installed standalone + UI error log
+        if: always()
+        run: |
+          open /Applications/WavePolyChrome.app || true
+          sleep 12
+          screencapture -x standalone.png || true
+          osascript -e 'quit app "WavePolyChrome"' || true
+          echo "---- ui-errors.txt ----"
+          cat "$HOME/Documents/TripperMusic/WavePolyChrome/ui-errors.txt" 2>/dev/null || echo "(no UI errors logged)"
+
+      - name: Zip bundles (keeps executable bits)
+        run: |
+          A=build/WavePolyChrome_artefacts/Release
+          ditto -c -k --keepParent "$A/VST3/WavePolyChrome.vst3" WavePolyChrome-$VERSION-macOS-VST3.zip
+          ditto -c -k --keepParent "$A/AU/WavePolyChrome.component" WavePolyChrome-$VERSION-macOS-AU.zip
+          mkdir -p dist && cp "WavePolyChrome-$VERSION-macOS.pkg" docs/WavePolyChrome-Manual.pdf docs/INSTALL.md dist/
+          cd dist && zip -q -r ../WavePolyChrome-$VERSION-macOS.zip . && cd ..
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WavePolyChrome-macOS
+          path: |
+            WavePolyChrome-${{ env.VERSION }}-macOS.zip
+            WavePolyChrome-${{ env.VERSION }}-macOS-VST3.zip
+            WavePolyChrome-${{ env.VERSION }}-macOS-AU.zip
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: WavePolyChrome-macOS-checks
+          path: |
+            standalone.png
+            auval-*.txt
+            pv-vst3
+            pv-au
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WavePolyChrome-${{ env.VERSION }}-macOS.zip
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build UI
+        run: python tools/build_ui.py
+
+      - name: WebView2 SDK (static loader)
+        run: nuget install Microsoft.Web.WebView2 -Version 1.0.1901.177 -OutputDirectory packages
+
+      - name: Configure
+        run: cmake -B build -A x64 -DJUCE_WEBVIEW2_PACKAGE_LOCATION="${{ github.workspace }}\packages"
+
+      - name: Build
+        run: cmake --build build --config Release --target WavePolyChrome_VST3 WavePolyChrome_Standalone --parallel 4
+
+      - name: pluginval (strictness 5) on VST3
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip -DestinationPath pv -Force
+          $p = Start-Process -FilePath .\pv\pluginval.exe -ArgumentList '--strictness-level','5','--validate','build\WavePolyChrome_artefacts\Release\VST3\WavePolyChrome.vst3' -NoNewWindow -Wait -PassThru -RedirectStandardOutput pv.txt -RedirectStandardError pv-err.txt
+          Get-Content pv.txt | Select-Object -Last 40
+          Get-Content pv-err.txt -ErrorAction SilentlyContinue
+          $code = $p.ExitCode
+          Write-Host ("pluginval exit code: {0} (0x{1:X8})" -f $code, $code)
+          if ($code -ne 0) { exit 1 }
+          Write-Host "pluginval Windows VST3 strictness 5: SUCCESS"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path CMakeLists.txt -Pattern 'project\(WavePolyChrome VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse "build\WavePolyChrome_artefacts\Release\VST3\WavePolyChrome.vst3" dist\
+          Copy-Item "build\WavePolyChrome_artefacts\Release\Standalone\WavePolyChrome.exe" dist\
+          Copy-Item docs\WavePolyChrome-Manual.pdf, docs\INSTALL.md dist\
+          Compress-Archive -Path dist\* -DestinationPath "WavePolyChrome-$v-Windows.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WavePolyChrome-Windows
+          path: WavePolyChrome-${{ env.VERSION }}-Windows.zip
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WavePolyChrome-${{ env.VERSION }}-Windows.zip
