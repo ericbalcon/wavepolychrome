@@ -1,0 +1,305 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>WavePolyChrome — User Manual</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}
+*{box-sizing:border-box}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.6pt;line-height:1.5;color:#231c14;margin:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:normal;font-size:27pt;margin:0 0 4mm;color:#2a1a0e;page-break-before:always;border-bottom:3px solid #2a1a0e;padding-bottom:2mm}
+h1 .k{display:inline-block;width:12mm;height:3mm;margin-right:3mm;vertical-align:middle;border-radius:1mm}
+h2{font-size:13.5pt;margin:6mm 0 2mm;color:#2a1a0e;letter-spacing:.02em}
+h3{font-size:11pt;margin:4mm 0 1mm;color:#4a3826}
+p{margin:0 0 2.5mm}
+figure{margin:3mm 0 4mm;page-break-inside:avoid}
+figure img{width:100%;display:block;border-radius:2mm;box-shadow:0 1mm 3mm rgba(0,0,0,.25)}
+figcaption{font-size:8.5pt;color:#6b5a46;margin-top:1.5mm;text-align:center}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9.4pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th{background:#2a1a0e;color:#f3ead6;text-align:left;font-weight:600;padding:1.6mm 2mm;font-size:8.6pt;letter-spacing:.04em}
+td{border-bottom:1px solid #e3d9c6;padding:1.6mm 2mm;vertical-align:top}
+td.rg{font-size:8.8pt;white-space:nowrap}
+td.n{color:#8a7a64;width:8mm;text-align:right}
+.dim{color:#8a7a64}.small{font-size:8.5pt}
+code{font-family:Menlo,Consolas,monospace;font-size:8.6pt;background:#f3ecdf;padding:0 1mm;border-radius:1mm}
+.note{background:#f6efe2;border-left:3px solid #e8762b;padding:2.5mm 3.5mm;margin:3mm 0;page-break-inside:avoid}
+.tip{background:#eef6f4;border-left:3px solid #2fb3a0;padding:2.5mm 3.5mm;margin:3mm 0;page-break-inside:avoid}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-gap:6mm}
+.vt td,.vt th{text-align:center}.vt td:first-child,.vt th:first-child{text-align:left}
+.flow{width:100%;height:auto;margin:2mm 0 4mm}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
+.cover{height:262mm;position:relative;background:linear-gradient(180deg,#3e2011,#2a160b);color:#f3ead6;margin:-16mm -15mm 0;padding:22mm 18mm;page-break-after:always}
+.cover .t{font-family:Georgia,serif;font-style:italic;font-size:52pt;line-height:1}
+.cover .t b{font-weight:normal;color:#f08a3e}
+.cover .s{letter-spacing:.42em;font-size:11pt;color:#cfc4ae;margin-top:4mm}
+.cover img{width:100%;margin-top:22mm;border-radius:3mm;box-shadow:0 3mm 10mm rgba(0,0,0,.7)}
+.cover .stripe{height:3mm;margin-top:10mm;background:linear-gradient(90deg,#e8762b 0 19%,#d43d3d 19% 34%,#e5b236 34% 51%,#8a5cd6 51% 71%,#2fb3a0 71% 84%,#4f86d6 84%)}
+.cover .f{position:absolute;left:18mm;right:18mm;bottom:20mm;font-size:10pt;color:#cfc4ae}
+.cover .f b{color:#f3ead6;font-size:13pt;letter-spacing:.1em}
+.toc{columns:2;column-gap:10mm;font-size:10.5pt}.toc div{margin-bottom:1.5mm}
+</style></head><body>
+
+<div class="cover">
+ <div class="t">WavePoly<b>Chrome</b></div>
+ <div class="s">POLYPHONIC COMBO SYNTHESIZER</div>
+ <div class="stripe"></div>
+ <img src="img/panel.jpg">
+ <div class="f"><b>ERIC TRIPPER</b><br>User manual · version 1.0.0 · VST3 / AU / Standalone · macOS &amp; Windows</div>
+</div>
+
+<h2 style="margin-top:0">Contents</h2>
+<div class="toc">
+<div>1 · Welcome</div><div>2 · Installation</div><div>3 · Quick start</div><div>4 · How it works</div><div>5 · The panel</div>
+<div>6 · Header: presets and output</div><div>7 · Percussive</div><div>8 · Strings</div><div>9 · Ensemble</div><div>10 · Vocal Chorus</div>
+<div>11 · Phaser</div><div>12 · General</div><div>13 · Keyboard, wheels and computer keys</div><div>14 · Presets</div><div>15 · Sound design recipes</div>
+<div>16 · Value tables</div><div>17 · MIDI implementation</div><div>18 · Automation parameters</div><div>19 · Troubleshooting</div><div>20 · Specifications</div>
+</div>
+
+<h1><span class="k" style="background:#e8762b"></span>1 · Welcome</h1>
+<p><b>WavePolyChrome</b> is a polyphonic combo synthesizer modelled on the architecture of the great late-1970s Italian
+combo string machines: big, warm, totally polyphonic keyboards that layered strings, brass, a percussive piano and an
+eerie synthetic choir in one instrument. Those machines are rare, heavy and fragile today; WavePolyChrome recreates
+their way of making sound — not their samples — with a native engine that runs inside your DAW.</p>
+<p>Everything is generated in real time: a master oscillator drives a <b>divide-down</b> generator, exactly like the
+originals, so <b>every key can sound at the same time</b> and the octaves of a note are phase-locked. Four sections
+draw on that generator and can be layered freely:</p>
+<ul>
+<li><b>Percussive</b> — piano, harpsichord, honky-tonk, clavichord, electric and classic guitar, plus a free synth voice.</li>
+<li><b>Strings</b> — the string machine sound: 16', 8' and 4' saws through the fast and slow delay-line ensemble.</li>
+<li><b>Ensemble</b> — brass, reed and accordion (with musette beating), with a resonant VCF that opens on every note.</li>
+<li><b>Vocal Chorus</b> — the famous synthetic choir: three slightly detuned generator sets through formant filters,
+with its own output path that never goes through the phaser.</li>
+</ul>
+<p>A six-stage <b>phaser</b>, the <b>slow delay lines</b> (modulation), <b>double octave</b>, <b>touch</b> (velocity) and
+<b>aftertouch</b>, a pedal-style <b>vibrato</b> and <b>noise</b> routing complete the instrument. 18 factory presets show
+what it can do; your own presets are saved with one click.</p>
+<div class="note">WavePolyChrome is an independent design inspired by the architecture of late-1970s combo string
+machines. It is not affiliated with or endorsed by any instrument manufacturer.</div>
+
+<h1><span class="k" style="background:#d43d3d"></span>2 · Installation</h1>
+<h2>macOS (Intel and Apple Silicon, macOS 10.13 or later)</h2>
+<ol>
+<li>Unzip <code>WavePolyChrome-1.0.0-macOS.zip</code> and open <code>WavePolyChrome-1.0.0-macOS.pkg</code>.
+The installer is not notarised by Apple yet:
+<ul><li>macOS 14 and earlier: right-click the .pkg &gt; <b>Open</b>, then <b>Open</b> again.</li>
+<li>macOS 15 and later: double-click, then <b>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</b>.</li></ul></li>
+<li>The installer puts the Audio Unit in <code>/Library/Audio/Plug-Ins/Components</code>, the VST3 in
+<code>/Library/Audio/Plug-Ins/VST3</code> and the standalone application in <code>/Applications</code>. You can untick any of them.</li>
+<li>Logic Pro: if WavePolyChrome does not appear, open <b>Logic &gt; Settings &gt; Plug-in Manager</b>, select
+WavePolyChrome and click <b>Reset &amp; Rescan Selection</b> (only this plug-in is rescanned).</li>
+</ol>
+<h2>Windows 10 / 11 (64-bit)</h2>
+<ol><li>Unzip <code>WavePolyChrome-1.0.0-Windows.zip</code>.</li>
+<li>Copy the <b>WavePolyChrome.vst3</b> folder to <code>C:\Program Files\Common Files\VST3\</code>.</li>
+<li><code>WavePolyChrome.exe</code> is the standalone version. The interface uses Microsoft Edge WebView2, already present on Windows 10/11.</li></ol>
+<h2>Updating</h2>
+<p>Install the new version over the old one. Your user presets (<code>Documents/TripperMusic/WavePolyChrome/Presets</code>) are kept.</p>
+
+<h1><span class="k" style="background:#e5b236"></span>3 · Quick start</h1>
+<ol>
+<li>Insert WavePolyChrome on an instrument track (or open the standalone app and pick your MIDI keyboard and audio
+device in <b>Options</b>).</li>
+<li>Play: the <b>Init</b> preset is a plain 8' string sound. Click the <b>◀ ▶</b> arrows or the preset display to step
+through the factory presets.</li>
+<li>Switch sections on and off with the small switch in each section's header. Layer the <b>Vocal Chorus</b> over the
+<b>Strings</b> for the classic sound.</li>
+<li>Turn a knob by dragging up/down (hold <b>Shift</b> for fine steps, <b>double-click</b> to reset, or use the mouse wheel).
+Hover a knob to read its value.</li>
+<li>Press a <b>PHASER</b> tab in a section to send it through the phaser, then set the phaser's <b>Speed</b>.</li>
+<li>Click <b>SAVE</b>, type a name and press Enter: your preset appears under <b>USER</b> in the preset list.</li>
+</ol>
+<figure style="width:38%"><img src="img/knob.jpg"><figcaption>Hover a knob to read its value. A light arc on the ring shows live LFO modulation.</figcaption></figure>
+
+<h1><span class="k" style="background:#8a5cd6"></span>4 · How it works</h1>
+<p>On a normal synthesizer each voice has its own oscillator, which limits polyphony. The combo machines worked like
+electronic organs instead: a <b>master oscillator</b> fed a <b>top-octave</b> chip that produced the twelve notes of
+the highest octave, and chains of <b>frequency dividers</b> derived every lower octave from them. All 61 keys are
+always sounding inside the instrument; pressing a key simply opens that key's envelope. WavePolyChrome does the same,
+with alias-free (polyBLEP) waveforms on every divided phase.</p>
+<svg viewBox="0 0 720 330" class="flow"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b5a46"/></marker></defs>
+<g><rect x="10" y="130" width="120" height="60" rx="6" fill="#fffaf0" stroke="#8a7a64" stroke-width="2"/><rect x="10" y="130" width="120" height="5" rx="2" fill="#8a7a64"/><text x="70" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Master oscillator</text><text x="70" y="173" text-anchor="middle" font-size="9.5" fill="#6b5a46">pitch bend · vibrato</text></g>
+<g><rect x="150" y="130" width="110" height="60" rx="6" fill="#fffaf0" stroke="#8a7a64" stroke-width="2"/><rect x="150" y="130" width="110" height="5" rx="2" fill="#8a7a64"/><text x="205" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Divide-down</text><text x="205" y="173" text-anchor="middle" font-size="9.5" fill="#6b5a46">12 notes × 9 octaves</text></g>
+<line x1="130" y1="160" x2="150" y2="160" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="300" y="10" width="140" height="54" rx="6" fill="#fffaf0" stroke="#e8762b" stroke-width="2"/><rect x="300" y="10" width="140" height="5" rx="2" fill="#e8762b"/><text x="370" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">PERCUSSIVE</text><text x="370" y="50" text-anchor="middle" font-size="9.5" fill="#6b5a46">per-key env · filter</text></g>
+<g><rect x="300" y="82" width="140" height="54" rx="6" fill="#fffaf0" stroke="#d43d3d" stroke-width="2"/><rect x="300" y="82" width="140" height="5" rx="2" fill="#d43d3d"/><text x="370" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">STRINGS</text><text x="370" y="122" text-anchor="middle" font-size="9.5" fill="#6b5a46">per-key AR · brilliance</text></g>
+<g><rect x="300" y="154" width="140" height="54" rx="6" fill="#fffaf0" stroke="#e5b236" stroke-width="2"/><rect x="300" y="154" width="140" height="5" rx="2" fill="#e5b236"/><text x="370" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">ENSEMBLE</text><text x="370" y="194" text-anchor="middle" font-size="9.5" fill="#6b5a46">per-key AR · VCF</text></g>
+<g><rect x="300" y="248" width="140" height="60" rx="6" fill="#fffaf0" stroke="#8a5cd6" stroke-width="2"/><rect x="300" y="248" width="140" height="5" rx="2" fill="#8a5cd6"/><text x="370" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">VOCAL CHORUS</text><text x="370" y="291" text-anchor="middle" font-size="9.5" fill="#6b5a46">3 detuned generator sets</text></g>
+<line x1="260" y1="150" x2="300" y2="37" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="260" y1="155" x2="300" y2="109" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="260" y1="165" x2="300" y2="181" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="150" y="248" width="110" height="60" rx="6" fill="#fffaf0" stroke="#8a5cd6" stroke-width="2"/><rect x="150" y="248" width="110" height="5" rx="2" fill="#8a5cd6"/><text x="205" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Osc 1 · 2 · 3</text><text x="205" y="291" text-anchor="middle" font-size="9.5" fill="#6b5a46">choir generators</text></g><line x1="205" y1="190" x2="205" y2="248" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="260" y1="278" x2="300" y2="278" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="470" y="82" width="110" height="54" rx="6" fill="#fffaf0" stroke="#d43d3d" stroke-width="2"/><rect x="470" y="82" width="110" height="5" rx="2" fill="#d43d3d"/><text x="525" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Fast delay lines</text><text x="525" y="122" text-anchor="middle" font-size="9.5" fill="#6b5a46">string ensemble</text></g><line x1="440" y1="109" x2="470" y2="109" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="470" y="10" width="110" height="54" rx="6" fill="#fffaf0" stroke="#e8762b" stroke-width="2"/><rect x="470" y="10" width="110" height="5" rx="2" fill="#e8762b"/><text x="525" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Slow delay lines</text><text x="525" y="50" text-anchor="middle" font-size="9.5" fill="#6b5a46">MODULATION tabs</text></g><line x1="440" y1="30" x2="470" y2="30" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="470" y="154" width="110" height="54" rx="6" fill="#fffaf0" stroke="#2fb3a0" stroke-width="2"/><rect x="470" y="154" width="110" height="5" rx="2" fill="#2fb3a0"/><text x="525" y="179" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Phaser</text><text x="525" y="194" text-anchor="middle" font-size="9.5" fill="#6b5a46">PHASER tabs</text></g><line x1="440" y1="50" x2="470" y2="165" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="525" y1="136" x2="525" y2="154" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="440" y1="181" x2="470" y2="181" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="470" y="248" width="110" height="60" rx="6" fill="#fffaf0" stroke="#8a5cd6" stroke-width="2"/><rect x="470" y="248" width="110" height="5" rx="2" fill="#8a5cd6"/><text x="525" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Choir ensemble</text><text x="525" y="291" text-anchor="middle" font-size="9.5" fill="#6b5a46">own path, not phased</text></g><line x1="440" y1="278" x2="470" y2="278" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+<g><rect x="610" y="130" width="100" height="60" rx="6" fill="#fffaf0" stroke="#4f86d6" stroke-width="2"/><rect x="610" y="130" width="100" height="5" rx="2" fill="#4f86d6"/><text x="660" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2016">Main mixer</text><text x="660" y="173" text-anchor="middle" font-size="9.5" fill="#6b5a46">master volume</text></g>
+<line x1="580" y1="37" x2="610" y2="145" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="580" y1="109" x2="610" y2="152" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="580" y1="181" x2="610" y2="168" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/><line x1="580" y1="278" x2="610" y2="180" stroke="#6b5a46" stroke-width="1.5" marker-end="url(#ah)"/>
+</svg>
+<p>Because all the octaves of a pitch come from one oscillator, the 16', 8' and 4' footages are perfectly phase-locked
+— the source of the smooth, organ-like density of these machines. The pitch bend and the vibrato act on the master
+oscillator, so they bend the whole instrument at once, exactly as on the original.</p>
+<p>The <b>Percussive</b>, <b>Strings</b> and <b>Ensemble</b> sections each have an envelope per key, then a filter shared
+by the section. The Ensemble VCF and the guitar filter of the Percussive section are driven by a shared envelope
+that re-triggers on each new note, like the paraphonic "driver" boards of the original. The <b>Vocal Chorus</b> uses
+<b>three extra generator sets</b> (oscillators 1, 2 and 3), each very slightly detuned and slowly drifting — the beating
+between them is what makes the choir sound like many voices.</p>
+<p>The <b>fast delay lines</b> (string ensemble) and <b>slow delay lines</b> (modulation) are bucket-brigade style
+chorus lines with three taps modulated 120° apart by a slow and a fast LFO. The <b>phaser</b> is a six-stage
+all-pass design with feedback ("Emphasis").</p>
+
+<h1><span class="k" style="background:#2fb3a0"></span>5 · The panel</h1>
+<figure><img src="img/panel.jpg"><figcaption>The WavePolyChrome panel (preset “Full Combo”).</figcaption></figure>
+<p>From left to right: the <b>Percussive</b> (orange), <b>Strings</b> (red), <b>Ensemble</b> (amber) and <b>Vocal Chorus</b>
+(violet) sections, the <b>Phaser</b> (teal) and the <b>General</b> controls (blue). Below: the pitch-bend and vibrato
+wheels and a 61-key keyboard. Each section has a coloured bar and an on/off switch in its header; a section that is
+switched off is dimmed and uses no CPU.</p>
+<h2>Controls</h2>
+<ul>
+<li><b>Knobs</b> — drag up/down; Shift = fine; double-click = default; mouse wheel = small steps. Hover to read the value.
+Knobs that are being modulated by an LFO show the modulation as a moving light arc on their ring
+(phaser Speed, Tremolo, Ensemble and Vibrato Depth).</li>
+<li><b>Push tabs</b> — illuminated buttons. The LED lights in the section's colour when the tab is on. Voice tabs
+(Piano, Brass, Chorus I…) work as a group: only one is on.</li>
+<li><b>Section switch</b> — the small toggle at the right of each section header.</li>
+</ul>
+<p>Every control is automatable from your DAW (see chapter 18) and is saved with your project.</p>
+
+<h1><span class="k" style="background:#4f86d6"></span>6 · Header: presets and output</h1>
+<figure><img src="img/header.jpg"><figcaption>Header: logo, preset display with arrows, SAVE / EXPORT, output meter, MIDI LED.</figcaption></figure>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>◀ ▶</b></td><td>Previous / next preset. Steps through the factory presets, then your user presets.</td><td class="rg"></td></tr><tr><td><b>Preset display</b></td><td>Shows the bank (FACTORY or USER), its position and the preset name. An asterisk (*) means the preset has been edited since it was loaded. Click it to open the preset list.</td><td class="rg"></td></tr><tr><td><b>SAVE</b></td><td>Saves the current sound as a user preset. Type a name in the dialog and press Enter (or OK). If the name already exists you are asked before it is overwritten. While you type, the computer keyboard does not play notes.</td><td class="rg"></td></tr><tr><td><b>EXPORT</b></td><td>Browser version only: downloads the current preset as a <code>.wpchrome</code> file you can share. (Inside the plug-in, user presets are files already — see below.)</td><td class="rg"></td></tr><tr><td><b>Preset list › Import</b></td><td>Browser version: imports <code>.wpchrome</code> files (single presets or banks).</td><td class="rg"></td></tr><tr><td><b>OUTPUT</b></td><td>Output level meter (peak).</td><td class="rg"></td></tr><tr><td><b>MIDI</b></td><td>Lights when MIDI arrives (browser/standalone).</td><td class="rg"></td></tr><tr><td><b>AUDIO ON/OFF</b></td><td>Browser version only: starts or pauses the audio engine.</td><td class="rg"></td></tr></table>
+<figure style="width:62%"><img src="img/presets.jpg"><figcaption>The preset list: FACTORY and USER banks. Click ✕ to delete a user preset (you are asked to confirm).</figcaption></figure>
+<h2>User presets</h2>
+<p>In the plug-in and the standalone application, each user preset is a small file in
+<code>Documents/TripperMusic/WavePolyChrome/Presets/&lt;name&gt;.wpchrome</code>, shared by every copy of the
+plug-in (VST3, AU and standalone). You can copy these files to another computer or send them to a friend. The browser
+version stores its presets in the browser and exports/imports the same file format.</p>
+
+<h1><span class="k" style="background:#e8762b"></span>7 · Percussive</h1>
+<figure style="width:62%"><img src="img/percussive.jpg"><figcaption>The Percussive section.</figcaption></figure>
+<p>Struck and plucked sounds with a percussive envelope on every key (instant attack, then decay). The section has
+six voices and a <b>Free</b> mode in which the filter and decay knobs are absolute settings — the section then works
+as a polyphonic synthesizer.</p>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>Section switch</b></td><td>Turns the Percussive section on or off.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>PIANO</b></td><td>Saw 8' with square 4' and saw 16', warm low-pass. Brightness fades faster than the body, like a struck string.</td><td class="rg"></td></tr><tr><td><b>HARPSI</b></td><td>Square 8' + saw 4' + narrow pulse: bright and nasal, shorter decay.</td><td class="rg"></td></tr><tr><td><b>HONKY</b></td><td>The piano voice doubled through a short, slowly modulated delay: the detuned saloon piano.</td><td class="rg"></td></tr><tr><td><b>CLAVI</b></td><td>Narrow pulse through a resonant filter: the clavichord / clavinet bite.</td><td class="rg"></td></tr><tr><td><b>E.GUITAR</b></td><td>Square + saw through a resonant <b>guitar VCF</b> swept down by an envelope on every note ("wah" pluck).</td><td class="rg"></td></tr><tr><td><b>C.GUITAR</b></td><td>Saw through a soft filter with a gentle sweep: nylon-string pluck.</td><td class="rg"></td></tr><tr><td><b>FREE</b></td><td>Saw 8', square 4', saw 16'. The Decay, Brilliance and Emphasis knobs become absolute values (shown in seconds and Hz).</td><td class="rg"></td></tr><tr><td><b>Volume</b></td><td>Level of the section.</td><td class="rg">0% … 100%<br><span class="dim">default 70%</span></td></tr><tr><td><b>Decay</b></td><td>Decay time of each key. On a voice preset it scales the voice's own decay (±, centre = original); in FREE it is an absolute time.</td><td class="rg">-100% … +100%<br><span class="dim">default +0%</span><br><span class="dim">FREE: 100 ms … 6.40 s</span></td></tr><tr><td><b>Brilliance</b></td><td>Filter cutoff: relative to the voice (±) or absolute in FREE.</td><td class="rg">-100% … +100%<br><span class="dim">default +0%</span><br><span class="dim">FREE: 150 Hz … 19.2 kHz</span></td></tr><tr><td><b>Emphasis</b></td><td>Filter resonance.</td><td class="rg">0% … 100%<br><span class="dim">default 30%</span></td></tr><tr><td><b>Tremolo</b></td><td>Depth of the amplitude tremolo on the section (4.2 Hz, or 6.6 Hz when the phaser is on FAST). The knob ring shows the tremolo moving.</td><td class="rg">0% … 100%<br><span class="dim">default 0%</span></td></tr><tr><td><b>SUSTAIN</b></td><td>Off: a released key is damped quickly. On: released keys keep ringing with the decay time.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>PHASER</b></td><td>Sends the section through the phaser.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>MODUL.</b></td><td>Adds the slow delay lines (chorus) to the section.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr></table>
+<div class="tip"><b>Tip.</b> E.GUITAR with SUSTAIN, a little Tremolo and the phaser on FAST gives the classic
+late-70s funk/disco rhythm guitar. FREE with high Emphasis and a short Decay makes plucky polysynth sounds.</div>
+
+<h1><span class="k" style="background:#d43d3d"></span>8 · Strings</h1>
+<figure style="width:46%"><img src="img/strings.jpg"><figcaption>The Strings section.</figcaption></figure>
+<p>The string machine at the heart of the instrument: sawtooth waves at three footages, an attack/release envelope on
+every key, a brilliance filter and the <b>fast delay lines</b> that turn the plain saws into a lush string ensemble.</p>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>Section switch</b></td><td>Turns the Strings on or off.</td><td class="rg">on / off<br><span class="dim">default on</span></td></tr><tr><td><b>16' · 8' · 4'</b></td><td>Footages (octave below, unison, octave above). Combine them freely; the level is compensated so that three footages are not three times louder.</td><td class="rg">16' off · 8' on · 4' off</td></tr><tr><td><b>Attack</b></td><td>Fade-in time of each key.</td><td class="rg">3 ms … 3.07 s<br><span class="dim">default 17 ms</span></td></tr><tr><td><b>Release</b></td><td>Fade-out time after the key is released.</td><td class="rg">20 ms … 5.12 s<br><span class="dim">default 184 ms</span></td></tr><tr><td><b>Brilliance</b></td><td>Low-pass filter (two stages): dark and distant to bright and cutting. Aftertouch can open it further.</td><td class="rg">300 Hz … 19.2 kHz<br><span class="dim">default 3.6 kHz</span></td></tr><tr><td><b>Volume</b></td><td>Level of the section.</td><td class="rg">0% … 100%<br><span class="dim">default 70%</span></td></tr><tr><td><b>Ensemble</b></td><td>Depth of the fast delay lines: three chorus taps modulated by a 0.63 Hz and a 5.9 Hz LFO, spread across the stereo field. At 0 the strings are dry and mono. The ring shows the ensemble LFO moving.</td><td class="rg">0% … 100%<br><span class="dim">default 60%</span></td></tr><tr><td><b>PHASER</b></td><td>Sends the strings (after the ensemble) through the phaser.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr></table>
+<div class="tip"><b>Tip.</b> 16' + 8' + 4', slow attack, Ensemble at 7–8 and the phaser at a slow speed: the
+quintessential late-70s string pad.</div>
+
+<h1><span class="k" style="background:#e5b236"></span>9 · Ensemble</h1>
+<figure style="width:52%"><img src="img/ensemble.jpg"><figcaption>The Ensemble section.</figcaption></figure>
+<p>Brass, reed and accordion registers. Each key has its own envelope; the section then goes through a resonant VCF
+whose cutoff is opened by a shared envelope at every new note (the brass "blat").</p>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>Section switch</b></td><td>Turns the Ensemble on or off.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>BRASS</b></td><td>Saw 8' + saw 16' with a strong VCF sweep.</td><td class="rg"></td></tr><tr><td><b>REED</b></td><td>Square + narrow pulse 4' with a reed body filter (band-pass around 1.35 kHz).</td><td class="rg"></td></tr><tr><td><b>ACCORDION</b></td><td>Squares at 8' and 4' through an accordion filter, with a fast pitch-modulated double (musette beating).</td><td class="rg"></td></tr><tr><td><b>Attack</b></td><td>Fade-in time of each key, also the attack of the VCF sweep.</td><td class="rg">3 ms … 3.07 s<br><span class="dim">default 12 ms</span></td></tr><tr><td><b>Sustain</b></td><td>Release time after the key is lifted.</td><td class="rg">20 ms … 5.12 s<br><span class="dim">default 139 ms</span></td></tr><tr><td><b>Volume</b></td><td>Level of the section.</td><td class="rg">0% … 100%<br><span class="dim">default 60%</span></td></tr><tr><td><b>Brilliance</b></td><td>VCF cutoff.</td><td class="rg">200 Hz … 18.1 kHz<br><span class="dim">default 2.4 kHz</span></td></tr><tr><td><b>Emphasis</b></td><td>VCF resonance.</td><td class="rg">0% … 100%<br><span class="dim">default 30%</span></td></tr><tr><td><b>PHASER</b></td><td>Sends the section through the phaser.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>MODULATION</b></td><td>Adds the slow delay lines (chorus).</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr></table>
+<p>The <b>NOISE → ENS</b> tab in the General section adds breath noise that follows the keys and the VCF.</p>
+
+<h1><span class="k" style="background:#8a5cd6"></span>10 · Vocal Chorus</h1>
+<figure style="width:60%"><img src="img/vocal_chorus.jpg"><figcaption>The Vocal Chorus section.</figcaption></figure>
+<p>The synthetic choir. Three dedicated generator sets, detuned by a few cents and drifting slowly, are mixed and sent
+through low-pass filters, a bank of three formant filters (the vowel) and a resonant VCF. The choir has its own
+output path: it is never phased, and it gets its own gentle chorus.</p>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>Section switch</b></td><td>Turns the Vocal Chorus on or off.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>CHORUS I</b></td><td>Dark male "oo" vowel.</td><td class="rg"></td></tr><tr><td><b>CHORUS II</b></td><td>Open "aah" vowel — the classic.</td><td class="rg"></td></tr><tr><td><b>CHORUS III</b></td><td>Bright female "eh/ee" vowel.</td><td class="rg"></td></tr><tr><td><b>FREE</b></td><td>A neutral vowel; Cutoff and Resonance become absolute values for the VCF.</td><td class="rg"></td></tr><tr><td><b>16' · 8' · 4'</b></td><td>Footages of the choir (combinable, level-compensated).</td><td class="rg">8' on</td></tr><tr><td><b>DOUBLE</b></td><td>Adds an octave-below layer and widens the detuning: a heavier, bigger choir.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>Attack</b></td><td>Fade-in time of each voice.</td><td class="rg">10 ms … 2.56 s<br><span class="dim">default 70 ms</span></td></tr><tr><td><b>Sustain</b></td><td>Release time.</td><td class="rg">50 ms … 6.40 s<br><span class="dim">default 566 ms</span></td></tr><tr><td><b>Volume</b></td><td>Level of the choir.</td><td class="rg">0% … 100%<br><span class="dim">default 70%</span></td></tr><tr><td><b>Cutoff</b></td><td>VCF cutoff — relative to the vowel on CHORUS I–III, absolute in FREE (200 Hz … 16 kHz).</td><td class="rg">0% … 100%<br><span class="dim">default 60%</span></td></tr><tr><td><b>Resonance</b></td><td>VCF resonance (stronger range in FREE).</td><td class="rg">0% … 100%<br><span class="dim">default 30%</span></td></tr><tr><td><b>Tune</b></td><td>Fine tuning of the choir against the rest of the instrument, as the separate choir pitch trimmer of the original.</td><td class="rg">-50 ct … +50 ct<br><span class="dim">default 0 ct</span></td></tr></table>
+<div class="tip"><b>Tip.</b> CHORUS II with 8' + 4', a slow attack and a little Strings underneath ("Coro
+Celeste"). For a haunting pad, try CHORUS I with DOUBLE and a touch of vibrato.</div>
+
+<h1><span class="k" style="background:#2fb3a0"></span>11 · Phaser</h1>
+<figure style="width:40%"><img src="img/phaser.jpg"><figcaption>The Phaser.</figcaption></figure>
+<p>A six-stage analog-style phase shifter shared by the Percussive, Strings and Ensemble sections (each one is sent with
+its own PHASER tab). The row of LEDs shows the sweep.</p>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>Speed</b></td><td>Sweep rate. The ring shows the sweep position moving.</td><td class="rg">0.05 Hz … 3.20 Hz<br><span class="dim">default 0.17 Hz</span><br><span class="dim">FAST: 0.15 Hz … 9.60 Hz</span></td></tr><tr><td><b>Volume</b></td><td>Phaser intensity: from the dry signal (0) to deep notches (10).</td><td class="rg">0% … 100%<br><span class="dim">default 70%</span></td></tr><tr><td><b>Emphasis</b></td><td>Feedback: sharper, more vocal notches.</td><td class="rg">0% … 100%<br><span class="dim">default 40%</span></td></tr><tr><td><b>FAST / SLOW</b></td><td>Multiplies the speed by 3 and switches the Percussive tremolo to its fast rate.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr></table>
+<p>With <b>NOISE → PHAS</b> (General section) a little noise goes through the phaser: the classic "surf / wind" sweep.</p>
+
+<h1><span class="k" style="background:#4f86d6"></span>12 · General</h1>
+<figure style="width:46%"><img src="img/general.jpg"><figcaption>The General section.</figcaption></figure>
+<table class="ctl"><tr><th style="width:24%">Control</th><th>What it does</th><th style="width:24%">Range · default</th></tr><tr><td><b>DBL OCTAVE</b></td><td>Double Octave: every section also plays one octave lower. The master level is reduced a little to make room.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>TOUCH</b></td><td>Velocity sensitivity on (level follows how hard you play) or off (every note at full level).</td><td class="rg">on / off<br><span class="dim">default on</span></td></tr><tr><td><b>Sensitivity</b></td><td>Touch curve: low = gentle, high = strongly dynamic.</td><td class="rg">0% … 100%<br><span class="dim">default 50%</span></td></tr><tr><td><b>Aftertouch</b></td><td>How much channel aftertouch opens the filters (Brilliance, VCF, Cutoff) of every section.</td><td class="rg">0% … 100%<br><span class="dim">default 40%</span></td></tr><tr><td><b>Vib Rate</b></td><td>Vibrato speed.</td><td class="rg">3.0 Hz … 8.0 Hz<br><span class="dim">default 5.5 Hz</span></td></tr><tr><td><b>Vib Depth</b></td><td>Permanent vibrato depth (up to ±40 cents). The VIBRATO wheel adds to it. The ring shows the vibrato moving.</td><td class="rg">0% … 100%<br><span class="dim">default 0%</span></td></tr><tr><td><b>NOISE → PERC</b></td><td>Adds a short noise "pick" to the percussive keys.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>NOISE → ENS</b></td><td>Adds breath noise to the Ensemble.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>NOISE → PHAS</b></td><td>Feeds noise through the phaser.</td><td class="rg">on / off<br><span class="dim">default off</span></td></tr><tr><td><b>Tune</b></td><td>Master tuning ±100 cents.</td><td class="rg">-100 ct … +100 ct<br><span class="dim">default 0 ct</span></td></tr><tr><td><b>Volume</b></td><td>Master volume.</td><td class="rg">0% … 100%<br><span class="dim">default 75%</span></td></tr></table>
+
+<h1><span class="k" style="background:#8a7a64"></span>13 · Keyboard, wheels and computer keys</h1>
+<figure><img src="img/keyboard.jpg"><figcaption>Bend and vibrato wheels, and the 61-key keyboard (C2 … C7).</figcaption></figure>
+<ul>
+<li><b>Keyboard</b> — click to play; the lower on a key you click, the louder (when TOUCH is on). Drag across keys to
+glide from note to note.</li>
+<li><b>BEND</b> — spring-loaded pitch bend, ±2 semitones, on the whole instrument.</li>
+<li><b>VIBRATO</b> — adds vibrato (same as the mod wheel, MIDI CC 1).</li>
+<li><b>Computer keyboard</b> (standalone and browser): <code>A W S E D F T G Y H U J K O L P</code> play C to D♯ one
+octave and a half; <code>Z</code> / <code>X</code> shift the octave; <code>Space</code> = panic (all notes off).
+Inside a DAW, your host may keep the computer keyboard for itself.</li>
+</ul>
+<p>WavePolyChrome is fully polyphonic: every key can sound at once, just like the original divide-down keyboards.</p>
+
+<h1><span class="k" style="background:#e5b236"></span>14 · Presets</h1>
+<p>Factory presets are level-matched. Load one, then shape it — the asterisk in the display reminds you it has been
+edited. <b>Init</b> is the default sound (a plain 8' string) and a good starting point.</p>
+<table><tr><th></th><th>Preset</th><th>Sections</th><th>Effects</th></tr><tr><td class="n">1</td><td><b>Init</b></td><td>Strings 8'</td><td>—</td></tr><tr><td class="n">2</td><td><b>Polychrome Strings</b></td><td>Strings 16'+8'+4'</td><td>phaser</td></tr><tr><td class="n">3</td><td><b>Coro Celeste</b></td><td>Strings 8' · Chorus: Chorus II</td><td>—</td></tr><tr><td class="n">4</td><td><b>Dark Choir Double</b></td><td>Chorus: Chorus I double</td><td>vibrato</td></tr><tr><td class="n">5</td><td><b>Vox Angelica</b></td><td>Chorus: Chorus III</td><td>vibrato</td></tr><tr><td class="n">6</td><td><b>Ensemble Brass</b></td><td>Ens: Brass</td><td>slow delay lines</td></tr><tr><td class="n">7</td><td><b>Reed Section</b></td><td>Strings 8' · Ens: Reed</td><td>slow delay lines</td></tr><tr><td class="n">8</td><td><b>Musette Accordion</b></td><td>Ens: Accordion</td><td>—</td></tr><tr><td class="n">9</td><td><b>Honky Saloon</b></td><td>Perc: Honky Tonk</td><td>—</td></tr><tr><td class="n">10</td><td><b>Grand Polychrome</b></td><td>Perc: Piano · Strings 8'+4'</td><td>slow delay lines</td></tr><tr><td class="n">11</td><td><b>Clavichord Phase</b></td><td>Perc: Clavichord</td><td>phaser</td></tr><tr><td class="n">12</td><td><b>Harpsichord Court</b></td><td>Perc: Harpsichord</td><td>slow delay lines</td></tr><tr><td class="n">13</td><td><b>Tremolo Guitar</b></td><td>Perc: Electric Guitar</td><td>phaser fast, tremolo</td></tr><tr><td class="n">14</td><td><b>Nylon Strings</b></td><td>Perc: Classic Guitar</td><td>slow delay lines</td></tr><tr><td class="n">15</td><td><b>Surf Phaser Pad</b></td><td>Strings 16'+8' · Ens: Reed</td><td>phaser, noise → phaser</td></tr><tr><td class="n">16</td><td><b>Full Combo</b></td><td>Perc: Piano · Strings 16'+8' · Ens: Brass · Chorus: Chorus II</td><td>phaser</td></tr><tr><td class="n">17</td><td><b>Double Octave Pad</b></td><td>Strings 8'+4' · Chorus: Chorus I</td><td>double octave</td></tr><tr><td class="n">18</td><td><b>Free Perc Synth</b></td><td>Perc: Free</td><td>phaser, slow delay lines</td></tr></table>
+
+<h1><span class="k" style="background:#d43d3d"></span>15 · Sound design recipes</h1>
+<h3>The 1978 string pad</h3><p>Strings 16'+8'+4', Attack 5, Release 6, Brilliance 6, Ensemble 8, PHASER on, phaser
+Speed 2, Volume 6. Play big chords and let them ring.</p>
+<h3>Celestial choir</h3><p>Vocal Chorus: CHORUS II, 8'+4', Attack 5, Sustain 6. Add Strings 8' at Volume 3 and
+Ensemble 7. A little Vib Depth (1) makes it breathe.</p>
+<h3>Disco rhythm guitar</h3><p>Percussive: E.GUITAR, Decay 5, SUSTAIN off, Tremolo 5, PHASER on. Phaser FAST,
+Speed 3, Emphasis 5.</p>
+<h3>Brass stabs</h3><p>Ensemble: BRASS, Attack 3, Sustain 3, Brilliance 5, Emphasis 4, MODULATION on. Play short
+chords; raise Emphasis for more "blat".</p>
+<h3>Surf pad</h3><p>Strings 16'+8' with a slow attack, Ensemble: REED quietly underneath, both on PHASER; NOISE →
+PHAS on; phaser Volume 10, Emphasis 7, Speed 1.</p>
+<h3>Double-octave organ-like bass</h3><p>DBL OCTAVE on, Strings 8'+4' with short attack and release, Brilliance 4,
+Ensemble 3. Play single notes in the lower octaves.</p>
+<h3>Haunted keyboard</h3><p>Percussive FREE, Decay 6, Brilliance 4, Emphasis 7, MODUL. on, plus CHORUS I at a low
+Volume with a slow Attack: the choir blooms behind each struck note.</p>
+
+<h1><span class="k" style="background:#2fb3a0"></span>16 · Value tables</h1>
+<h2>Envelopes</h2>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Strings Attack</b></td><td>3 ms</td><td>17 ms</td><td>96 ms</td><td>543 ms</td><td>3.07 s</td></tr><tr><td><b>Strings Release</b></td><td>20 ms</td><td>80 ms</td><td>320 ms</td><td>1.28 s</td><td>5.12 s</td></tr><tr><td><b>Ensemble Attack</b></td><td>3 ms</td><td>17 ms</td><td>96 ms</td><td>543 ms</td><td>3.07 s</td></tr><tr><td><b>Ensemble Sustain</b></td><td>20 ms</td><td>80 ms</td><td>320 ms</td><td>1.28 s</td><td>5.12 s</td></tr><tr><td><b>Chorus Attack</b></td><td>10 ms</td><td>40 ms</td><td>160 ms</td><td>640 ms</td><td>2.56 s</td></tr><tr><td><b>Chorus Sustain</b></td><td>50 ms</td><td>168 ms</td><td>566 ms</td><td>1.90 s</td><td>6.40 s</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+<h2>Filters</h2>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Strings Brilliance</b></td><td>300 Hz</td><td>849 Hz</td><td>2.4 kHz</td><td>6.8 kHz</td><td>19.2 kHz</td></tr><tr><td><b>Ensemble Brilliance</b></td><td>200 Hz</td><td>617 Hz</td><td>1.9 kHz</td><td>5.9 kHz</td><td>18.1 kHz</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Perc Decay (FREE)</b></td><td>100 ms</td><td>283 ms</td><td>800 ms</td><td>2.26 s</td><td>6.40 s</td></tr><tr><td><b>Perc Brilliance (FREE)</b></td><td>150 Hz</td><td>505 Hz</td><td>1.7 kHz</td><td>5.7 kHz</td><td>19.2 kHz</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+<h2>Modulation and tuning</h2>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Phaser Speed (SLOW)</b></td><td>0.05 Hz</td><td>0.14 Hz</td><td>0.40 Hz</td><td>1.13 Hz</td><td>3.20 Hz</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Phaser Speed (FAST)</b></td><td>0.15 Hz</td><td>0.42 Hz</td><td>1.20 Hz</td><td>3.39 Hz</td><td>9.60 Hz</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+<table class="vt"><tr><th>Knob</th><th>0</th><th>2.5</th><th>5</th><th>7.5</th><th>10</th></tr><tr><td><b>Vibrato Rate</b></td><td>3.0 Hz</td><td>4.3 Hz</td><td>5.5 Hz</td><td>6.8 Hz</td><td>8.0 Hz</td></tr><tr><td><b>Chorus Tune</b></td><td>-50 ct</td><td>-25 ct</td><td>0 ct</td><td>+25 ct</td><td>+50 ct</td></tr><tr><td><b>Master Tune</b></td><td>-100 ct</td><td>-50 ct</td><td>0 ct</td><td>+50 ct</td><td>+100 ct</td></tr></table><p class="dim small">Knob positions 0 … 10 (fully left … fully right).</p>
+
+<h1><span class="k" style="background:#4f86d6"></span>17 · MIDI implementation</h1>
+<table><tr><th>Message</th><th>Function</th></tr>
+<tr><td>Note on / off</td><td>Plays every section, full polyphony; velocity → level (TOUCH on)</td></tr>
+<tr><td>Pitch bend</td><td>±2 semitones, whole instrument (master oscillator)</td></tr>
+<tr><td>CC 1 (mod wheel)</td><td>Vibrato depth (adds to Vib Depth)</td></tr>
+<tr><td>CC 4 / CC 11</td><td>Swell (expression) pedal: overall level</td></tr>
+<tr><td>CC 64</td><td>Sustain pedal: holds the keys</td></tr>
+<tr><td>Channel / poly aftertouch</td><td>Opens the filters of every section (amount: Aftertouch knob)</td></tr>
+<tr><td>CC 120 / 123</td><td>All sound off / all notes off</td></tr>
+</table>
+<p>Every panel control is a plug-in parameter: use your DAW's automation or MIDI learn to control it.</p>
+
+<h1><span class="k" style="background:#8a7a64"></span>18 · Automation parameters</h1>
+<p>The 56 parameters as your DAW shows them. Knob parameters run from 0 to 100 %; see the section chapters
+and the value tables for what each position means.</p>
+<table><tr><th></th><th>ID</th><th>Name</th><th>Range</th><th>Default</th></tr><tr><td class="n">1</td><td><code>perc_on</code></td><td>Perc On</td><td>off / on</td><td>off</td></tr><tr><td class="n">2</td><td><code>perc_preset</code></td><td>Perc Voice</td><td>Piano · Harpsichord · Honky Tonk · Clavichord · Electric Guitar · Classic Guitar · Free</td><td>Piano</td></tr><tr><td class="n">3</td><td><code>perc_vol</code></td><td>Perc Volume</td><td>0 … 100 %</td><td>70 %</td></tr><tr><td class="n">4</td><td><code>perc_decay</code></td><td>Perc Decay</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">5</td><td><code>perc_bril</code></td><td>Perc Brilliance</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">6</td><td><code>perc_emph</code></td><td>Perc Emphasis</td><td>0 … 100 %</td><td>30 %</td></tr><tr><td class="n">7</td><td><code>perc_sus</code></td><td>Perc Sustain</td><td>off / on</td><td>off</td></tr><tr><td class="n">8</td><td><code>perc_trem</code></td><td>Perc Tremolo</td><td>0 … 100 %</td><td>0 %</td></tr><tr><td class="n">9</td><td><code>perc_phase</code></td><td>Perc to Phaser</td><td>off / on</td><td>off</td></tr><tr><td class="n">10</td><td><code>perc_mod</code></td><td>Perc Modulation</td><td>off / on</td><td>off</td></tr><tr><td class="n">11</td><td><code>str_on</code></td><td>Strings On</td><td>off / on</td><td>on</td></tr><tr><td class="n">12</td><td><code>str_16</code></td><td>Strings 16'</td><td>off / on</td><td>off</td></tr><tr><td class="n">13</td><td><code>str_8</code></td><td>Strings 8'</td><td>off / on</td><td>on</td></tr><tr><td class="n">14</td><td><code>str_4</code></td><td>Strings 4'</td><td>off / on</td><td>off</td></tr><tr><td class="n">15</td><td><code>str_vol</code></td><td>Strings Volume</td><td>0 … 100 %</td><td>70 %</td></tr><tr><td class="n">16</td><td><code>str_att</code></td><td>Strings Attack</td><td>0 … 100 %</td><td>25 %</td></tr><tr><td class="n">17</td><td><code>str_rel</code></td><td>Strings Release</td><td>0 … 100 %</td><td>40 %</td></tr><tr><td class="n">18</td><td><code>str_bril</code></td><td>Strings Brilliance</td><td>0 … 100 %</td><td>60 %</td></tr><tr><td class="n">19</td><td><code>str_ens</code></td><td>Strings Ensemble</td><td>0 … 100 %</td><td>60 %</td></tr><tr><td class="n">20</td><td><code>str_phase</code></td><td>Strings to Phaser</td><td>off / on</td><td>off</td></tr><tr><td class="n">21</td><td><code>ens_on</code></td><td>Ensemble On</td><td>off / on</td><td>off</td></tr><tr><td class="n">22</td><td><code>ens_preset</code></td><td>Ensemble Voice</td><td>Brass · Reed · Accordion</td><td>Brass</td></tr><tr><td class="n">23</td><td><code>ens_vol</code></td><td>Ensemble Volume</td><td>0 … 100 %</td><td>60 %</td></tr><tr><td class="n">24</td><td><code>ens_att</code></td><td>Ensemble Attack</td><td>0 … 100 %</td><td>20 %</td></tr><tr><td class="n">25</td><td><code>ens_sus</code></td><td>Ensemble Sustain</td><td>0 … 100 %</td><td>35 %</td></tr><tr><td class="n">26</td><td><code>ens_bril</code></td><td>Ensemble Brilliance</td><td>0 … 100 %</td><td>55 %</td></tr><tr><td class="n">27</td><td><code>ens_emph</code></td><td>Ensemble Emphasis</td><td>0 … 100 %</td><td>30 %</td></tr><tr><td class="n">28</td><td><code>ens_phase</code></td><td>Ensemble to Phaser</td><td>off / on</td><td>off</td></tr><tr><td class="n">29</td><td><code>ens_mod</code></td><td>Ensemble Modulation</td><td>off / on</td><td>off</td></tr><tr><td class="n">30</td><td><code>cho_on</code></td><td>Chorus On</td><td>off / on</td><td>off</td></tr><tr><td class="n">31</td><td><code>cho_preset</code></td><td>Chorus Voice</td><td>Chorus I · Chorus II · Chorus III · Free</td><td>Chorus I</td></tr><tr><td class="n">32</td><td><code>cho_16</code></td><td>Chorus 16'</td><td>off / on</td><td>off</td></tr><tr><td class="n">33</td><td><code>cho_8</code></td><td>Chorus 8'</td><td>off / on</td><td>on</td></tr><tr><td class="n">34</td><td><code>cho_4</code></td><td>Chorus 4'</td><td>off / on</td><td>off</td></tr><tr><td class="n">35</td><td><code>cho_vol</code></td><td>Chorus Volume</td><td>0 … 100 %</td><td>70 %</td></tr><tr><td class="n">36</td><td><code>cho_att</code></td><td>Chorus Attack</td><td>0 … 100 %</td><td>35 %</td></tr><tr><td class="n">37</td><td><code>cho_sus</code></td><td>Chorus Sustain</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">38</td><td><code>cho_cut</code></td><td>Chorus Cutoff</td><td>0 … 100 %</td><td>60 %</td></tr><tr><td class="n">39</td><td><code>cho_res</code></td><td>Chorus Resonance</td><td>0 … 100 %</td><td>30 %</td></tr><tr><td class="n">40</td><td><code>cho_double</code></td><td>Chorus Double</td><td>off / on</td><td>off</td></tr><tr><td class="n">41</td><td><code>cho_tune</code></td><td>Chorus Tune</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">42</td><td><code>ph_vol</code></td><td>Phaser Volume</td><td>0 … 100 %</td><td>70 %</td></tr><tr><td class="n">43</td><td><code>ph_emph</code></td><td>Phaser Emphasis</td><td>0 … 100 %</td><td>40 %</td></tr><tr><td class="n">44</td><td><code>ph_speed</code></td><td>Phaser Speed</td><td>0 … 100 %</td><td>30 %</td></tr><tr><td class="n">45</td><td><code>ph_fast</code></td><td>Phaser Fast</td><td>off / on</td><td>off</td></tr><tr><td class="n">46</td><td><code>g_double</code></td><td>Double Octave</td><td>off / on</td><td>off</td></tr><tr><td class="n">47</td><td><code>g_touch</code></td><td>Touch</td><td>off / on</td><td>on</td></tr><tr><td class="n">48</td><td><code>g_sens</code></td><td>Touch Sensitivity</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">49</td><td><code>g_after</code></td><td>Aftertouch</td><td>0 … 100 %</td><td>40 %</td></tr><tr><td class="n">50</td><td><code>g_vib_rate</code></td><td>Vibrato Rate</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">51</td><td><code>g_vib_depth</code></td><td>Vibrato Depth</td><td>0 … 100 %</td><td>0 %</td></tr><tr><td class="n">52</td><td><code>g_noise_perc</code></td><td>Noise to Perc</td><td>off / on</td><td>off</td></tr><tr><td class="n">53</td><td><code>g_noise_ens</code></td><td>Noise to Ensemble</td><td>off / on</td><td>off</td></tr><tr><td class="n">54</td><td><code>g_noise_ph</code></td><td>Noise to Phaser</td><td>off / on</td><td>off</td></tr><tr><td class="n">55</td><td><code>g_tune</code></td><td>Master Tune</td><td>0 … 100 %</td><td>50 %</td></tr><tr><td class="n">56</td><td><code>g_vol</code></td><td>Master Volume</td><td>0 … 100 %</td><td>75 %</td></tr></table>
+
+<h1><span class="k" style="background:#e8762b"></span>19 · Troubleshooting</h1>
+<ul>
+<li><b>The plug-in does not appear in Logic.</b> Logic &gt; Settings &gt; Plug-in Manager, select WavePolyChrome, Reset &amp;
+Rescan Selection. Make sure an older manual copy is not left in <code>~/Library/Audio/Plug-Ins/Components</code> (the
+installer removes it).</li>
+<li><b>macOS says the installer cannot be opened.</b> Right-click &gt; Open (macOS 14 and earlier), or System Settings &gt;
+Privacy &amp; Security &gt; Open Anyway (macOS 15+).</li>
+<li><b>The window is empty on Windows.</b> Install or repair Microsoft Edge WebView2 Runtime (free, from Microsoft).</li>
+<li><b>A red bar appears at the bottom of the window.</b> It shows an interface error. The message is also written to
+<code>Documents/TripperMusic/WavePolyChrome/ui-errors.txt</code> — please send it with your report.</li>
+<li><b>Stuck notes.</b> Press Space (standalone) or send All Notes Off from your DAW.</li>
+<li><b>No sound in the browser version.</b> Click the page once (browsers only start audio after a click) and check the
+AUDIO ON button.</li>
+</ul>
+
+<h1><span class="k" style="background:#d43d3d"></span>20 · Specifications</h1>
+<table>
+<tr><td><b>Formats</b></td><td>VST3, Audio Unit (macOS), standalone application</td></tr>
+<tr><td><b>Systems</b></td><td>macOS 10.13 or later (Intel and Apple Silicon, universal) · Windows 10/11 64-bit</td></tr>
+<tr><td><b>Polyphony</b></td><td>Full (divide-down: all 128 MIDI notes can sound together)</td></tr>
+<tr><td><b>Sections</b></td><td>Percussive (6 voices + Free), Strings (3 footages), Ensemble (3 voices), Vocal Chorus (3 vowels + Free, Double)</td></tr>
+<tr><td><b>Effects</b></td><td>Fast and slow delay-line ensembles, 6-stage phaser with emphasis, tremolo, choir chorus</td></tr>
+<tr><td><b>Performance</b></td><td>Touch (velocity) with curve, aftertouch, pitch bend, pedal vibrato, swell and sustain pedals, double octave</td></tr>
+<tr><td><b>Presets</b></td><td>18 factory presets, unlimited user presets (shareable files)</td></tr>
+<tr><td><b>Parameters</b></td><td>56, all automatable</td></tr>
+</table>
+<p style="margin-top:10mm">WavePolyChrome © Eric Tripper — <b>erictrippermusic.com</b> · <b>ko-fi.com/trippermusic</b></p>
+</body></html>
