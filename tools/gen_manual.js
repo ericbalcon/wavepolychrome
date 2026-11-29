@@ -102,6 +102,7 @@ ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
 <div class="cover">
  <div class="t">WavePoly<b>Chrome</b></div>
  <div class="s">POLYPHONIC COMBO SYNTHESIZER</div>
+ <div style="margin-top:3mm;font-size:11pt;color:#cfc4ae;font-style:italic">Based on the 1978 Farfisa Polychrome</div>
  <div class="stripe"></div>
  <img src="img/panel.jpg">
  <div class="f"><b>ERIC TRIPPER</b><br>User manual · version ${ver} · VST3 / AU / Standalone · macOS &amp; Windows</div>
@@ -116,10 +117,15 @@ ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1mm}
 </div>
 
 <h1><span class="k" style="background:#e8762b"></span>1 · Welcome</h1>
-<p><b>WavePolyChrome</b> is a polyphonic combo synthesizer modelled on the architecture of the great late-1970s Italian
-combo string machines: big, warm, totally polyphonic keyboards that layered strings, brass, a percussive piano and an
-eerie synthetic choir in one instrument. Those machines are rare, heavy and fragile today; WavePolyChrome recreates
-their way of making sound — not their samples — with a native engine that runs inside your DAW.</p>
+<p><b>WavePolyChrome</b> is a polyphonic combo synthesizer based on the <b>Farfisa Polychrome</b>, the large combo
+string synthesizer built in Italy by Farfisa from 1978. The Polychrome was a big, warm, totally polyphonic keyboard
+that layered strings, brass, a percussive piano and an eerie synthetic choir in one instrument; only a few dozen
+working units are thought to survive today. WavePolyChrome recreates its way of making sound — not its samples —
+with a native engine that runs inside your DAW.</p>
+<p>The engine follows the block diagram of the original's service manual (Farfisa SE 313): a master oscillator and
+top-octave divider generating every key, separate percussion and "soft" envelope boards, the Percussive, Strings,
+Ensemble and Vocal Chorus sections with their filters and drivers, the three oscillators of the choir generator,
+the slow and fast delay lines, the phaser and the main mixer with its separate chorus output.</p>
 <p>Everything is generated in real time: a master oscillator drives a <b>divide-down</b> generator, exactly like the
 originals, so <b>every key can sound at the same time</b> and the octaves of a note are phase-locked. Four sections
 draw on that generator and can be layered freely:</p>
@@ -133,8 +139,10 @@ with its own output path that never goes through the phaser.</li>
 <p>A six-stage <b>phaser</b>, the <b>slow delay lines</b> (modulation), <b>double octave</b>, <b>touch</b> (velocity) and
 <b>aftertouch</b>, a pedal-style <b>vibrato</b> and <b>noise</b> routing complete the instrument. 18 factory presets show
 what it can do; your own presets are saved with one click.</p>
-<div class="note">WavePolyChrome is an independent design inspired by the architecture of late-1970s combo string
-machines. It is not affiliated with or endorsed by any instrument manufacturer.</div>
+<div class="note"><b>About the original.</b> Farfisa and Polychrome are names and trademarks of their respective owners.
+They are used here only to describe the instrument that inspired WavePolyChrome. WavePolyChrome is an independent
+software design by Eric Tripper; it is not affiliated with, endorsed by or sponsored by Farfisa or its owners, and
+it contains no samples or code from the original instrument.</div>
 
 <h1><span class="k" style="background:#d43d3d"></span>2 · Installation</h1>
 <h2>macOS (Intel and Apple Silicon, macOS 10.13 or later)</h2>
@@ -171,7 +179,7 @@ Hover a knob to read its value.</li>
 ${img('knob.jpg', 'Hover a knob to read its value. A light arc on the ring shows live LFO modulation.', '38%')}
 
 <h1><span class="k" style="background:#8a5cd6"></span>4 · How it works</h1>
-<p>On a normal synthesizer each voice has its own oscillator, which limits polyphony. The combo machines worked like
+<p>On a normal synthesizer each voice has its own oscillator, which limits polyphony. The Farfisa Polychrome, like the other combo machines of its time, worked like
 electronic organs instead: a <b>master oscillator</b> fed a <b>top-octave</b> chip that produced the twelve notes of
 the highest octave, and chains of <b>frequency dividers</b> derived every lower octave from them. All 61 keys are
 always sounding inside the instrument; pressing a key simply opens that key's envelope. WavePolyChrome does the same,
@@ -183,7 +191,7 @@ oscillator, so they bend the whole instrument at once, exactly as on the origina
 <p>The <b>Percussive</b>, <b>Strings</b> and <b>Ensemble</b> sections each have an envelope per key, then a filter shared
 by the section. The Ensemble VCF and the guitar filter of the Percussive section are driven by a shared envelope
 that re-triggers on each new note, like the paraphonic "driver" boards of the original. The <b>Vocal Chorus</b> uses
-<b>three extra generator sets</b> (oscillators 1, 2 and 3), each very slightly detuned and slowly drifting — the beating
+<b>three extra generator sets</b> (oscillators 1, 2 and 3, as on the Polychrome's choir board), each very slightly detuned and slowly drifting — the beating
 between them is what makes the choir sound like many voices.</p>
 <p>The <b>fast delay lines</b> (string ensemble) and <b>slow delay lines</b> (modulation) are bucket-brigade style
 chorus lines with three taps modulated 120° apart by a slow and a fast LFO. The <b>phaser</b> is a six-stage
@@ -305,7 +313,7 @@ ${ctl([
   ['Volume', 'Level of the choir.', rng('cho_vol')],
   ['Cutoff', 'VCF cutoff — relative to the vowel on CHORUS I–III, absolute in FREE (200 Hz … 16 kHz).', rng('cho_cut')],
   ['Resonance', 'VCF resonance (stronger range in FREE).', rng('cho_res')],
-  ['Tune', 'Fine tuning of the choir against the rest of the instrument, as the separate choir pitch trimmer of the original.', rng('cho_tune')]
+  ['Tune', 'Fine tuning of the choir against the rest of the instrument, like the separate choir pitch trimmer on the back of the Polychrome.', rng('cho_tune')]
 ])}
 <div class="tip"><b>Tip.</b> CHORUS II with 8' + 4', a slow attack and a little Strings underneath ("Coro
 Celeste"). For a haunting pad, try CHORUS I with DOUBLE and a touch of vibrato.</div>
@@ -417,6 +425,7 @@ AUDIO ON button.</li>
 
 <h1><span class="k" style="background:#d43d3d"></span>20 · Specifications</h1>
 <table>
+<tr><td><b>Based on</b></td><td>Farfisa Polychrome (Italy, 1978) — independent recreation, not affiliated with Farfisa</td></tr>
 <tr><td><b>Formats</b></td><td>VST3, Audio Unit (macOS), standalone application</td></tr>
 <tr><td><b>Systems</b></td><td>macOS 10.13 or later (Intel and Apple Silicon, universal) · Windows 10/11 64-bit</td></tr>
 <tr><td><b>Polyphony</b></td><td>Full (divide-down: all 128 MIDI notes can sound together)</td></tr>

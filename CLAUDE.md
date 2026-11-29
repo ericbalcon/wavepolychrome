@@ -37,6 +37,8 @@ a user sees. (Internal ids `com.trippermusic.*` and the `Documents/TripperMusic/
 
 ## Manual
 - The user manual is **always a PDF**: `docs/WavePolyChrome-Manual.pdf`.
+- Eric wants the manual to name the **Farfisa Polychrome** (1978) as the instrument WavePolyChrome is based on, with
+  the trademark / non-affiliation note (chapter 1, cover line, specifications). The plugin UI itself stays unbranded.
 - Build: `python3 tools/build_ui.py` → `python3 tools/shoot_manual.py` (screenshots) → `node tools/gen_manual.js`
   (writes docs/manual/manual.html; parameter/preset tables generated from template.html) →
   `python3 tools/build_manual.py` (PDF). Never edit manual.html by hand; update gen_manual.js and rebuild.
