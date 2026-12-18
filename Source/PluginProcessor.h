@@ -41,7 +41,7 @@ public:
 
     juce::String getPresetName() const { const juce::ScopedLock sl (textLock); return presetName; }
     void setPresetName (const juce::String& s) { const juce::ScopedLock sl (textLock); presetName = s; }
-    std::atomic<float> uiScale { 0.75f };
+    std::atomic<float> uiScale { 0.0f };   // 0 = auto (largest size that fits the screen)
 
     static juce::File dataFolder();
     static juce::File presetFolder();

@@ -128,7 +128,7 @@ function PolyDSP(sr){
   // spatial width: M/S + a mono-compatible decorrelated side (two allpasses on the mid)
   var spB1=new Float64Array(4096), spB2=new Float64Array(4096), spW=0, spSd=1, spDc=0, spD1=Math.round(331*sr/48000), spD2=Math.round(557*sr/48000);
   var gEnv=0, eEnv=0, gStage=0, eStage=0;
-  var phLfo=0, trLfo=0, vibLfo=0, ensS=0, ensF2=0, slS=0, slF=0, muL=0, honkL=0;
+  var phLfo=0, trLfo=0, vibLfo=0, ensS=0, ensF2=0, slS=0, slF=0, muL=0, honkL=0, choS=1, choF=0; // choS/choF: own phases of the choir ensemble (a scaled copy of ensS jumped at each wrap = click)
   var drift=[0,0,0], driftTg=[0,0,0], driftT=[0,0,0];
   var noiseB=0, aA=0, aB=0, daA=0, daB=0, tremG=1, tremSt=0, honkD=0.012*sr, musD=0.007*sr, honkSt=0, musSt=0;
   var ctlCount=0;
@@ -268,7 +268,7 @@ function PolyDSP(sr){
         if(strOn){ strF.set(D.sCut*atB,0.6); strF2.set(D.sCut*atB*1.3,0.55); }
         if(choirOn) choLP.set(D.cCut*atB,D.cQ);
         if(ensOn&&ep.bp>0) ensBP.set(ep.bpf,2.2);
-        ensStr.ctl(smEn[0],ensS,ensF2,1,1); ensSlow.ctl(1,slS,slF,1,0.6); choEns.ctl(0.9,ensS*0.8+1,ensF2*0.7,1.2,0.6);
+        ensStr.ctl(smEn[0],ensS,ensF2,1,1); ensSlow.ctl(1,slS,slF,1,0.6); choEns.ctl(0.9,choS,choF,1.2,0.6);
         var lf=0.5+0.5*Math.sin(phLfo+phInc*16), lf2=0.5+0.5*Math.sin(phLfo+phInc*16+1.5708);
         var tA=Math.tan(PI*Math.min(0.45*sr,PH_F0*Math.pow(PH_SPAN,lf))/sr), tB=Math.tan(PI*Math.min(0.45*sr,PH_F0*Math.pow(PH_SPAN,lf2))/sr);
         daA=((tA-1)/(tA+1)-aA)/16; daB=((tB-1)/(tB+1)-aB)/16;
@@ -285,7 +285,7 @@ function PolyDSP(sr){
           eqA1=1/(1+eg*(eg+ek)); eqA2=eg*eqA1; eqA3=eg*eqA2; eqM1=ek*(eA*eA-1);
         } else { eqM1=0; eqIc[0]=eqIc[1]=eqIc[2]=eqIc[3]=0; }
         phLfo=(phLfo+phInc*16)%TWO_PI; trLfo=(trLfo+trInc*16)%TWO_PI; vibLfo=(vibLfo+vibInc*16)%TWO_PI;
-        ensS=(ensS+sSlowInc*16)%TWO_PI; ensF2=(ensF2+sFastInc*16)%TWO_PI; slS=(slS+lSlowInc*16)%TWO_PI; slF=(slF+lFastInc*16)%TWO_PI;
+        ensS=(ensS+sSlowInc*16)%TWO_PI; ensF2=(ensF2+sFastInc*16)%TWO_PI; choS=(choS+0.8*sSlowInc*16)%TWO_PI; choF=(choF+0.7*sFastInc*16)%TWO_PI; slS=(slS+lSlowInc*16)%TWO_PI; slF=(slF+lFastInc*16)%TWO_PI;
         muL=(muL+TWO_PI*6.2*16/sr)%TWO_PI; honkL=(honkL+TWO_PI*0.37*16/sr)%TWO_PI;
       }
       // ---- per-sample control: drivers and per-key envelopes for this chunk ----

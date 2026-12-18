@@ -316,7 +316,7 @@ public:
                 if (strOn) { strF.set (D.sCut * atB, 0.6); strF2.set (D.sCut * atB * 1.3, 0.55); }
                 if (choirOn) choLP.set (D.cCut * atB, D.cQ);
                 if (ensOn && ep.bp > 0) ensBP.set (ep.bpf, 2.2);
-                ensStr.ctl (sEns.v, ensS, ensF2, 1, 1); ensSlow.ctl (1, slS, slF, 1, 0.6); choEns.ctl (0.9, ensS * 0.8 + 1, ensF2 * 0.7, 1.2, 0.6);
+                ensStr.ctl (sEns.v, ensS, ensF2, 1, 1); ensSlow.ctl (1, slS, slF, 1, 0.6); choEns.ctl (0.9, choS, choF, 1.2, 0.6);
                 // phaser coefficient, tremolo and modulated delays: target 16 samples ahead, ramped per sample
                 const double lf = 0.5 + 0.5 * std::sin (phLfo + phInc * 16), lf2 = 0.5 + 0.5 * std::sin (phLfo + phInc * 16 + 1.5708);
                 const double tA = std::tan (PI * std::min (0.45 * sr, PH_F0 * std::pow (PH_SPAN, lf)) / sr), tB = std::tan (PI * std::min (0.45 * sr, PH_F0 * std::pow (PH_SPAN, lf2)) / sr);
@@ -340,6 +340,7 @@ public:
                 eqOnBlk = eqMix > 1e-4;
                 phLfo = std::fmod (phLfo + phInc * 16, TWO_PI); trLfo = std::fmod (trLfo + trInc * 16, TWO_PI); vibLfo = std::fmod (vibLfo + vibInc * 16, TWO_PI);
                 ensS = std::fmod (ensS + sSlowInc * 16, TWO_PI); ensF2 = std::fmod (ensF2 + sFastInc * 16, TWO_PI);
+                choS = std::fmod (choS + 0.8 * sSlowInc * 16, TWO_PI); choF = std::fmod (choF + 0.7 * sFastInc * 16, TWO_PI);
                 slS = std::fmod (slS + lSlowInc * 16, TWO_PI); slF = std::fmod (slF + lFastInc * 16, TWO_PI);
                 muL = std::fmod (muL + TWO_PI * 6.2 * 16 / sr, TWO_PI); honkL = std::fmod (honkL + TWO_PI * 0.37 * 16 / sr, TWO_PI);
             }
@@ -711,7 +712,7 @@ private:
     // spatial width: M/S + a mono-compatible decorrelated side (two allpasses on the mid)
     double spB1[4096] {}, spB2[4096] {}, spSd = 1, spDc = 0; int spW = 0, spD1 = 331, spD2 = 557;
     double gEnv = 0, eEnv = 0; int gStage = 0, eStage = 0;
-    double phLfo = 0, trLfo = 0, vibLfo = 0, ensS = 0, ensF2 = 0, slS = 0, slF = 0, muL = 0, honkL = 0;
+    double phLfo = 0, trLfo = 0, vibLfo = 0, ensS = 0, ensF2 = 0, slS = 0, slF = 0, muL = 0, honkL = 0, choS = 1, choF = 0; // own choir-ensemble phases
     double drift[3] {}, driftTg[3] {}, driftT[3] {};
     double noiseB = 0;
     double aA = 0, aB = 0, daA = 0, daB = 0, tremG = 1, tremSt = 0, honkD = 576, musD = 336, honkSt = 0, musSt = 0;

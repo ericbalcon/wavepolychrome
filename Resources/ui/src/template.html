@@ -161,6 +161,8 @@ select.lcdsel option{background:#110c1b;color:#e9d6ff}
 #startOv span{font-size:12px;letter-spacing:.08em;color:#dccbff}
 #toast{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:120;font:12px "SF Mono",Menlo,monospace;letter-spacing:.1em;color:#10061e;background:linear-gradient(180deg,#d8b4ff,#9b5cf2);padding:8px 14px;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.6);text-transform:uppercase;opacity:0;transition:opacity .25s;pointer-events:none}
 
+#sizeMenu{display:none;position:absolute;z-index:60;background:#0c0912;border:1px solid #271c3a;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.8),0 0 18px rgba(170,90,255,.15);padding:4px 0}
+#sizeMenu .it{padding:6px 18px;font:600 12px "Saira Semi Condensed",sans-serif;letter-spacing:.12em;color:#ddd6ee;cursor:pointer}#sizeMenu .it:hover{background:#1d1530}#sizeMenu .it.sel{color:#d7a6ff}#sizeMenu .it.dis{color:#4d4560;cursor:default}
 #fxPage{display:none;position:absolute;left:24px;right:24px;top:140px;bottom:14px;flex-direction:column}
 #fxPage.on{display:flex}
 .fxhead{display:flex;align-items:center;height:40px;padding:0 6px}
@@ -200,7 +202,7 @@ body.fx #row1,body.fx #row2,body.fx #row3{visibility:hidden}
     <div class="brand">
      <h1>WAVEPOLY<b>CHROME</b></h1>
      <div class="sub">Polyphonic combo synthesizer &middot; v<span id="verS">1.1.0</span></div>
-     <div class="pnav"><button class="btn" id="saveP">Save</button><button class="btn" id="expP">Export</button><button class="btn" id="impP">Import</button><button class="btn" id="audioBtn"><i class="lamp"></i>Audio</button><button class="btn" id="fxBtn"><i class="lamp"></i>FX</button></div>
+     <div class="pnav"><button class="btn" id="saveP">Save</button><button class="btn" id="expP">Export</button><button class="btn" id="impP">Import</button><button class="btn" id="audioBtn"><i class="lamp"></i>Audio</button><button class="btn" id="fxBtn"><i class="lamp"></i>FX</button><button class="btn" id="sizeBtn" style="display:none">Size 100%</button></div><div id="sizeMenu"></div>
     </div>
     <div class="lcdwrap">
      <div class="lcd" id="lcd">
@@ -496,12 +498,12 @@ function knob(parent,id,modType,mini){
   var K={id:id,mod:modType,modArc:ma,modDot:md,valArc:va,rot:rot,el:d,lb:lb,
     set:function(){ var v=P[id]; var a=-135+v*270; rot.style.transform='rotate('+a.toFixed(1)+'deg)'; va.setAttribute('d',arcPath(48,-135,a)); val.textContent=FMT[PFMT[id]](v); }};
   knobs[id]=K; ctrls[id]=K; K.set();
-  var dragging=false, sy=0, sv0=0;
-  d.addEventListener('mousedown',function(e){ e.preventDefault(); dragging=true; sy=e.clientY; sv0=P[id]; setP(id,P[id],false,'begin'); document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
-  function mv(e){ if(!dragging) return; var sc=stageScale||1; var dv=(sy-e.clientY)/sc/(e.shiftKey?900:180); setP(id,Math.max(0,Math.min(1,sv0+dv)),true,'drag'); }
+  var dragging=false, sy=0, sx=0, sv0=0;
+  d.addEventListener('mousedown',function(e){ e.preventDefault(); dragging=true; sy=e.clientY; sx=e.clientX; sv0=P[id]; setP(id,P[id],false,'begin'); document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
+  function mv(e){ if(!dragging) return; var sc=stageScale||1; var dv=((sy-e.clientY)+(e.clientX-sx))/sc/(e.shiftKey?900:180); /* up or right = more, down or left = less */ setP(id,Math.max(0,Math.min(1,sv0+dv)),true,'drag'); }
   function up(){ dragging=false; setP(id,P[id],false,'end'); document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
   d.addEventListener('dblclick',function(){ setP(id,DEF[id],true); });
-  d.addEventListener('wheel',function(e){ e.preventDefault(); setP(id,Math.max(0,Math.min(1,P[id]-(e.deltaY>0?1:-1)*(e.shiftKey?.005:.02))),true); },{passive:false});
+  d.addEventListener('wheel',function(e){ e.preventDefault(); var dd=Math.abs(e.deltaX)>Math.abs(e.deltaY)?-e.deltaX:e.deltaY; if(!dd) return; setP(id,Math.max(0,Math.min(1,P[id]-(dd>0?1:-1)*(e.shiftKey?.005:.02))),true); },{passive:false});
   return K;
 }
 function refreshKnobs(){ for(var k in knobs) knobs[k].set(); }
@@ -1002,7 +1004,16 @@ if(PLUGIN){
   hideStart(); $('audioBtn').style.display='none'; $('expP').style.display='none'; $('impP').style.display='none';
   var be=window.__JUCE__.backend;
   var applyVals=function(vals){ if(!vals) return; for(var k in vals) if(DEF.hasOwnProperty(k)) P[k]=+vals[k]; for(var c in ctrls) ctrls[c].set(); drawInfo(); };
-  be.addEventListener('state',function(s){ try{ if(typeof s==='string') s=JSON.parse(s); applyVals(s.values);
+  // plug-in window size (fixed scales, chosen from a menu: no free resizing, stays sharp)
+  var uiSc=1, uiMax=2; $('sizeBtn').style.display=''; $('stage').appendChild($('sizeMenu'));
+  var sizeLbl=function(){ $('sizeBtn').textContent='Size '+Math.round(uiSc*100)+'%'; };
+  $('sizeBtn').addEventListener('click',function(e){ e.stopPropagation(); var m=$('sizeMenu'); if(m.style.display==='block'){ m.style.display='none'; return; }
+    m.innerHTML=''; [0.75,1,1.25,1.5,1.75,2].forEach(function(sc){ var it=el('div','it'+(Math.abs(sc-uiSc)<0.01?' sel':'')+(sc>uiMax+0.001?' dis':''),m); it.textContent=Math.round(sc*100)+'%'+(sc>uiMax+0.001?'  (screen too small)':'');
+      if(sc<=uiMax+0.001) it.addEventListener('click',function(){ uiSc=sc; sizeLbl(); m.style.display='none'; emit({type:'size',scale:sc}); }); });
+    var b=$('sizeBtn').getBoundingClientRect(), st=$('stage').getBoundingClientRect(), k=stageScale||1;
+    m.style.left=((b.left-st.left)/k)+'px'; m.style.top=((b.bottom-st.top)/k+4)+'px'; m.style.display='block'; });
+  document.addEventListener('click',function(){ $('sizeMenu').style.display='none'; });
+  be.addEventListener('state',function(s){ try{ if(typeof s==='string') s=JSON.parse(s); applyVals(s.values); if(s.scale){ uiSc=+s.scale; uiMax=+(s.maxScale||2); sizeLbl(); }
       var nm=String(s.presetName||'Init'); dirty=/ \*$/.test(nm); nm=nm.replace(/ \*$/,''); cur.name=nm; cur.bank='F'; cur.idx=0;
       FACTORY.forEach(function(f,i){ if(f.name===nm) cur.idx=i; }); restored=true; drawPName(); }catch(e){ window.onerror(String(e)); } });
   be.addEventListener('params',function(v){ try{ if(typeof v==='string') v=JSON.parse(v); applyVals(v); }catch(e){} });

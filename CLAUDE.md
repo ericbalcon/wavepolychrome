@@ -71,6 +71,9 @@ a user sees. (Internal ids `com.trippermusic.*` and the `Documents/TripperMusic/
   `structuredClone`, `?.`, `??`; no bare `{ }` block around page code (IIFE); no alert/confirm/prompt;
   focus rings removed. `tools/build_ui.py` refuses the main offenders.
 - Stage scaled from innerWidth/innerHeight, never to 0, refitted every frame. Editor: `setSize()` before `goToURL()`.
+- Editor size: fixed scales 75-200 % of 1600x900 from the SIZE menu (plug-in only, `size {scale}`), saved in `uiScale`;
+  `uiScale` 0 (default) = the largest scale that fits the screen. Canvases are drawn at devicePixelRatio x stageScale
+  so every size stays sharp. Knobs: drag up OR right = more (also horizontal trackpad scroll).
 - Ad-hoc codesign + `codesign --verify --deep --strict`.
 - `.pkg` installer (pkgbuild + productbuild), `BundleIsRelocatable=false` added, min OS 10.13, x86_64+arm64.
 - postinstall: `killall -9 AudioComponentRegistrar` + remove old manual copies of WavePolyChrome only.

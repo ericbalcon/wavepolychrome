@@ -21,28 +21,34 @@ WavePolyChromeEditor::WavePolyChromeEditor (WavePolyChromeProcessor& p) : AudioP
     addAndMakeVisible (*web);
     lastSent.assign ((size_t) NUM_PARAMS, -100000.0f);
 
-    // the stored size, or the largest fixed scale that fits the screen (no free resizing: keeps the UI sharp)
-    float s = proc.uiScale.load();
-    if (auto* d = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())
-    {
-        const auto area = d->userBounds.toNearestInt();
-        const float cand[] = { s, 1.0f, 0.85f, 0.75f, 0.65f, 0.55f };
-        float pick = 0.55f;
-        for (float c : cand)
-            if (baseW * c <= area.getWidth() - 20 && baseH * c <= area.getHeight() - 60) { pick = c; break; }
-        s = pick;
-    }
-    applyScale (s);   // setSize before goToURL
+    // the size chosen in the SIZE menu (saved with the project), else the largest fixed scale that fits the screen.
+    // Fixed scales only (no free resizing); the page is vector + canvases drawn at the real pixel size, so it stays sharp.
+    const float chosen = proc.uiScale.load();
+    applyScale (chosen > 0 ? juce::jmin (chosen, maxFitScale()) : maxFitScale(), false);   // setSize before goToURL
     web->goToURL (juce::WebBrowserComponent::getResourceProviderRoot());
     startTimerHz (30);
 }
 
 WavePolyChromeEditor::~WavePolyChromeEditor() { stopTimer(); }
 
-void WavePolyChromeEditor::applyScale (float s)
+float WavePolyChromeEditor::maxFitScale() const
 {
-    s = juce::jlimit (0.5f, 1.25f, s);
-    proc.uiScale.store (s);
+    float best = 0.5f;
+    if (auto* d = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay())
+    {
+        const auto area = d->userBounds.toNearestInt();
+        for (float c : kScales)
+            if (baseW * c <= area.getWidth() - 20 && baseH * c <= area.getHeight() - 70) best = juce::jmax (best, c);
+    }
+    else best = 1.0f;
+    return best;
+}
+
+void WavePolyChromeEditor::applyScale (float s, bool remember)
+{
+    s = juce::jlimit (0.5f, 2.0f, s);
+    curScale = s;
+    if (remember) proc.uiScale.store (s);
     setSize (juce::roundToInt (baseW * s), juce::roundToInt (baseH * s));
 }
 
@@ -96,7 +102,7 @@ void WavePolyChromeEditor::sendState()
     auto* o = new juce::DynamicObject();
     o->setProperty ("values", currentValues (false));
     o->setProperty ("presetName", proc.getPresetName());
-    o->setProperty ("scale", proc.uiScale.load());
+    o->setProperty ("scale", curScale); o->setProperty ("maxScale", maxFitScale());
     o->setProperty ("version", JucePlugin_VersionString);
     web->emitEventIfBrowserIsVisible ("state", juce::var (o));
 }
@@ -166,7 +172,7 @@ void WavePolyChromeEditor::handleUi (const juce::var& msg)
     if (type == "at") { proc.pushUiEvent ({ WavePolyChromeProcessor::evAftertouch, 0, (float) (double) msg.getProperty ("v", 0.0) }); return; }
     if (type == "bend") { proc.pushUiEvent ({ WavePolyChromeProcessor::evBend, 0, (float) (double) msg.getProperty ("v", 0.0) }); return; }
     if (type == "panic") { proc.pushUiEvent ({ WavePolyChromeProcessor::evPanic, 0, 0.0f }); return; }
-    if (type == "size") { applyScale ((float) (double) msg.getProperty ("scale", 0.75)); return; }
+    if (type == "size") { applyScale (juce::jmin ((float) (double) msg.getProperty ("scale", 1.0), maxFitScale()), true); return; }
     if (type == "log")
     {
         logFile().appendText (juce::Time::getCurrentTime().toString (true, true) + "  " + msg.getProperty ("msg", "").toString() + "\n");

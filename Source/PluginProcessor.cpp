@@ -132,7 +132,7 @@ void WavePolyChromeProcessor::setStateInformation (const void* data, int sizeInB
             auto vt = juce::ValueTree::fromXml (*xml);
             apvts.replaceState (vt);
             setPresetName (vt.getProperty ("presetName", "Init").toString());
-            uiScale.store ((float) (double) vt.getProperty ("uiScale", 0.75));
+            uiScale.store ((float) (double) vt.getProperty ("uiScale", 0.0));
         }
 }
 
