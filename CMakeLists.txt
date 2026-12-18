@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.22)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version" FORCE)
 
 # Bump VERSION at every release: Logic then revalidates only this plugin (never delete the AU caches)
-project(WavePolyChrome VERSION 1.0.0 LANGUAGES C CXX)
+project(WavePolyChrome VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

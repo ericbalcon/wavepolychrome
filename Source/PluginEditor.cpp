@@ -184,5 +184,16 @@ void WavePolyChromeEditor::timerCallback()
     auto* o = new juce::DynamicObject();
     o->setProperty ("pk", proc.engine.uiPeak.exchange (0.0f));
     o->setProperty ("na", proc.engine.uiActive.load());
+    {
+        auto& e = proc.engine;
+        const int n = juce::jmax (1, e.uiN.exchange (0));
+        o->setProperty ("rl", std::sqrt (e.uiSqL.exchange (0.0f) / (float) n));
+        o->setProperty ("rr", std::sqrt (e.uiSqR.exchange (0.0f) / (float) n));
+        o->setProperty ("pl", e.uiPkL.exchange (0.0f));
+        o->setProperty ("pr", e.uiPkR.exchange (0.0f));
+        juce::Array<juce::var> lp; for (auto& ph : e.uiLfoPh) lp.add (ph.load());
+        o->setProperty ("lp", lp);
+        o->setProperty ("ex", e.uiEqX.load()); o->setProperty ("ey", e.uiEqY.load()); o->setProperty ("eu", e.uiEqU.load());
+    }
     web->emitEventIfBrowserIsVisible ("mod", juce::var (o));
 }
