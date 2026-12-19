@@ -57,6 +57,8 @@ button,select,input{font:inherit}
 .vubox canvas+canvas{margin-left:6px}
 #menu{position:absolute;left:-330px;top:104px;width:1360px;max-height:600px;overflow-y:auto;padding:6px 6px 10px;z-index:50;display:none;background:#0c0912;border-radius:6px;box-shadow:0 0 0 1px #000,0 0 0 2px #261b38,0 14px 34px rgba(0,0,0,.85)}
 #menu .cols{display:grid;grid-template-columns:repeat(8,1fr);grid-gap:0 6px}
+#menu .demo-note{margin:10px 4px 2px;padding-top:9px;border-top:1px solid rgba(180,108,255,.22);color:#c9bfe0;font-size:11.5px;line-height:1.5;letter-spacing:.02em}
+#menu .demo-note a{color:#d9b3ff;font-weight:600;text-decoration:none}
 #menu .colm{border-left:1px solid #22192f;padding-left:2px}#menu .colm:first-child{border-left:0}
 #menu .mtop{display:flex;align-items:center;padding:4px 8px 8px;border-bottom:1px solid #22192f;margin-bottom:4px}#menu .mtop .it{display:inline-block}
 #menu .mtop .ttl{flex:1;font-size:10px;letter-spacing:.3em;color:#9a78d6;font-weight:600}
@@ -375,6 +377,11 @@ var FACTORY=[
  pre('Pulsing Ensemble',{ens_on:1,ens_preset:0,ens_att:.3,ens_sus:.4,ens_vol:.7,ens_lfo_dest:5,ens_lfo_rate:.55,ens_lfo_depth:.7,g_vol:0.74,sk_mach:1},'FX & MOTION'),
  pre('Phaser Drift',{str_on:1,str_16:1,str_8:1,str_att:.5,str_rel:.55,str_ens:.6,str_phase:1,ph_vol:.9,ph_emph:.6,ph_lfo_dest:1,ph_lfo_rate:.2,ph_lfo_depth:.8,g_vol:0.82,sk_mach:1},'FX & MOTION')
 ];
+/* website demo (window.WC_DEMO set by tools/build_demo.py): 10 factory presets, no preset saving / export / import; never in the plugin */
+var DEMO=(typeof window!=='undefined')&&!(typeof PLUGIN!=='undefined'&&PLUGIN)&&!!window.WC_DEMO, KOFI='https://ko-fi.com/trippermusic/shop', FULL_N=FACTORY.length;
+var DEMO_PRESETS=['Init','Polychrome Strings','Aah Choir Hall','Choir & Strings','Ensemble Brass','Grand Polychrome','Tremolo Guitar','Surf Phaser Pad','Double Octave Pad','XY Talk Choir'];
+if(DEMO) FACTORY=FACTORY.filter(function(f){ return DEMO_PRESETS.indexOf(f.name)>=0; });
+
 var CATS=['STRINGS','CHOIRS','BRASS & REEDS','KEYS','GUITARS & PLUCKS','PADS & COMBOS','FX & MOTION'];
 // ======================================================================
 // AUDIO (standalone only — in the plugin the native engine makes the sound)
@@ -756,6 +763,7 @@ function dbOpen(cb){
 function lsGet(){ try{ return JSON.parse(localStorage.getItem('wavepolychrome_presets')||'[]'); }catch(e){ return []; } }
 function lsSet(a){ try{ localStorage.setItem('wavepolychrome_presets',JSON.stringify(a)); }catch(e){} }
 function userList(cb){
+  if(DEMO){ userP=[]; cb(userP); return; }
   if(PLUGIN){ cb(userP); return; }
   if(DB){ try{ var out=[]; var tx=DB.transaction('presets','readonly'); var rq=tx.objectStore('presets').openCursor(); rq.onsuccess=function(){ var c=rq.result; if(c){ out.push(c.value); c.continue(); } else { out.sort(function(a,b){return a.name.toLowerCase()<b.name.toLowerCase()?-1:1;}); userP=out; cb(out); } }; rq.onerror=function(){ userP=lsGet(); cb(userP); }; return; }catch(e){} }
   userP=lsGet(); cb(userP);
@@ -783,6 +791,7 @@ $('dlgNo').addEventListener('click',function(){ dlgClose(false); });
 $('dlgIn').addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Enter') dlgClose(true); if(e.key==='Escape') dlgClose(false); });
 $('dlgIn').addEventListener('keyup',function(e){ e.stopPropagation(); });
 function doSave(){
+  if(DEMO){ try{ window.open(KOFI,'_blank','noopener'); }catch(e){} return; }
   dialog('Save preset as',true,cur.bank==='U'?cur.name:(cur.name==='Init'?'My Preset':cur.name+' (user)'),function(ok,name){
     if(!ok) return; name=(name||'').replace(/^\s+|\s+$/g,'').slice(0,32); if(!name) return;
     var exists=userP.some(function(u){return u.name===name;});
@@ -801,6 +810,7 @@ function buildMenu(){
   var cols=el('div','cols',m), colEl={};
   CATS.forEach(function(c){ var cl=el('div','colm',cols); var g=el('div','grp',cl); g.textContent=c; colEl[c]=cl; });
   FACTORY.forEach(function(f,i){ if(!colEl[f.cat]) return; var it=el('div','it'+(cur.bank==='F'&&cur.idx===i?' sel':''),colEl[f.cat]); it.textContent=f.name; it.addEventListener('click',function(){ loadF(i); m.style.display='none'; }); });
+  if(DEMO){ var dn=el('div','demo-note',m); dn.innerHTML='Demo version: '+FACTORY.length+' of the '+FULL_N+' factory presets, saving disabled. The plugin (VST3 \u00b7 AU \u00b7 Standalone) has every preset and unlimited user presets: <a href="'+KOFI+'" target="_blank" rel="noopener">get the full version on Ko-fi</a>'; return; }
   var uc=el('div','colm',cols); var g=el('div','grp',uc); g.textContent='USER';
   if(!userP.length){ var e=el('div','it',uc,'color:#5e4f80;cursor:default'); e.textContent='\u2014 none yet (SAVE) \u2014'; }
   userP.forEach(function(u,i){ var it=el('div','it'+(cur.bank==='U'&&cur.idx===i?' sel':''),uc); it.textContent=u.name; var x=el('span','x',it); x.textContent='✕';
@@ -812,6 +822,9 @@ $('lcd').addEventListener('click',function(e){ e.stopPropagation(); var m=$('men
 document.addEventListener('mousedown',function(e){ var m=$('menu'); if(m.style.display==='block'&&!m.contains(e.target)&&e.target!==$('lcd')&&!$('lcd').contains(e.target)) m.style.display='none'; });
 $('impP').addEventListener('click',function(){ $('fileIn').click(); });
 $('saveP').addEventListener('click',function(){ doSave(); });
+if(DEMO){ (function(){ var sb=$('saveP'); sb.textContent='Full version'; sb.title='Demo: saving is disabled. Get the full plugin on Ko-fi'; $('expP').style.display='none'; $('impP').style.display='none';
+  var sub=document.querySelector('.brand .sub'); if(sub) sub.innerHTML='Polyphonic combo synthesizer &middot; demo';
+  try{ document.title='WavePolyChrome \u00b7 Demo'; }catch(e){} })(); }
 $('expP').addEventListener('click',function(){
   var name=cur.name||'WavePolyChrome'; var data=JSON.stringify({app:'WavePolyChrome',v:1,name:name,p:P},null,1);
   try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download=name.replace(/[^\w\- ]+/g,'_')+'.wpchrome'; document.body.appendChild(a); a.click(); setTimeout(function(){ document.body.removeChild(a); },100); toast('Exported'); }catch(e){ toast('Export failed'); }

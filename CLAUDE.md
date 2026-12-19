@@ -43,6 +43,12 @@ a user sees. (Internal ids `com.trippermusic.*` and the `Documents/TripperMusic/
   (same JSON as the browser export). UI errors: red bar + `Documents/TripperMusic/WavePolyChrome/ui-errors.txt`.
 - Codes: `PLUGIN_MANUFACTURER_CODE Trip`, `PLUGIN_CODE Wpch`, AU type `aumu`. Never change them after release.
 
+## Website demo
+- `python3 tools/build_ui.py && python3 tools/build_demo.py <website>/play/wavepolychrome.html` writes the demo page of
+  erictrippermusic.com (repo ericbalcon/website): the same page with `window.WC_DEMO=true` -> 10 factory presets
+  (`DEMO_PRESETS` in template.html), Save becomes "Full version" (Ko-fi shop), Export / Import hidden, no USER column.
+  `DEMO` is always false in the plug-in (`window.__JUCE__`) and in the node tools. Rebuild the demo after a UI change.
+
 ## Manual
 - The user manual is **always a PDF**: `docs/WavePolyChrome-Manual.pdf`.
 - Eric wants the manual to name the **Farfisa Polychrome** (1978) as the instrument WavePolyChrome is based on, with
