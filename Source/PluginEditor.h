@@ -18,7 +18,10 @@ private:
     void handleUi (const juce::var& msg);
     void sendState();
     void sendPresetList();
-    void applyScale (float s);
+    void applyScale (float s, bool remember);
+    float maxFitScale() const;
+    float curScale = 1.0f;
+    static constexpr float kScales[] = { 0.75f, 1.0f, 1.25f, 1.5f, 1.75f, 2.0f };
     std::optional<juce::WebBrowserComponent::Resource> getResource (const juce::String& url);
     juce::var currentValues (bool onlyChanged);
     juce::RangedAudioParameter* param (const juce::String& id) { return proc.apvts.getParameter (id); }

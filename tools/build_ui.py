@@ -7,7 +7,17 @@ import os, re, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = os.path.join(root, 'Resources', 'ui', 'src')
 rd = lambda f: open(os.path.join(src, f), encoding='utf-8').read()
-t = rd('template.html').replace('/*WORKLET*/', rd('worklet.js'))
+t = rd('template.html').replace('/*WORKLET*/', rd('fx_dsp.js') + '\n' + rd('worklet.js'))
+# embed the OFL fonts (Michroma, Saira Semi Condensed) as base64 @font-face
+import base64
+fd = os.path.join(root, 'Resources', 'ui', 'fonts')
+faces = []
+for fn, fam, wt in [('Michroma-400.woff2', 'Michroma', 400), ('SairaSemiCondensed-500.woff2', 'Saira Semi Condensed', 500),
+                    ('SairaSemiCondensed-600.woff2', 'Saira Semi Condensed', 600), ('SairaSemiCondensed-700.woff2', 'Saira Semi Condensed', 700)]:
+    b64 = base64.b64encode(open(os.path.join(fd, fn), 'rb').read()).decode('ascii')
+    faces.append("@font-face{font-family:'%s';font-weight:%d;font-style:normal;src:url(data:font/woff2;base64,%s) format('woff2')}" % (fam, wt, b64))
+if '<!--FONTS-->' not in t: sys.exit('<!--FONTS--> marker missing')
+t = t.replace('<!--FONTS-->', '<style>' + ''.join(faces) + '</style>')
 # WebKit on macOS Catalina (Intel, 10.15): refuse constructs it does not support
 bad = []
 for pat, why in [(r'color-mix\(', 'color-mix'), (r':has\(', ':has()'), (r'(?<![-\w])inset:', 'inset'), (r'structuredClone', 'structuredClone'),

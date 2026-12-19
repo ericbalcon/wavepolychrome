@@ -12,152 +12,223 @@
   window.addEventListener('unhandledrejection',function(e){ show('Promise: '+(e&&e.reason?e.reason:e)); });
 })();
 </script>
+<!--FONTS-->
 <style>
+/* WavePolyChrome - TripperVoxer family look: graphite plate, walnut cheeks, leather modules, amber LCD,
+   machined black knobs with gold arcs, red analog VU meters (bigger, crisp numerals). */
+:root{--acc:#b46cff;--acc2:#e0b8ff;--ink:#ddd6ee;--ink2:#8c86a3;--ph:#e9d6ff;--lcd:#08060d}
+*{box-sizing:border-box}
 *,*:focus,*:focus-visible,*:active{outline:none!important}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 svg,img{-webkit-user-drag:none}
-html,body{margin:0;height:100%;background:#120d0a;overflow:hidden;font-family:"Futura","Century Gothic","Avenir Next","Trebuchet MS",sans-serif;color:#efe6d2;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#050407;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font-family:"Saira Semi Condensed","Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+button,select,input{font:inherit}
 #wrap{position:absolute;left:0;top:0;width:100%;height:100%}
 #stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
-/* ---------- cabinet ---------- */
-#cab{position:absolute;left:0;top:0;width:1600px;height:900px;border-radius:14px;
-  background:
-   repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0px,rgba(0,0,0,.13) 3px,rgba(255,220,170,.04) 6px,rgba(0,0,0,0) 11px),
-   repeating-linear-gradient(88deg,rgba(60,25,8,.0) 0px,rgba(30,10,2,.25) 21px,rgba(0,0,0,0) 47px),
-   linear-gradient(180deg,#5a311b,#3e2011 55%,#2c160b);
-  box-shadow:inset 0 2px 0 rgba(255,210,160,.25),inset 0 -3px 8px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.8)}
-#panel{position:absolute;left:18px;top:14px;width:1564px;height:556px;border-radius:6px;
-  background:linear-gradient(180deg,#1c1b1d,#121214 60%,#0e0e10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px #000,0 2px 0 rgba(255,220,180,.12)}
-#stripe{position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;
-  background:linear-gradient(90deg,#e8762b 0 19.4%,#d43d3d 19.4% 34%,#e5b236 34% 51.5%,#8a5cd6 51.5% 71.5%,#2fb3a0 71.5% 84%,#4f86d6 84% 100%)}
-/* ---------- header ---------- */
-#head{position:absolute;left:20px;right:20px;top:16px;height:64px}
-#logo{position:absolute;left:4px;top:4px}
-#logo .nm{font-family:"Didot","Bodoni 72","Playfair Display",Georgia,serif;font-style:italic;font-size:40px;letter-spacing:1px;color:#f3ead6;text-shadow:0 1px 0 #000}
-#logo .nm b{font-weight:normal;color:#f3ead6}
-#logo .nm i{font-style:italic;color:#cfc4ae}
-#logo .nm b span{display:inline-block}
-#logo .sub{font-size:10.5px;letter-spacing:4.2px;color:#a89a82;margin-top:-2px;text-transform:uppercase}
-#presetBox{position:absolute;left:520px;top:8px;width:600px;height:48px}
-.lcd{position:absolute;left:44px;top:2px;width:330px;height:44px;border-radius:5px;background:linear-gradient(180deg,#1e1407,#2a1c08);box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08);cursor:pointer;overflow:hidden}
-.lcd .bank{position:absolute;left:10px;top:5px;font-size:9px;letter-spacing:2px;color:#a8701e}
-.lcd .pname{position:absolute;left:10px;top:17px;right:28px;font-family:"Menlo","Consolas",monospace;font-size:18px;color:#ffb347;text-shadow:0 0 8px rgba(255,150,40,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lcd .dd{position:absolute;right:10px;top:15px;color:#a8701e;font-size:12px}
-.hbtn{position:absolute;top:8px;height:32px;min-width:34px;padding:0 10px;border-radius:4px;border:0;cursor:pointer;font:600 10.5px "Futura","Century Gothic","Trebuchet MS",sans-serif;letter-spacing:1.6px;color:#d9cdb5;
-  background:linear-gradient(180deg,#3b3a3e,#232226);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 3px rgba(0,0,0,.7),0 0 0 1px #000}
-.hbtn:active{background:linear-gradient(180deg,#232226,#2e2d31)}
-#menu{position:absolute;left:44px;top:50px;width:330px;max-height:470px;overflow-y:auto;z-index:50;display:none;background:#1b1610;border:1px solid #000;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.8)}
-#menu .grp{font-size:9px;letter-spacing:2.5px;color:#a8701e;padding:8px 12px 4px}
-#menu .it{position:relative;padding:6px 12px;font-family:"Menlo","Consolas",monospace;font-size:13px;color:#e8c58e;cursor:pointer}
-#menu .it:hover{background:#2c2216}
-#menu .it.sel{color:#ffb347}
-#menu .it .x{position:absolute;right:10px;top:5px;color:#8a6a40;padding:0 4px}
+.unit{display:flex;width:1600px;height:900px}
+.cheek{flex:none;width:30px;border-radius:10px 0 0 10px;background:linear-gradient(90deg,#030205,#120d1c 45%,#06040a);box-shadow:inset 2px 0 0 rgba(180,108,255,.35),inset -3px 0 6px rgba(0,0,0,.7),0 0 18px rgba(150,80,255,.12)}
+.cheek.r{border-radius:0 10px 10px 0;background:linear-gradient(270deg,#030205,#120d1c 45%,#06040a);box-shadow:inset -2px 0 0 rgba(180,108,255,.35),inset 3px 0 6px rgba(0,0,0,.7),0 0 18px rgba(150,80,255,.12)}
+.panel{flex:1;min-width:0;overflow:hidden;position:relative;padding:16px 24px 14px;background-color:#0e0c14;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#16131d 0%,#0d0b12 40%,#0a090e 100%);background-blend-mode:overlay,normal;box-shadow:0 0 0 1px #070708,inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 0 rgba(0,0,0,.65)}
+.screw{position:absolute;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d3cfe0,#5f5874 55%,#1d1a26);box-shadow:0 1px 0 rgba(255,255,255,.1),inset 0 0 0 .5px #111}
+.screw::after{content:"";position:absolute;left:2px;right:2px;top:5.5px;height:2px;background:#121019;transform:rotate(35deg)}
+/* ---------- top row ---------- */
+.top{display:flex;height:112px;align-items:stretch}
+.brand{width:380px;position:relative}
+.brand h1{margin:2px 0 0;font-family:Michroma,sans-serif;font-weight:400;font-size:25px;letter-spacing:.05em;color:#e9e3f5;text-shadow:0 1px 0 #000;white-space:nowrap}
+.brand h1 b{font-weight:400;color:var(--acc);text-shadow:0 0 12px rgba(180,108,255,.35),0 1px 0 #000}
+.brand .sub{font-weight:500;font-size:10.5px;letter-spacing:.2em;color:var(--acc);margin-top:7px;text-transform:uppercase}
+.pnav{display:flex;margin-top:14px}.pnav>*+*{margin-left:6px}
+.lcdwrap,.scrwrap{background:linear-gradient(180deg,#24202e,#110f16 60%,#0a090d);border-radius:7px;padding:8px;box-shadow:0 0 0 1px #060607,inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.6),0 5px 10px -3px rgba(0,0,0,.7)}
+.lcdwrap{flex:1;min-width:0;margin:0 20px;position:relative}
+.lcd{position:relative;overflow:hidden;border-radius:4px;height:100%;display:flex;cursor:pointer;background:radial-gradient(120% 140% at 50% 40%,#150f22,var(--lcd));box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #261b38,inset 0 0 30px #000}
+.lcd::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.lcdtxt{flex:1;padding:9px 16px;color:var(--ph);text-shadow:0 0 6px rgba(180,108,255,.6);min-width:0;font-family:"SF Mono",Menlo,Consolas,monospace}
+.pnum{font-size:12px;color:#b48cf0;letter-spacing:.15em}
+.pname{font-size:22px;letter-spacing:.06em;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname i{font-style:normal;font-size:13px;color:#b48cf0;margin-left:10px}
+.line{font-size:12px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{font-size:11px;letter-spacing:.12em;color:#9a78d6;margin-top:2px;white-space:nowrap;overflow:hidden}
+.note{width:170px;border-left:1px solid #2e2242;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"SF Mono",Menlo,Consolas,monospace;color:var(--ph);text-shadow:0 0 10px rgba(180,108,255,.8)}
+.note b{font-size:40px;font-weight:600;line-height:1}
+.note span{font-size:11px;letter-spacing:.14em;color:#b48cf0;margin-top:6px;text-shadow:none}
+.meters{width:452px;display:flex;align-items:center}
+.vubox{flex:1;display:flex;align-items:center;justify-content:center;height:112px;padding:5px;border-radius:7px;background:linear-gradient(180deg,#24202e,#110f16 60%,#0a090d);box-shadow:0 0 0 1px #060607,inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.6),0 5px 10px -3px rgba(0,0,0,.7)}
+.vubox canvas{display:block;width:216px;height:102px;border-radius:4px;box-shadow:0 0 0 1px #000,0 0 0 3px #2b1412}
+.vubox canvas+canvas{margin-left:6px}
+#menu{position:absolute;left:-330px;top:104px;width:1360px;max-height:600px;overflow-y:auto;padding:6px 6px 10px;z-index:50;display:none;background:#0c0912;border-radius:6px;box-shadow:0 0 0 1px #000,0 0 0 2px #261b38,0 14px 34px rgba(0,0,0,.85)}
+#menu .cols{display:grid;grid-template-columns:repeat(8,1fr);grid-gap:0 6px}
+#menu .demo-note{margin:10px 4px 2px;padding-top:9px;border-top:1px solid rgba(180,108,255,.22);color:#c9bfe0;font-size:11.5px;line-height:1.5;letter-spacing:.02em}
+#menu .demo-note a{color:#d9b3ff;font-weight:600;text-decoration:none}
+#menu .colm{border-left:1px solid #22192f;padding-left:2px}#menu .colm:first-child{border-left:0}
+#menu .mtop{display:flex;align-items:center;padding:4px 8px 8px;border-bottom:1px solid #22192f;margin-bottom:4px}#menu .mtop .it{display:inline-block}
+#menu .mtop .ttl{flex:1;font-size:10px;letter-spacing:.3em;color:#9a78d6;font-weight:600}
+#menu .grp{font-size:10px;letter-spacing:.3em;color:#9a78d6;padding:9px 14px 4px;font-weight:600}
+#menu .it{position:relative;padding:5px 10px;font:12px "SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em;color:#dccbff;cursor:pointer}
+#menu .it:hover{background:#24183a}
+#menu .it.sel{color:var(--ph);text-shadow:0 0 6px rgba(180,108,255,.6)}
+#menu .it .x{position:absolute;right:12px;top:5px;color:#7d64b0;padding:0 4px}
 #menu .it .x:hover{color:#ff6a50}
-#status{position:absolute;right:4px;top:6px;width:300px;height:52px}
-#audioBtn{position:absolute;right:0;top:8px}
-#audioBtn.on{color:#9ff0c4}
-#midiLed{position:absolute;right:122px;top:20px;font-size:9px;letter-spacing:2px;color:#8f8573}
-#midiLed i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3a1a14;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
-#midiLed.act i{background:#ff5a3a;box-shadow:0 0 6px #ff5a3a}
-#meter{position:absolute;right:190px;top:18px;width:96px;height:12px;border-radius:2px;background:#0a0a0a;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,255,255,.07);overflow:hidden}
-#meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2fb3a0 0,#2fb3a0 60%,#e5b236 80%,#d43d3d 100%);background-size:96px 12px}
-#meterLbl{position:absolute;right:190px;top:34px;width:96px;font-size:8.5px;letter-spacing:2px;color:#8f8573;text-align:center}
-/* ---------- modules ---------- */
-#mods{position:absolute;left:15px;top:90px;width:1534px;height:452px}
-.mod{position:absolute;top:0;height:452px;border-radius:5px;background:linear-gradient(180deg,#19181b,#141316);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.06)}
-.mhead{position:absolute;left:0;right:0;top:0;height:34px;border-radius:5px 5px 0 0}
-.mhead .bar{position:absolute;left:0;right:0;top:0;height:4px;border-radius:5px 5px 0 0}
-.mhead .ttl{position:absolute;left:14px;top:12px;font-size:12.5px;font-weight:600;letter-spacing:3.6px;color:#efe6d2}
-.mhead .pw{position:absolute;right:10px;top:8px}
-.lbl{position:absolute;font-size:9px;letter-spacing:1.7px;color:#b4a78f;text-align:center;text-transform:uppercase;white-space:nowrap}
-.sect{position:absolute;font-size:8.5px;letter-spacing:2.6px;color:#7d735f;text-transform:uppercase}
-.sect:after{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,0))}
-/* push tabs (illuminated) */
-.tab{position:absolute;height:34px;border-radius:3px;cursor:pointer;
-  background:linear-gradient(180deg,#e9e2d2,#c9bfaa 70%,#b4a98f);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.25),0 2px 2px rgba(0,0,0,.8),0 0 0 1px #000}
-.tab .t{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:9px;font-weight:600;letter-spacing:1.2px;color:#2a241b;white-space:nowrap}
-.tab .led{position:absolute;left:50%;top:5px;width:16px;margin-left:-8px;height:5px;border-radius:2px;background:#5b4a3a;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
-.tab.on{background:linear-gradient(180deg,#d9d1c0,#b8ae97 70%,#a39880);box-shadow:inset 0 2px 3px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.8),0 0 0 1px #000;transform:translateY(1px)}
-.tab.on .led{background:var(--c);box-shadow:0 0 7px var(--c),0 0 2px var(--c)}
-.tab.dark{background:linear-gradient(180deg,#3b3a3e,#232226);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 2px rgba(0,0,0,.8),0 0 0 1px #000}
-.tab.dark .t{color:#d9cdb5}
-.tab.dark.on{background:linear-gradient(180deg,#26252a,#2f2e33)}
-.pwr{position:absolute;width:44px;height:20px;border-radius:10px;cursor:pointer;background:#0b0b0c;box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.08)}
-.pwr i{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#bdb5a5,#7d766a);box-shadow:0 1px 2px #000;transition:left .12s}
-.pwr.on{background:var(--c);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),0 0 8px var(--c)}
-.pwr.on i{left:27px;background:linear-gradient(180deg,#fff,#d8d0c0)}
-/* knobs */
-.knob{position:absolute;cursor:ns-resize}
-.knob svg{display:block;overflow:visible}
-.kval{position:absolute;left:-20px;right:-20px;text-align:center;font-family:"Menlo","Consolas",monospace;font-size:10px;color:#ffb347;opacity:0;transition:opacity .15s;pointer-events:none}
-.knob.show .kval{opacity:1}
-/* sweep LEDs */
-.sweep{position:absolute;height:8px}
-.sweep i{position:absolute;top:0;width:8px;height:8px;border-radius:50%;background:#123b35}
-/* ---------- keyboard area ---------- */
-#kbArea{position:absolute;left:18px;top:582px;width:1564px;height:300px;border-radius:6px;background:linear-gradient(180deg,#0f0f11,#18171a);box-shadow:inset 0 2px 6px rgba(0,0,0,.9)}
-#wheels{position:absolute;left:10px;top:20px;width:132px;height:262px;border-radius:5px;background:linear-gradient(180deg,#1d1c20,#141317);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
-.wheel{position:absolute;top:44px;width:36px;height:170px;border-radius:5px;background:#070708;box-shadow:inset 0 2px 5px #000;cursor:ns-resize;overflow:hidden}
-.wheel .w{position:absolute;left:4px;right:4px;top:0;height:170px;border-radius:4px;background:repeating-linear-gradient(180deg,#2c2b2f 0,#2c2b2f 5px,#1a191c 5px,#1a191c 8px)}
-.wheel .m{position:absolute;left:4px;right:4px;height:6px;border-radius:2px;background:#e8762b;box-shadow:0 0 6px rgba(232,118,43,.7)}
-#keys{position:absolute;left:152px;top:12px;width:1402px;height:278px}
-.wk{position:absolute;top:0;height:270px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#e8e2d4,#fbf8f0 18%,#f3eee3 90%,#d9d1c0);box-shadow:inset 0 -6px 0 #cfc6b2,inset -1px 0 0 rgba(0,0,0,.2),0 2px 2px rgba(0,0,0,.6);cursor:pointer}
-.wk.dn{background:linear-gradient(180deg,#d5ccba,#ece5d7 30%,#e3dccd);box-shadow:inset 0 -2px 0 #cfc6b2,inset -1px 0 0 rgba(0,0,0,.25),inset 0 0 0 2px rgba(232,118,43,.55)}
-.bk{position:absolute;top:0;height:166px;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#0b0b0c,#232226 85%,#141316);box-shadow:inset 0 -5px 0 #050505,inset 1px 0 0 rgba(255,255,255,.08),0 3px 3px rgba(0,0,0,.7);z-index:2;cursor:pointer}
-.bk.dn{background:linear-gradient(180deg,#0b0b0c,#2c2b2f 90%,#1d1c20);box-shadow:inset 0 -2px 0 #050505,inset 0 0 0 2px rgba(232,118,43,.6)}
-#hint{position:absolute;left:152px;top:-2px;font-size:8.5px;letter-spacing:2px;color:#6f6656}
+/* ---------- buttons, lamps, selects ---------- */
+.btn{-webkit-appearance:none;appearance:none;border:none;cursor:pointer;white-space:nowrap;font-size:10.5px;padding:7px 11px;border-radius:5px;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;color:#e3ddf2;text-shadow:0 -1px 0 #000;font-weight:600;letter-spacing:.14em;background:linear-gradient(180deg,#363044 0%,#241f2e 45%,#18151f 100%);box-shadow:0 0 0 1px #08090a,inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 6px -1px rgba(0,0,0,.7)}
+.btn:hover{background:linear-gradient(180deg,#3a3448 0%,#262130 45%,#1b1823 100%)}
+.btn:active,.btn.on{transform:translateY(1px);color:#fff;background:linear-gradient(180deg,#16131d,#1e1a27);box-shadow:0 0 0 1px #08090a,inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06)}
+.btn.gold{color:#10061e;text-shadow:0 1px 0 rgba(240,225,255,.4);background:linear-gradient(180deg,#d8b4ff,#9b5cf2 55%,#6930c8);box-shadow:0 0 0 1px #07040c,inset 0 1px 0 rgba(240,228,255,.6),inset 0 -2px 0 rgba(0,0,0,.3),0 3px 6px -1px rgba(0,0,0,.7)}
+.btn.xs{padding:4px 8px;font-size:9px;letter-spacing:.15em}
+.btn.tg{width:100%;justify-content:flex-start;padding:6px 9px;font-size:9.5px;letter-spacing:.13em}
+.lamp{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;flex:none;background:radial-gradient(circle at 40% 35%,#3a1418,#120508);box-shadow:inset 0 1px 2px #000}
+.lit>.lamp,.on>.lamp{background:radial-gradient(circle at 40% 35%,#fff,#ff4a55 40%,#b0101e);box-shadow:0 0 9px 2px rgba(255,40,55,.8)}
+select.lcdsel{-webkit-appearance:none;appearance:none;background:#09070e;color:var(--ph);border:0;border-radius:4px;padding:6px 10px;font:11px "SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;box-shadow:inset 0 1px 3px #000,0 0 0 1px #271c3a,0 1px 0 rgba(255,255,255,.06);text-shadow:0 0 5px rgba(180,108,255,.45);cursor:pointer;width:100%;text-transform:uppercase}
+select.lcdsel option{background:#110c1b;color:#e9d6ff}
+/* ---------- module groups (leather) ---------- */
+.row{display:flex;margin-top:12px;height:240px;align-items:stretch}.row>*+*{margin-left:10px}
+.group{position:relative;padding:32px 10px 8px;border-radius:7px;display:flex;justify-content:center;align-items:center;background-color:#110f17;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(180deg,#2c2e32 0%,#100e15 55%,#1b1c1f 100%);background-size:256px 256px,auto;background-blend-mode:overlay,normal;box-shadow:inset 0 0 0 1px rgba(180,108,255,.5),0 0 22px rgba(170,90,255,.18),0 4px 8px -2px rgba(0,0,0,.6);transition:opacity .2s}
+.group::before,.group::after{content:"";position:absolute;top:6px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9b5ad,#5c5954 55%,#24221f)}
+.group::before{left:6px}.group::after{right:6px}
+.gl{position:absolute;top:6px;left:20px;font-size:11px;font-weight:600;letter-spacing:.3em;color:var(--acc);text-shadow:0 -1px 0 rgba(0,0,0,.9);white-space:nowrap}
+.tpow{position:absolute;top:3px;padding:3px 8px;font-size:9px}
+.group{flex-direction:column;align-items:stretch;padding:30px 10px 8px}
+.gmain{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.group.off .kn-row,.group.off .lfo{filter:saturate(.25) brightness(.72)}
+.lfo{display:flex;align-items:center;height:38px;margin-top:6px;padding:0 8px;border-radius:5px;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 3px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.05)}
+.lfo>*+*{margin-left:9px}
+.jack{display:flex;align-items:center;cursor:grab;flex:none}
+.jack .sk{position:relative;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d3cfe0,#5f5874 55%,#1d1a26);box-shadow:0 2px 3px rgba(0,0,0,.6),inset 0 0 0 1px #111}
+.jack .sk::after{content:"";position:absolute;left:7px;top:7px;width:10px;height:10px;border-radius:50%;background:#050505;box-shadow:inset 0 1px 2px #000}
+.jack .lv{position:absolute;left:9px;top:9px;width:6px;height:6px;border-radius:50%;z-index:2;background:#ff3b4a;opacity:.15}
+.jack b{font-size:10px;letter-spacing:.22em;font-weight:700;color:var(--acc);margin-left:7px}
+.jack:active{cursor:grabbing}
+.mk{display:flex;align-items:center;flex:none}
+.mk .knob{width:30px;height:30px}
+.mk .knob .ind{width:2px;margin-left:-1px;height:30%}
+.mk .t{display:flex;flex-direction:column;margin-left:6px}
+.mk label{font-size:8.5px;letter-spacing:.16em;font-weight:600;color:#cfc6e6;text-transform:uppercase}
+.mk .val{font:600 9.5px "SF Mono",Menlo,Consolas,monospace;color:#c3a6f2;margin-top:1px;white-space:nowrap;width:46px}
+.ltg{flex:1 1 0;width:0;min-width:0;height:24px;line-height:24px;border-radius:4px;padding:0 9px;background:#09070e;box-shadow:inset 0 1px 3px #000,0 0 0 1px #271c3a;font:600 9.5px "SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;color:#7c6a9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.ltg.set{color:var(--ph);text-shadow:0 0 5px rgba(180,108,255,.45);cursor:pointer}
+.ltg.set:hover{color:#ff8a6a}
+.knob.lt::before{content:"LFO";position:absolute;right:-12px;top:-6px;z-index:3;font:700 7px "Saira Semi Condensed",sans-serif;letter-spacing:.1em;color:#10061e;background:var(--acc);padding:1px 3px;border-radius:2px;box-shadow:0 0 6px rgba(180,108,255,.7)}
+.knob.drop{box-shadow:0 0 0 3px rgba(180,108,255,.9),0 0 18px rgba(180,108,255,.8)}
+.knob.nodrop{box-shadow:0 0 0 3px rgba(255,60,40,.7)}
+#cable{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;z-index:80;display:none}
+.group.off .val{opacity:.55}
+.sel{display:flex;flex-direction:column;min-width:132px;flex:none;margin:0 10px 0 2px;align-self:center}.sel>*+*{margin-top:6px}
+.sel label{font-size:9px;letter-spacing:.2em;font-weight:600;color:var(--ink2);text-transform:uppercase;display:flex;flex-direction:column}.sel label>select{margin-top:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;grid-gap:6px 6px}
+.g3{display:grid;grid-template-columns:auto auto auto;grid-gap:6px 6px}
+.g2 .btn.tg,.g3 .btn.tg{justify-content:center;padding:6px 4px}
+.kn-row{display:flex;align-items:flex-start}
+.kw{display:flex;flex-direction:column;align-items:center;width:62px}
+.gcomp .kw{width:54px}.gcomp .btn{padding-left:6px;padding-right:6px}.gcomp .kw label{font-size:9px}.gcomp .kw label{letter-spacing:.06em}
+.kw label{font-size:9.5px;letter-spacing:.12em;margin-bottom:4px;text-transform:uppercase;white-space:nowrap;font-weight:600;color:#cfc6e6}
+.kw .val{font:600 10px "SF Mono",Menlo,Consolas,monospace;color:#c3a6f2;margin-top:3px;height:12px;white-space:nowrap}
+.knob{position:relative;width:54px;height:54px;cursor:ns-resize;border-radius:50%}
+.knob svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}
+.tr{stroke:rgba(0,0,0,.55);stroke-width:5;fill:none;stroke-linecap:round}
+.va{stroke:var(--acc);stroke-width:3.2;fill:none;stroke-linecap:round}
+.ma{stroke:#f4eaff;stroke-width:3.4;fill:none;stroke-linecap:round;opacity:.95}
+.md{fill:#f7f0ff}
+.knob .base{position:absolute;top:12%;right:12%;bottom:12%;left:12%;border-radius:50%;background:#0c0d0f;box-shadow:0 6px 10px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.6)}
+.knob .rot{position:absolute;top:12%;right:12%;bottom:12%;left:12%;border-radius:50%}
+.knob .face{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 55%),conic-gradient(from 200deg,#1a1c1f,#34373c 18%,#1b1d20 36%,#2a2d31 52%,#151719 70%,#30333a 86%,#1a1c1f);box-shadow:0 0 0 1px #050506,0 0 0 2.2px #5d636c,0 0 0 3px #0b0c0e,inset 0 1.5px 1px rgba(255,255,255,.28),inset 0 -2px 3px rgba(0,0,0,.65)}
+.knob .ind{position:absolute;left:50%;top:6%;width:2.6px;height:28%;margin-left:-1.3px;border-radius:1.5px;background:var(--acc2);box-shadow:0 0 4px rgba(242,214,107,.8)}
+.sweep{display:flex;height:10px;align-items:center;margin:2px 0 4px}
+.sweep i{width:9px;height:9px;border-radius:50%;margin-right:5px;background:radial-gradient(circle at 40% 35%,#3a1418,#120508);box-shadow:inset 0 1px 2px #000}
+/* ---------- keyboard ---------- */
+.kbwrap{position:absolute;left:24px;right:24px;top:590px;bottom:14px;display:flex}
+.wheels{width:132px;margin-right:10px;display:flex;flex-direction:column;align-items:center;padding:8px 0}
+.whl{display:flex}.whl>*+*{margin-left:14px}
+.wc{display:flex;flex-direction:column;align-items:center}
+.wc label{font-size:9.5px;letter-spacing:.16em;font-weight:600;color:#cfc6e6;margin-bottom:6px}
+.wheel{position:relative;width:36px;height:176px;border-radius:6px;background:#070708;box-shadow:inset 0 2px 6px #000,0 0 0 1px #271c3a,0 1px 0 rgba(255,255,255,.06);cursor:ns-resize;overflow:hidden}
+.wheel .w{position:absolute;left:5px;right:5px;top:0;bottom:0;border-radius:4px;background:repeating-linear-gradient(180deg,#2c2e32 0,#2c2e32 5px,#16171a 5px,#16171a 8px);box-shadow:inset 0 10px 14px rgba(0,0,0,.7),inset 0 -10px 14px rgba(0,0,0,.7)}
+.wheel .m{position:absolute;left:5px;right:5px;height:6px;border-radius:2px;background:var(--acc);box-shadow:0 0 8px rgba(180,108,255,.8)}
+#octLbl{font:600 10px "SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;color:#c3a6f2;margin-top:10px}
+.kbscr{flex:1;min-width:0;display:flex;flex-direction:column}
+#keys{position:relative;flex:1;border-radius:3px;overflow:hidden;background:#0a0a0b}
+.wk{position:absolute;top:0;bottom:0;border-radius:0 0 4px 4px;background:linear-gradient(180deg,#d9d2c2,#f4efe4 16%,#ece6d8 90%,#d4ccb9);box-shadow:inset 0 -6px 0 #c2b8dc,inset -1px 0 0 rgba(0,0,0,.25);cursor:pointer}
+.wk.dn{background:linear-gradient(180deg,#c9b48a,#ecd9ae 30%,#e2cea2);box-shadow:inset 0 -2px 0 #c2b8dc,inset -1px 0 0 rgba(0,0,0,.3),inset 0 0 12px rgba(180,108,255,.55)}
+.bk{position:absolute;top:0;height:62%;border-radius:0 0 3px 3px;background:linear-gradient(180deg,#0b0b0c,#222326 85%,#141517);box-shadow:inset 0 -5px 0 #050505,inset 1px 0 0 rgba(255,255,255,.08),0 3px 3px rgba(0,0,0,.7);z-index:2;cursor:pointer}
+.bk.dn{background:linear-gradient(180deg,#0b0b0c,#3a2c16 90%,#2a2010);box-shadow:inset 0 -2px 0 #050505,inset 0 0 10px rgba(180,108,255,.6)}
+.kbbar{display:flex;justify-content:space-between;align-items:center;height:20px;margin-bottom:6px;font-size:9.5px;letter-spacing:.2em;font-weight:600;color:#aea6c8}
+.kbbar small{font-size:9px;letter-spacing:.12em;color:var(--ink2)}
 /* ---------- overlays ---------- */
 #dlgBack{position:absolute;left:0;top:0;width:1600px;height:900px;background:rgba(0,0,0,.6);display:none;z-index:100}
-#dlg{position:absolute;left:560px;top:300px;width:480px;padding:22px;border-radius:8px;background:#1b1916;box-shadow:0 0 0 1px #000,0 20px 60px rgba(0,0,0,.9)}
-#dlg .q{font-size:13px;letter-spacing:1px;color:#efe6d2;margin-bottom:14px}
-#dlg input{width:100%;height:36px;border-radius:4px;border:1px solid #000;background:#0e0c09;color:#ffb347;font:16px "Menlo","Consolas",monospace;padding:0 10px;-webkit-user-select:text;user-select:text}
-#dlg .row{margin-top:16px;text-align:right}
-#dlg .row button{position:relative;top:0;margin-left:8px}
-#startOv{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:90;background:rgba(10,8,6,.55);cursor:pointer}
-#startOv div{position:absolute;left:600px;top:360px;width:400px;text-align:center;padding:26px;border-radius:10px;background:rgba(20,18,16,.92);box-shadow:0 0 0 1px #000,0 10px 40px rgba(0,0,0,.8)}
-#startOv b{display:block;font-size:20px;letter-spacing:5px;font-weight:600;margin-bottom:8px}
-#startOv span{font-size:11px;letter-spacing:2px;color:#a89a82}
-#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:8px 16px;border-radius:4px;background:#2a2116;color:#ffd08a;font-size:11px;letter-spacing:1.5px;opacity:0;transition:opacity .25s;z-index:120;pointer-events:none}
+#dlg{position:absolute;left:560px;top:300px;width:480px;padding:22px;border-radius:8px;background:linear-gradient(180deg,#2c2e32,#1b1c1f);box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.9)}
+#dlg .q{font-size:12px;letter-spacing:.2em;font-weight:600;color:var(--acc);margin-bottom:14px;text-transform:uppercase}
+#dlg input{width:100%;height:36px;border-radius:4px;border:0;background:#09070e;color:var(--ph);font:16px "SF Mono",Menlo,Consolas,monospace;padding:0 10px;box-shadow:inset 0 1px 3px #000,0 0 0 1px #271c3a;-webkit-user-select:text;user-select:text}
+#dlg .bt{margin-top:16px;text-align:right}#dlg .bt>*+*{margin-left:8px}
+#startOv{position:absolute;left:0;top:0;width:1600px;height:900px;z-index:90;background:rgba(8,7,5,.6);cursor:pointer}
+#startOv div{position:absolute;left:560px;top:350px;width:480px;text-align:center;padding:28px;border-radius:8px;background:radial-gradient(120% 140% at 50% 40%,#150f22,#08060d);box-shadow:0 0 0 1px #000,0 0 0 3px #261b38,0 14px 40px rgba(0,0,0,.8);font-family:"SF Mono",Menlo,Consolas,monospace;color:var(--ph);text-shadow:0 0 6px rgba(180,108,255,.5)}
+#startOv b{display:block;font-size:18px;letter-spacing:.2em;font-weight:600;margin-bottom:10px}
+#startOv span{font-size:12px;letter-spacing:.08em;color:#dccbff}
+#toast{position:absolute;left:50%;top:20px;transform:translateX(-50%);z-index:120;font:12px "SF Mono",Menlo,monospace;letter-spacing:.1em;color:#10061e;background:linear-gradient(180deg,#d8b4ff,#9b5cf2);padding:8px 14px;border-radius:5px;box-shadow:0 6px 16px rgba(0,0,0,.6);text-transform:uppercase;opacity:0;transition:opacity .25s;pointer-events:none}
+
+#sizeMenu{display:none;position:absolute;z-index:60;background:#0c0912;border:1px solid #271c3a;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.8),0 0 18px rgba(170,90,255,.15);padding:4px 0}
+#sizeMenu .it{padding:6px 18px;font:600 12px "Saira Semi Condensed",sans-serif;letter-spacing:.12em;color:#ddd6ee;cursor:pointer}#sizeMenu .it:hover{background:#1d1530}#sizeMenu .it.sel{color:#d7a6ff}#sizeMenu .it.dis{color:#4d4560;cursor:default}
+#fxPage{display:none;position:absolute;left:24px;right:24px;top:140px;bottom:14px;flex-direction:column}
+#fxPage.on{display:flex}
+.fxhead{display:flex;align-items:center;height:40px;padding:0 6px}
+.fxhead>*+*{margin-left:18px}
+.fxt{font-family:Michroma,sans-serif;font-size:20px;letter-spacing:.2em;color:var(--acc);text-shadow:0 0 10px rgba(180,108,255,.35)}
+.fxflow{flex:1;font-size:10px;letter-spacing:.24em;font-weight:600;color:#aea6c8}.fxflow b{color:var(--acc);font-weight:600;margin:0 6px}
+#fxrow{flex:1;height:auto}
+#fxrow .group{padding-top:36px}
+.kstack{display:flex;flex-direction:column;align-items:center}.kstack>*+*{margin-top:22px}
+#fxrow .kw{width:76px}#fxrow .knob{width:62px;height:62px}
+#fxrow .sel{width:190px;margin-right:22px}
+.fxnote{font-size:9px;letter-spacing:.14em;color:var(--ink2);line-height:1.5;text-transform:uppercase}
+body.fx #row1,body.fx #row2,body.fx #row3{visibility:hidden}
+.eqv{cursor:crosshair}
+.adsrv{position:relative;width:470px;height:176px;margin:0 22px 0 6px;border-radius:6px;background:#08060d;box-shadow:inset 0 2px 8px #000,0 0 0 1px #271c3a,0 1px 0 rgba(255,255,255,.06);overflow:hidden;flex:none}
+.adsrv canvas{position:absolute;left:0;top:0;width:100%;height:176px}
+.phin{margin-top:2px}
+.fxv{position:relative;align-self:stretch;height:250px;margin:4px 8px 18px;border-radius:6px;background:#08060d;box-shadow:inset 0 2px 8px #000,0 0 0 1px #271c3a,0 1px 0 rgba(255,255,255,.06);overflow:hidden;flex:none}
+.fxv canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.fxctl{display:flex;align-items:center;justify-content:center;flex:1}
+
+/* black-light (UV) ambience */
+.panel::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:40;background:radial-gradient(55% 35% at 18% 0%,rgba(140,70,255,.07),rgba(140,70,255,0) 70%),radial-gradient(45% 35% at 90% 100%,rgba(220,70,255,.05),rgba(220,70,255,0) 70%)}
+.gl{text-shadow:0 0 8px rgba(180,108,255,.65),0 -1px 0 rgba(0,0,0,.9)}
+.brand h1 b{text-shadow:0 0 14px rgba(180,108,255,.75),0 0 2px rgba(230,200,255,.8)}
+.va{filter:drop-shadow(0 0 2.5px rgba(180,108,255,.9))}
+.pname,.pnum,.line,.lcdtxt{text-shadow:0 0 8px rgba(180,108,255,.7)}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
-  <div id="cab"></div>
-  <div id="panel"><div id="stripe"></div></div>
-  <div id="head">
-    <div id="logo"><div class="nm">Wave<i>Poly</i><b><span style="color:#f08a3e">C</span><span style="color:#e65252">h</span><span style="color:#f0c04a">r</span><span style="color:#a17de6">o</span><span style="color:#3cc7b2">m</span><span style="color:#6a9de6">e</span></b></div><div class="sub">Polyphonic Combo Synthesizer</div></div>
-    <div id="presetBox">
-      <button class="hbtn" id="prevP" style="left:0">&#9664;</button>
-      <div class="lcd" id="lcd"><div class="bank" id="pbank">FACTORY</div><div class="pname" id="pname">Init</div><div class="dd">&#9662;</div></div>
-      <button class="hbtn" id="nextP" style="left:382px">&#9654;</button>
-      <button class="hbtn" id="saveP" style="left:428px">SAVE</button>
-      <button class="hbtn" id="expP" style="left:490px">EXPORT</button>
-      <button class="hbtn" id="impP" style="left:566px;display:none">IMPORT</button>
-      <div id="menu"></div>
+ <div class="unit">
+  <div class="cheek"></div>
+  <div class="panel" id="panel">
+   <i class="screw" style="left:8px;top:8px"></i><i class="screw" style="right:8px;top:8px"></i><i class="screw" style="left:8px;bottom:8px"></i><i class="screw" style="right:8px;bottom:8px"></i>
+   <div class="top">
+    <div class="brand">
+     <h1>WAVEPOLY<b>CHROME</b></h1>
+     <div class="sub">Polyphonic combo synthesizer &middot; v<span id="verS">1.1.0</span></div>
+     <div class="pnav"><button class="btn" id="saveP">Save</button><button class="btn" id="expP">Export</button><button class="btn" id="impP">Import</button><button class="btn" id="audioBtn"><i class="lamp"></i>Audio</button><button class="btn" id="fxBtn"><i class="lamp"></i>FX</button><button class="btn" id="sizeBtn" style="display:none">Size 100%</button></div><div id="sizeMenu"></div>
     </div>
-    <div id="status">
-      <div id="meter"><i id="meterI"></i></div><div id="meterLbl">OUTPUT</div>
-      <div id="midiLed"><i></i>MIDI</div>
-      <button class="hbtn" id="audioBtn">AUDIO OFF</button>
+    <div class="lcdwrap">
+     <div class="lcd" id="lcd">
+      <div class="lcdtxt"><div class="pnum" id="pbank">PRESET 01 &middot; FACTORY</div><div class="pname" id="pname">Init</div><div class="line" id="pline">STRINGS 8'</div><div class="hint">CLICK TO BROWSE PRESETS</div></div>
+      <div class="note"><b id="noteN">--</b><span id="noteS">NO KEYS</span></div>
+     </div>
+     <div id="menu"></div>
     </div>
+    <div class="meters"><div class="vubox"><canvas id="vuL"></canvas><canvas id="vuR"></canvas></div></div>
+   </div>
+   <div class="row" id="row1"></div>
+   <div class="row" id="row2"></div>
+   <div class="row" id="row3"></div>
+   <div id="fxPage">
+    <div class="fxhead"><span class="fxt">FX</span><span class="fxflow">SYNTH <b>&rarr;</b> WAVETAPE ECHO <b>&rarr;</b> WAVESKY REVERB <b>&rarr;</b> OUT</span><button class="btn" id="fxBack">Back to synth</button></div>
+    <div class="row" id="fxrow"></div>
+   </div>
   </div>
-  <div id="mods"></div>
-  <div id="kbArea">
-    <div id="hint">KEYS: A W S E D F T G Y H U J K · Z / X = OCTAVE · SPACE = PANIC</div>
-    <div id="wheels">
-      <div class="lbl" style="left:12px;top:16px;width:48px">BEND</div>
-      <div class="lbl" style="left:72px;top:16px;width:48px">VIBRATO</div>
-      <div class="wheel" id="wBend" style="left:18px"><div class="w"></div><div class="m" id="mBend"></div></div>
-      <div class="wheel" id="wMod" style="left:78px"><div class="w"></div><div class="m" id="mMod"></div></div>
-      <div class="lbl" style="left:0;top:232px;width:132px;color:#7d735f" id="octLbl">OCT 0</div>
-    </div>
-    <div id="keys"></div>
-  </div>
-  <div id="startOv"><div><b>WAVEPOLYCHROME</b><span>CLICK OR PRESS A KEY TO START AUDIO</span></div></div>
-  <div id="dlgBack"><div id="dlg"><div class="q" id="dlgQ"></div><input id="dlgIn" type="text" maxlength="32" spellcheck="false"><div class="row"><button class="hbtn" id="dlgNo">CANCEL</button><button class="hbtn" id="dlgOk">OK</button></div></div></div>
-  <div id="toast"></div>
-  <input type="file" id="fileIn" accept=".json,.wpchrome,application/json" style="display:none">
+  <div class="cheek r"></div>
+ </div>
+ <div id="startOv"><div><b>WAVEPOLYCHROME</b><span>CLICK OR PRESS A KEY TO START AUDIO</span></div></div>
+ <div id="dlgBack"><div id="dlg"><div class="q" id="dlgQ"></div><input id="dlgIn" type="text" maxlength="32" spellcheck="false"><div class="bt"><button class="btn" id="dlgNo">Cancel</button><button class="btn gold" id="dlgOk">OK</button></div></div></div>
+ <div id="toast"></div>
+ <input type="file" id="fileIn" accept=".json,.wpchrome,application/json" style="display:none">
 </div></div>
 
 <script type="text/plain" id="dspSrc">/*WORKLET*/</script>
@@ -178,9 +249,54 @@ var PDEF=[
  ['cho_on',0,'b'],['cho_preset',0,'c'],['cho_16',0,'b'],['cho_8',1,'b'],['cho_4',0,'b'],['cho_vol',.7,'k','Volume','pct'],['cho_att',.35,'k','Attack','catt'],['cho_sus',.5,'k','Sustain','crel'],['cho_cut',.6,'k','Cutoff','pct'],['cho_res',.3,'k','Resonance','pct'],['cho_double',0,'b'],['cho_tune',.5,'k','Tune','ctune'],
  ['ph_vol',.7,'k','Volume','pct'],['ph_emph',.4,'k','Emphasis','pct'],['ph_speed',.3,'k','Speed','phhz'],['ph_fast',0,'b'],
  ['g_double',0,'b'],['g_touch',1,'b'],['g_sens',.5,'k','Sensitivity','pct'],['g_after',.4,'k','Aftertouch','pct'],['g_vib_rate',.5,'k','Vib Rate','vhz'],['g_vib_depth',0,'k','Vib Depth','pct'],
- ['g_noise_perc',0,'b'],['g_noise_ens',0,'b'],['g_noise_ph',0,'b'],['g_tune',.5,'k','Tune','gtune'],['g_vol',.75,'k','Volume','pct']
+ ['g_noise_perc',0,'b'],['g_noise_ens',0,'b'],['g_noise_ph',0,'b'],['g_tune',.5,'k','Tune','gtune'],['g_vol',.75,'k','Volume','pct'],
+ // one LFO per panel (v1.1): rate, depth, destination = index into LFO_T[panel] (0 = none). Added at the end: ids never change.
+ ['perc_lfo_rate',.4,'k','LFO Rate','lhz'],['perc_lfo_depth',.5,'k','LFO Depth','pct'],['perc_lfo_dest',0,'c'],
+ ['str_lfo_rate',.4,'k','LFO Rate','lhz'],['str_lfo_depth',.5,'k','LFO Depth','pct'],['str_lfo_dest',0,'c'],
+ ['ens_lfo_rate',.4,'k','LFO Rate','lhz'],['ens_lfo_depth',.5,'k','LFO Depth','pct'],['ens_lfo_dest',0,'c'],
+ ['cho_lfo_rate',.4,'k','LFO Rate','lhz'],['cho_lfo_depth',.5,'k','LFO Depth','pct'],['cho_lfo_dest',0,'c'],
+ ['ph_lfo_rate',.4,'k','LFO Rate','lhz'],['ph_lfo_depth',.5,'k','LFO Depth','pct'],['ph_lfo_dest',0,'c'],
+ ['g_lfo_rate',.4,'k','LFO Rate','lhz'],['g_lfo_depth',.5,'k','LFO Depth','pct'],['g_lfo_dest',0,'c'],
+ // global ADSR (v1.1): off by default so older presets sound the same
+ ['adsr_on',0,'b'],['adsr_att',0,'k','Attack','aatt'],['adsr_dec',.45,'k','Decay','adec'],['adsr_sus',1,'k','Sustain','pct'],['adsr_rel',.3,'k','Release','arel'],
+ // FX page (v1.1): WaveTape tape echo -> WaveSky reverb
+ ['tp_on',0,'b'],['tp_mode',4,'c'],['tp_type',0,'c'],['tp_rate',.83,'k','Repeat Rate','tpms'],['tp_fb',.5,'k','Intensity','pct'],['tp_echo',.7,'k','Echo','pct'],
+ ['tp_spring',.45,'k','Spring','pct'],['tp_bass',.5,'k','Bass','db12'],['tp_treble',.5,'k','Treble','db12'],['tp_flutter',.25,'k','Flutter','pct'],['tp_noise',.1,'k','Noise','pct'],
+ ['tp_width',.5,'k','Width','pct2'],['tp_mix',.35,'k','Dry/Wet','pct'],
+ ['sk_on',1,'b'],['sk_mach',1,'c'],['sk_decay',.47,'k','Decay','skdec'],['sk_size',.5,'k','Size','pct'],['sk_pre',.2,'k','Pre-delay','skpre'],['sk_diff',.7,'k','Diffusion','pct'],
+ ['sk_tone',.6,'k','Tone','sktone'],['sk_low',.5,'k','Low End','sklow'],['sk_width',.5,'k','Width','pct2'],['sk_mdepth',.45,'k','Mod Depth','pct'],['sk_mrate',.45,'k','Mod Rate','skmr'],
+ ['sk_a',.4,'k','A','ska'],['sk_b',0,'k','B','skb'],['sk_mix',.24,'k','Mix','pct'],['sk_freeze',0,'b'],
+ // XY EQ (v1.1): one bell band whose frequency (X) / gain (Y) follows a drawn path, replayed at every key strike
+ ['eq_on',0,'b'],['eq_time',.5,'k','Path Time','eqt'],['eq_q',.45,'k','Q','eqq'],['eq_loop',0,'b'],
+ ['eq_p0x',0.150,'k','Path 1 X','pct'],['eq_p0y',0.500,'k','Path 1 Y','pct'], ['eq_p1x',0.197,'k','Path 2 X','pct'],['eq_p1y',0.579,'k','Path 2 Y','pct'],
+ ['eq_p2x',0.243,'k','Path 3 X','pct'],['eq_p2y',0.655,'k','Path 3 Y','pct'], ['eq_p3x',0.290,'k','Path 4 X','pct'],['eq_p3y',0.723,'k','Path 4 Y','pct'],
+ ['eq_p4x',0.337,'k','Path 5 X','pct'],['eq_p4y',0.782,'k','Path 5 Y','pct'], ['eq_p5x',0.383,'k','Path 6 X','pct'],['eq_p5y',0.829,'k','Path 6 Y','pct'],
+ ['eq_p6x',0.430,'k','Path 7 X','pct'],['eq_p6y',0.861,'k','Path 7 Y','pct'], ['eq_p7x',0.477,'k','Path 8 X','pct'],['eq_p7y',0.878,'k','Path 8 Y','pct'],
+ ['eq_p8x',0.523,'k','Path 9 X','pct'],['eq_p8y',0.878,'k','Path 9 Y','pct'], ['eq_p9x',0.570,'k','Path 10 X','pct'],['eq_p9y',0.861,'k','Path 10 Y','pct'],
+ ['eq_p10x',0.617,'k','Path 11 X','pct'],['eq_p10y',0.829,'k','Path 11 Y','pct'], ['eq_p11x',0.663,'k','Path 12 X','pct'],['eq_p11y',0.782,'k','Path 12 Y','pct'],
+ ['eq_p12x',0.710,'k','Path 13 X','pct'],['eq_p12y',0.723,'k','Path 13 Y','pct'], ['eq_p13x',0.757,'k','Path 14 X','pct'],['eq_p13y',0.655,'k','Path 14 Y','pct'],
+ ['eq_p14x',0.803,'k','Path 15 X','pct'],['eq_p14y',0.579,'k','Path 15 Y','pct'], ['eq_p15x',0.850,'k','Path 16 X','pct'],['eq_p15y',0.500,'k','Path 16 Y','pct'],
+ // spatial width (v1.1): 50% = the synth's own stereo, 0% mono, 100% = widest (mono-compatible decorrelated side)
+ ['g_space',.5,'k','Spatial','space']
 ];
+// LFO destinations per panel (order = choice index - 1). Same table in worklet.js and PolyEngine.h.
+var LFO_T={perc:['perc_vol','perc_decay','perc_bril','perc_emph','perc_trem'],
+           str:['str_att','str_rel','str_bril','str_vol','str_ens'],
+           ens:['ens_att','ens_sus','ens_bril','ens_emph','ens_vol'],
+           cho:['cho_att','cho_sus','cho_cut','cho_res','cho_tune','cho_vol'],
+           ph:['ph_speed','ph_vol','ph_emph'],
+           g:['g_sens','g_after','g_vib_rate','g_vib_depth','g_tune','g_vol','g_space']};
+var LFO_PANELS=['perc','str','ens','cho','ph','g'];
+function lfoHz(v){ return 0.05*Math.pow(2,v*8.64); }
+var SKY_MACH=['Room','Hall','Plate','Halo','Nebula','Blossom','Tide','Echoes'];
+var SKY_AB=[['Early','Shimmer'],['Early','Shimmer'],['Density','Shimmer'],['Shimmer','Interval'],['Smear','Drift'],['Bloom','Length'],['Swell','Dry swell'],['Time','Repeats']];
+var SKY_INT=['-12 oct','-5 4th','+5 4th','+7 5th','+12 oct','+12/+19','+12/+24'];
+function skyAB(w,v){ var m=P.sk_mach|0;
+  if(w===0){ if(m===6) return (0.05*Math.pow(80,v)).toFixed(2)+' s'; if(m===7) return Math.round(40*Math.pow(30,v))+' ms'; return Math.round(v*100)+'%'; }
+  if(m===3) return SKY_INT[Math.min(6,Math.floor(v*7))]; return Math.round(v*100)+'%'; }
+var TAPE_MODES=['1 Head 1','2 Head 2','3 Head 3','4 Heads 2+3','5 Head 1 + Spring','6 Head 2 + Spring','7 Head 3 + Spring','8 Heads 1+2 + Spring','9 Heads 2+3 + Spring','10 Heads 1+3 + Spring','11 Heads 1+2+3 + Spring','12 Spring only'];
 var DEF={}, PKIND={}, PLBL={}, PFMT={};
+function eqFreq(x){ return 40*Math.pow(400,x); }
 PDEF.forEach(function(d){ DEF[d[0]]=d[1]; PKIND[d[0]]=d[2]; PLBL[d[0]]=d[3]||d[0]; PFMT[d[0]]=d[4]||'pct'; });
 var P={}; for(var k in DEF) P[k]=DEF[k];
 function fmtT(s){ return s<1?Math.round(s*1000)+' ms':s.toFixed(2)+' s'; }
@@ -193,32 +309,80 @@ var FMT={
  scut:function(v){return fmtHz(300*Math.pow(2,v*6));}, ecut:function(v){return fmtHz(200*Math.pow(2,v*6.5));},
  catt:function(v){return fmtT(0.01*Math.pow(2,v*8));}, crel:function(v){return fmtT(0.05*Math.pow(2,v*7));},
  ctune:function(v){var c=Math.round((v-.5)*100);return (c>0?'+':'')+c+' ct';}, gtune:function(v){var c=Math.round((v-.5)*200);return (c>0?'+':'')+c+' ct';},
- phhz:function(v){return (0.05*Math.pow(2,v*6)*(P.ph_fast>.5?3:1)).toFixed(2)+' Hz';}, vhz:function(v){return (3+v*5).toFixed(1)+' Hz';}
+ phhz:function(v){return (0.08*Math.pow(2,v*6)*(P.ph_fast>.5?3:1)).toFixed(2)+' Hz';}, lhz:function(v){ var h=lfoHz(v); return (h<1?h.toFixed(2):h.toFixed(1))+' Hz'; }, vhz:function(v){return (3+v*5).toFixed(1)+' Hz';},
+ aatt:function(v){return fmtT(0.002*Math.pow(2,v*11));}, adec:function(v){return fmtT(0.02*Math.pow(2,v*8));}, arel:function(v){return fmtT(0.02*Math.pow(2,v*8.5));},
+ tpms:function(v){return Math.round(30*Math.pow(500/30,v))+' ms';}, db12:function(v){var d=(v-.5)*24;return (d>0?'+':'')+d.toFixed(1)+' dB';}, pct2:function(v){return Math.round(v*200)+'%';},
+ skdec:function(v){var t=0.2*Math.pow(300,v);return t<10?t.toFixed(2)+' s':t.toFixed(1)+' s';}, skpre:function(v){return Math.round(500*v*v)+' ms';},
+ sktone:function(v){return fmtHz(1200*Math.pow(15,v));}, sklow:function(v){return 'x'+(0.5*Math.pow(4,v)).toFixed(2);}, skmr:function(v){return (0.05*Math.pow(60,v)).toFixed(2)+' Hz';},
+ space:function(v){return v<0.02?'Mono':Math.round(v*200)+'%';},
+ eqt:function(v){return fmtT(0.1*Math.pow(2,v*6.3));}, eqq:function(v){return (0.4*Math.pow(25,v)).toFixed(2);},
+ ska:function(v){return skyAB(0,v);}, skb:function(v){return skyAB(1,v);}
 };
 // ======================================================================
 // FACTORY PRESETS
 // ======================================================================
-function pre(name,o){ var r={}; for(var k in DEF) r[k]=DEF[k]; r.str_on=0; for(var j in o) r[j]=o[j]; return {name:name,p:r}; }
+function pre(name,o,cat){ var r={}; for(var k in DEF) r[k]=DEF[k]; r.str_on=0; for(var j in o) r[j]=o[j]; return {cat:cat,name:name,p:r}; }
 var FACTORY=[
- {name:'Init',p:(function(){var r={};for(var k in DEF)r[k]=DEF[k];return r;})()},
- pre('Polychrome Strings',{str_on:1,str_16:1,str_8:1,str_4:1,str_att:.42,str_rel:.55,str_bril:.62,str_ens:.75,str_phase:1,ph_vol:.6,ph_speed:.22,ph_emph:.35}),
- pre('Coro Celeste',{cho_on:1,cho_preset:1,cho_8:1,cho_4:1,cho_att:.5,cho_sus:.62,str_on:1,str_8:1,str_vol:.35,str_att:.5,str_rel:.55,str_bril:.45,str_ens:.7}),
- pre('Dark Choir Double',{cho_on:1,cho_preset:0,cho_16:1,cho_8:1,cho_double:1,cho_att:.55,cho_sus:.7,cho_cut:.5,g_vib_depth:.12,g_vib_rate:.35}),
- pre('Vox Angelica',{cho_on:1,cho_preset:2,cho_8:1,cho_4:1,cho_att:.45,cho_sus:.6,cho_cut:.7,cho_res:.4,g_vib_depth:.08}),
- pre('Ensemble Brass',{ens_on:1,ens_preset:0,ens_att:.32,ens_sus:.3,ens_bril:.5,ens_emph:.35,ens_mod:1,ens_vol:.7}),
- pre('Reed Section',{ens_on:1,ens_preset:1,ens_att:.25,ens_sus:.3,ens_bril:.6,ens_emph:.25,ens_mod:1,str_on:1,str_8:1,str_vol:.3,str_ens:.6}),
- pre('Musette Accordion',{ens_on:1,ens_preset:2,ens_att:.18,ens_sus:.25,ens_bril:.65,ens_emph:.2,ens_vol:.7}),
- pre('Honky Saloon',{perc_on:1,perc_preset:2,perc_decay:.55,perc_vol:.8,perc_sus:1}),
- pre('Grand Polychrome',{perc_on:1,perc_preset:0,perc_decay:.6,perc_vol:.75,perc_sus:1,perc_mod:1,str_on:1,str_8:1,str_4:1,str_vol:.3,str_att:.45,str_rel:.5}),
- pre('Clavichord Phase',{perc_on:1,perc_preset:3,perc_decay:.45,perc_phase:1,ph_vol:.85,ph_emph:.6,ph_speed:.38,perc_vol:.75}),
- pre('Harpsichord Court',{perc_on:1,perc_preset:1,perc_decay:.5,perc_vol:.7,perc_mod:1}),
- pre('Tremolo Guitar',{perc_on:1,perc_preset:4,perc_decay:.55,perc_trem:.55,perc_vol:.8,perc_phase:1,ph_vol:.5,ph_speed:.3,ph_fast:1}),
- pre('Nylon Strings',{perc_on:1,perc_preset:5,perc_decay:.55,perc_vol:.85,perc_mod:1}),
- pre('Surf Phaser Pad',{str_on:1,str_16:1,str_8:1,str_att:.55,str_rel:.6,str_ens:.6,str_phase:1,ens_on:1,ens_preset:1,ens_vol:.35,ens_att:.5,ens_sus:.55,ens_phase:1,g_noise_ph:1,ph_vol:1,ph_emph:.7,ph_speed:.12}),
- pre('Full Combo',{perc_on:1,perc_preset:0,perc_vol:.45,perc_sus:1,str_on:1,str_16:1,str_8:1,str_vol:.4,str_att:.4,str_rel:.5,ens_on:1,ens_preset:0,ens_vol:.3,ens_att:.35,cho_on:1,cho_preset:1,cho_vol:.45,cho_att:.45,str_phase:1,ph_vol:.5,ph_speed:.2,g_vol:.68}),
- pre('Double Octave Pad',{str_on:1,str_8:1,str_4:1,str_att:.5,str_rel:.6,str_ens:.8,g_double:1,cho_on:1,cho_preset:0,cho_vol:.5,cho_att:.55,cho_sus:.6}),
- pre('Free Perc Synth',{perc_on:1,perc_preset:6,perc_decay:.55,perc_bril:.45,perc_emph:.65,perc_vol:.8,perc_mod:1,perc_phase:1,ph_vol:.5,ph_speed:.25})
+ {cat:'INIT',name:'Init',p:(function(){var r={};for(var k in DEF)r[k]=DEF[k];return r;})()},
+ pre('Polychrome Strings',{str_on:1,str_16:1,str_8:1,str_4:1,str_att:.42,str_rel:.55,str_bril:.62,str_ens:.75,str_phase:1,ph_vol:.6,ph_speed:.22,ph_emph:.35,g_vol:0.84,sk_mach:1},'STRINGS'),
+ pre('Solina Sweep',{str_on:1,str_8:1,str_4:1,str_att:.4,str_rel:.5,str_bril:.6,str_ens:.9,str_phase:1,ph_vol:.8,ph_speed:.3,ph_emph:.45,g_vol:0.88,sk_mach:1},'STRINGS'),
+ pre('Cello Section',{str_on:1,str_16:1,str_8:0,str_att:.5,str_rel:.5,str_bril:.35,str_ens:.5,g_vol:0.96,sk_mach:1},'STRINGS'),
+ pre('Violins Bright',{str_on:1,str_8:1,str_4:1,str_att:.35,str_rel:.45,str_bril:.8,str_ens:.7,g_vol:0.87,sk_mach:1},'STRINGS'),
+ pre('Slow Strings Hall',{str_on:1,str_16:1,str_8:1,str_att:.7,str_rel:.7,str_bril:.5,str_ens:.75,sk_on:1,sk_mach:1,sk_decay:.6,sk_mix:.35,g_vol:0.83},'STRINGS'),
+ pre('Pizzicato Strings',{str_on:1,str_8:1,str_att:0,str_rel:.12,str_bril:.6,str_ens:.4,sk_on:1,sk_mach:0,sk_mix:.3,g_vol:0.87},'STRINGS'),
+ pre('Analog Orchestra',{str_on:1,str_16:1,str_8:1,str_4:1,str_att:.45,str_rel:.55,str_ens:.7,ens_on:1,ens_preset:0,ens_vol:.3,ens_att:.4,ens_sus:.45,g_vol:0.72,sk_mach:1},'STRINGS'),
+ pre('Breathing Strings',{str_on:1,str_16:1,str_8:1,str_att:.5,str_rel:.55,str_bril:.5,str_ens:.7,str_lfo_dest:3,str_lfo_rate:.25,str_lfo_depth:.6,g_vol:0.84,sk_mach:1},'STRINGS'),
+ pre('Coro Celeste',{cho_on:1,cho_preset:1,cho_8:1,cho_4:1,cho_att:.5,cho_sus:.62,str_on:1,str_8:1,str_vol:.35,str_att:.5,str_rel:.55,str_bril:.45,str_ens:.7,g_vol:0.61,sk_mach:1},'CHOIRS'),
+ pre('Dark Choir Double',{cho_on:1,cho_preset:0,cho_16:1,cho_8:1,cho_double:1,cho_att:.55,cho_sus:.7,cho_cut:.5,g_vib_depth:.12,g_vib_rate:.35,g_vol:0.91,sk_mach:1},'CHOIRS'),
+ pre('Vox Angelica',{cho_on:1,cho_preset:2,cho_8:1,cho_4:1,cho_att:.45,cho_sus:.6,cho_cut:.7,cho_res:.4,g_vib_depth:.08,g_vol:0.71,sk_mach:1},'CHOIRS'),
+ pre('Aah Choir Hall',{cho_on:1,cho_preset:0,cho_8:1,cho_att:.5,cho_sus:.6,sk_on:1,sk_mach:1,sk_decay:.55,sk_mix:.35,g_vol:0.92},'CHOIRS'),
+ pre('Ooh Pad',{cho_on:1,cho_preset:1,cho_16:1,cho_8:1,cho_att:.55,cho_sus:.65,cho_cut:.5,g_vol:0.68,sk_mach:1},'CHOIRS'),
+ pre('Female Eeh',{cho_on:1,cho_preset:2,cho_8:1,cho_4:1,cho_att:.45,cho_sus:.6,cho_cut:.75,cho_res:.5,g_vib_depth:.08,g_vol:0.71,sk_mach:1},'CHOIRS'),
+ pre('Choir & Strings',{cho_on:1,cho_preset:0,cho_8:1,cho_att:.5,cho_sus:.6,str_on:1,str_8:1,str_vol:.4,str_att:.5,str_rel:.55,str_ens:.7,g_vol:0.88,sk_mach:1},'CHOIRS'),
+ pre('Free Choir Sweep',{cho_on:1,cho_preset:3,cho_8:1,cho_att:.5,cho_sus:.6,cho_cut:.4,cho_res:.7,cho_lfo_dest:3,cho_lfo_rate:.3,cho_lfo_depth:.6,g_vol:0.71,sk_mach:1},'CHOIRS'),
+ pre('Ensemble Brass',{ens_on:1,ens_preset:0,ens_att:.32,ens_sus:.3,ens_bril:.5,ens_emph:.35,ens_mod:1,ens_vol:.7,g_vol:0.65,sk_mach:1},'BRASS & REEDS'),
+ pre('Reed Section',{ens_on:1,ens_preset:1,ens_att:.25,ens_sus:.3,ens_bril:.6,ens_emph:.25,ens_mod:1,str_on:1,str_8:1,str_vol:.3,str_ens:.6,g_vol:0.69,sk_mach:1},'BRASS & REEDS'),
+ pre('Musette Accordion',{ens_on:1,ens_preset:2,ens_att:.18,ens_sus:.25,ens_bril:.65,ens_emph:.2,ens_vol:.7,g_vol:0.88,sk_mach:1},'BRASS & REEDS'),
+ pre('Brass Stab',{ens_on:1,ens_preset:0,ens_att:0,ens_sus:.15,ens_bril:.7,ens_emph:.5,ens_vol:.75,g_vol:0.73,sk_mach:1},'BRASS & REEDS'),
+ pre('Soft Horns',{ens_on:1,ens_preset:0,ens_att:.5,ens_sus:.45,ens_bril:.35,ens_emph:.2,ens_vol:.7,ens_mod:1,g_vol:0.64,sk_mach:1},'BRASS & REEDS'),
+ pre('Oboe Lead',{ens_on:1,ens_preset:1,ens_att:.2,ens_sus:.25,ens_bril:.55,ens_emph:.5,ens_vol:.7,g_vib_depth:.2,g_vib_rate:.45,g_vol:0.72,sk_mach:1},'BRASS & REEDS'),
+ pre('Bandoneon',{ens_on:1,ens_preset:2,ens_att:.25,ens_sus:.3,ens_bril:.5,ens_vol:.7,tp_on:1,tp_mode:4,tp_mix:.25,g_vol:0.86,sk_mach:1},'BRASS & REEDS'),
+ pre('Grand Polychrome',{perc_on:1,perc_preset:0,perc_decay:.6,perc_vol:.75,perc_sus:1,perc_mod:1,str_on:1,str_8:1,str_4:1,str_vol:.3,str_att:.45,str_rel:.5,g_vol:1,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Honky Saloon',{perc_on:1,perc_preset:2,perc_decay:.55,perc_vol:.8,perc_sus:1,g_vol:0.92,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Harpsichord Court',{perc_on:1,perc_preset:1,perc_decay:.5,perc_vol:.7,perc_mod:1,g_vol:0.72,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Clavichord Phase',{perc_on:1,perc_preset:3,perc_decay:.45,perc_phase:1,ph_vol:.85,ph_emph:.6,ph_speed:.38,perc_vol:.75,g_vol:0.71,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Electric Piano Tape',{perc_on:1,perc_preset:0,perc_decay:.55,perc_trem:.3,perc_vol:.8,perc_sus:1,tp_on:1,tp_mode:4,tp_mix:.3,g_vol:0.94,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Bright Piano',{perc_on:1,perc_preset:0,perc_decay:.6,perc_bril:.75,perc_vol:.8,perc_sus:1,g_vol:0.79,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Harpsi Echo',{perc_on:1,perc_preset:1,perc_decay:.5,perc_vol:.75,tp_on:1,tp_mode:7,tp_mix:.35,tp_fb:.4,g_vol:0.88,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Clavi Funk',{perc_on:1,perc_preset:3,perc_decay:.3,perc_bril:.7,perc_emph:.6,perc_vol:.8,g_vol:0.92,sk_mach:2,sk_decay:.4,sk_mix:.2},'KEYS'),
+ pre('Tremolo Guitar',{perc_on:1,perc_preset:4,perc_decay:.55,perc_trem:.55,perc_vol:.8,perc_phase:1,ph_vol:.5,ph_speed:.3,ph_fast:1,g_vol:1,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Nylon Strings',{perc_on:1,perc_preset:5,perc_decay:.55,perc_vol:.85,perc_mod:1,g_vol:0.97,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Free Perc Synth',{perc_on:1,perc_preset:6,perc_decay:.55,perc_bril:.45,perc_emph:.65,perc_vol:.8,perc_mod:1,perc_phase:1,ph_vol:.5,ph_speed:.25,g_vol:0.85,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Surf Guitar',{perc_on:1,perc_preset:4,perc_decay:.6,perc_trem:.4,perc_vol:.8,tp_on:1,tp_mode:4,tp_spring:.7,tp_mix:.4,g_vol:0.98,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Twelve String',{perc_on:1,perc_preset:5,perc_decay:.6,perc_vol:.8,perc_mod:1,g_double:1,g_vol:0.93,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Pluck Phase',{perc_on:1,perc_preset:6,perc_decay:.35,perc_emph:.7,perc_vol:1,perc_phase:1,ph_vol:.8,ph_speed:.4,ph_emph:.5,g_vol:1,sk_mach:2,sk_decay:.4,sk_mix:.2},'GUITARS & PLUCKS'),
+ pre('Surf Phaser Pad',{str_on:1,str_16:1,str_8:1,str_att:.55,str_rel:.6,str_ens:.6,str_phase:1,ens_on:1,ens_preset:1,ens_vol:.35,ens_att:.5,ens_sus:.55,ens_phase:1,g_noise_ph:1,ph_vol:1,ph_emph:.7,ph_speed:.12,g_vol:0.76,sk_mach:1},'PADS & COMBOS'),
+ pre('Full Combo',{perc_on:1,perc_preset:0,perc_vol:.45,perc_sus:1,str_on:1,str_16:1,str_8:1,str_vol:.4,str_att:.4,str_rel:.5,ens_on:1,ens_preset:0,ens_vol:.3,ens_att:.35,cho_on:1,cho_preset:1,cho_vol:.45,cho_att:.45,str_phase:1,ph_vol:.5,ph_speed:.2,g_vol:0.73,sk_mach:1},'PADS & COMBOS'),
+ pre('Double Octave Pad',{str_on:1,str_8:1,str_4:1,str_att:.5,str_rel:.6,str_ens:.8,g_double:1,cho_on:1,cho_preset:0,cho_vol:.5,cho_att:.55,cho_sus:.6,g_vol:0.77,sk_mach:1},'PADS & COMBOS'),
+ pre('Halo Pad',{str_on:1,str_8:1,str_att:.6,str_rel:.6,str_ens:.7,cho_on:1,cho_preset:1,cho_vol:.45,cho_att:.6,sk_on:1,sk_mach:3,sk_a:.5,sk_b:.7,sk_mix:.45,g_vol:0.76},'PADS & COMBOS'),
+ pre('Nebula Strings',{str_on:1,str_16:1,str_8:1,str_att:.6,str_rel:.65,str_ens:.8,sk_on:1,sk_mach:4,sk_decay:.7,sk_mix:.5,g_vol:0.81},'PADS & COMBOS'),
+ pre('Swell Pad',{str_on:1,str_8:1,str_4:1,str_ens:.8,adsr_on:1,adsr_att:.65,adsr_dec:.6,adsr_sus:.8,adsr_rel:.7,g_vol:0.97,sk_mach:1},'PADS & COMBOS'),
+ pre('Combo Organ',{ens_on:1,ens_preset:1,ens_att:0,ens_sus:.1,ens_bril:.6,ens_emph:.3,ens_vol:.7,g_double:1,ens_phase:1,ph_vol:.6,ph_speed:.45,ph_fast:1,g_vol:0.81,sk_mach:1},'PADS & COMBOS'),
+ pre('XY Wah Strings',{str_on:1,str_8:1,str_att:.3,str_rel:.45,str_bril:.7,str_ens:.6,eq_on:1,eq_time:.45,eq_q:.7,g_vol:0.97,sk_mach:1},'FX & MOTION'),
+ pre('XY Talk Choir',{cho_on:1,cho_preset:0,cho_8:1,cho_att:.4,cho_sus:.55,eq_on:1,eq_time:.55,eq_q:.8,g_vol:0.93,sk_mach:1},'FX & MOTION'),
+ pre('Tape Echo Clav',{perc_on:1,perc_preset:3,perc_decay:.4,perc_vol:.8,tp_on:1,tp_mode:10,tp_fb:.55,tp_mix:.4,g_vol:0.95,sk_mach:1},'FX & MOTION'),
+ pre('Blossom Keys',{perc_on:1,perc_preset:0,perc_decay:.6,perc_vol:.8,perc_sus:1,sk_on:1,sk_mach:5,sk_a:.7,sk_b:.5,sk_mix:.45,g_vol:0.81},'FX & MOTION'),
+ pre('Tide Swell',{str_on:1,str_8:1,str_att:.3,str_rel:.5,str_ens:.7,sk_on:1,sk_mach:6,sk_a:.5,sk_mix:.5,g_vol:0.96},'FX & MOTION'),
+ pre('Echoes Pluck',{perc_on:1,perc_preset:6,perc_decay:.4,perc_vol:.8,sk_on:1,sk_mach:7,sk_a:.5,sk_b:.5,sk_mix:.45,g_vol:1},'FX & MOTION'),
+ pre('Pulsing Ensemble',{ens_on:1,ens_preset:0,ens_att:.3,ens_sus:.4,ens_vol:.7,ens_lfo_dest:5,ens_lfo_rate:.55,ens_lfo_depth:.7,g_vol:0.74,sk_mach:1},'FX & MOTION'),
+ pre('Phaser Drift',{str_on:1,str_16:1,str_8:1,str_att:.5,str_rel:.55,str_ens:.6,str_phase:1,ph_vol:.9,ph_emph:.6,ph_lfo_dest:1,ph_lfo_rate:.2,ph_lfo_depth:.8,g_vol:0.82,sk_mach:1},'FX & MOTION')
 ];
+/* website demo (window.WC_DEMO set by tools/build_demo.py): 10 factory presets, no preset saving / export / import; never in the plugin */
+var DEMO=(typeof window!=='undefined')&&!(typeof PLUGIN!=='undefined'&&PLUGIN)&&!!window.WC_DEMO, KOFI='https://ko-fi.com/trippermusic/shop', FULL_N=FACTORY.length;
+var DEMO_PRESETS=['Init','Polychrome Strings','Aah Choir Hall','Choir & Strings','Ensemble Brass','Grand Polychrome','Tremolo Guitar','Surf Phaser Pad','Double Octave Pad','XY Talk Choir'];
+if(DEMO) FACTORY=FACTORY.filter(function(f){ return DEMO_PRESETS.indexOf(f.name)>=0; });
+
+var CATS=['STRINGS','CHOIRS','BRASS & REEDS','KEYS','GUITARS & PLUCKS','PADS & COMBOS','FX & MOTION'];
 // ======================================================================
 // AUDIO (standalone only — in the plugin the native engine makes the sound)
 // ======================================================================
@@ -241,7 +405,7 @@ function send(m){
   if(node&&node.port) node.port.postMessage(m); else if(dspLocal) dspLocal.msg(m);
 }
 var mon={pk:0,ph:0,tr:0,vb:0,en:0};
-function onMon(m){ if(m&&m.t==='mon'){ mon=m; } }
+function onMon(m){ if(m&&m.t==='mon'){ mon=m; monT=performance.now(); window.__wpcMon=m; } }
 function startAudio(){
   if(PLUGIN||audioOn) return;
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC){ toast('No Web Audio in this browser'); return; }
@@ -250,15 +414,18 @@ function startAudio(){
   var useSP=function(){
     var Ctor=(new Function(src+';return PolyDSP;'))();
     dspLocal=new Ctor(ctx.sampleRate); dspLocal.post=onMon; dspLocal.setAll(P);
-    var sp=ctx.createScriptProcessor(1024,0,2);
+    var sp=ctx.createScriptProcessor(4096,0,2); toast('Fallback audio mode: use Chrome or Safari for best results');
     sp.onaudioprocess=function(e){ dspLocal.process(e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1),e.outputBuffer.length); };
     sp.connect(ctx.destination); node=null; ready();
   };
-  var ready=function(){ audioOn=true; $('audioBtn').textContent='AUDIO ON'; $('audioBtn').className='hbtn on'; send({t:'all',v:P}); if(ctx.resume) ctx.resume(); };
+  var ready=function(){ audioOn=true; $('audioBtn').className='btn on'; send({t:'all',v:P}); if(ctx.resume) ctx.resume(); };
   if(ctx.audioWorklet&&window.Blob&&window.URL){
     var code=src+"\nclass WCProc extends AudioWorkletProcessor{constructor(){super();var self=this;this.d=new PolyDSP(sampleRate);this.d.post=function(m){self.port.postMessage(m);};this.port.onmessage=function(e){self.d.msg(e.data);};}process(i,o){var out=o[0];this.d.process(out[0],out[1]||out[0],out[0].length);return true;}}\nregisterProcessor('wavepolychrome',WCProc);";
-    var url=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
-    ctx.audioWorklet.addModule(url).then(function(){
+    // file:// pages cannot load blob: worklets (null origin) -> data: URL first, then blob: (online page), then ScriptProcessor
+    var dataUrl=null; try{ dataUrl='data:text/javascript;base64,'+btoa(unescape(encodeURIComponent(code))); }catch(e){}
+    var blobUrl=URL.createObjectURL(new Blob([code],{type:'application/javascript'}));
+    var tryLoad=function(urls){ if(!urls.length) return Promise.reject(new Error('no worklet')); return ctx.audioWorklet.addModule(urls[0]).catch(function(){ return tryLoad(urls.slice(1)); }); };
+    tryLoad(dataUrl?[dataUrl,blobUrl]:[blobUrl]).then(function(){
       node=new AudioWorkletNode(ctx,'wavepolychrome',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
       node.port.onmessage=function(e){ onMon(e.data); };
       node.connect(ctx.destination); ready();
@@ -268,226 +435,303 @@ function startAudio(){
 function toggleAudio(){
   if(PLUGIN) return;
   if(!audioOn){ startAudio(); hideStart(); return; }
-  if(ctx.state==='running'){ ctx.suspend(); $('audioBtn').textContent='AUDIO OFF'; $('audioBtn').className='hbtn'; }
-  else { ctx.resume(); $('audioBtn').textContent='AUDIO ON'; $('audioBtn').className='hbtn on'; }
+  if(ctx.state==='running'){ ctx.suspend(); $('audioBtn').className='btn'; }
+  else { ctx.resume(); $('audioBtn').className='btn on'; }
 }
 function hideStart(){ $('startOv').style.display='none'; }
 // ======================================================================
-// UI BUILDERS
+// UI BUILDERS (TripperVoxer family look)
 // ======================================================================
-var mods=$('mods');
-var COL={perc:'#e8762b',str:'#d43d3d',ens:'#e5b236',cho:'#8a5cd6',ph:'#2fb3a0',gen:'#4f86d6'};
 var ctrls={}; // id -> {set:function()}
 function el(tag,cls,parent,css){ var e=document.createElement(tag); if(cls) e.className=cls; if(css) e.style.cssText=css; if(parent) parent.appendChild(e); return e; }
-function lbl(parent,x,y,w,t){ var l=el('div','lbl',parent,'left:'+x+'px;top:'+y+'px;width:'+w+'px'); l.textContent=t; return l; }
-function sect(parent,x,y,w,t){ var l=el('div','sect',parent,'left:'+x+'px;top:'+y+'px;width:'+w+'px'); l.textContent=t; return l; }
-function module(x,w,title,col){
-  var m=el('div','mod',mods,'left:'+x+'px;width:'+w+'px');
-  var h=el('div','mhead',m); el('div','bar',h,'background:'+col+';box-shadow:0 0 10px '+col);
-  var t=el('div','ttl',h); t.textContent=title;
-  m.style.setProperty('--c',col); return m;
-}
 function setP(id,v,fromUser,g){
   P[id]=v; send({t:'p',k:id,v:v,g:g});
   if(ctrls[id]) ctrls[id].set();
-  if(fromUser) markDirty();
+  if(fromUser){ markDirty(); drawInfo(); if(id.indexOf('ph_')===0&&id.indexOf('ph_lfo')<0&&!phRouted()) phAutoRoute(); }
 }
-// --- toggle tab
-function tab(parent,id,x,y,w,text,col,dark){
-  var t=el('div','tab'+(dark?' dark':''),parent,'left:'+x+'px;top:'+y+'px;width:'+w+'px;--c:'+(col||'#ff9a3a'));
-  el('div','led',t); var s=el('div','t',t); s.textContent=text;
-  t.addEventListener('mousedown',function(e){ e.preventDefault(); setP(id,P[id]>.5?0:1,true); });
-  ctrls[id]={set:function(){ t.className='tab'+(dark?' dark':'')+(P[id]>.5?' on':''); }}; ctrls[id].set();
-  return t;
+var groupsBy={};
+function group(row,title,flex,powerId){
+  var g=el('div','group',$(row),'flex:'+flex+' 1 auto');
+  var t=el('div','gl',g); t.textContent=title;
+  var main=el('div','gmain',g); main.__g=g;
+  if(powerId){
+    var b=el('button','btn xs tpow',g,'left:'+(28+title.length*10.2)+'px'); el('i','lamp',b); var s=el('span','',b); s.textContent='ON';
+    b.addEventListener('click',function(){ setP(powerId,P[powerId]>.5?0:1,true); });
+    var prev=ctrls[powerId];
+    ctrls[powerId]={set:function(){ var on=P[powerId]>.5; b.className='btn xs tpow'+(on?' on':''); g.className='group'+(on?'':' off'); if(prev) prev.set(); }};
+    ctrls[powerId].set();
+  }
+  return main;
 }
-// --- radio group of tabs (choice param)
-function radio(parent,id,items,x,y,w,cols,col){
-  var tabs=[]; var gap=6, bw=(w-gap*(cols-1))/cols;
-  items.forEach(function(name,i){
-    var r=Math.floor(i/cols), c=i%cols;
-    var t=el('div','tab',parent,'left:'+(x+c*(bw+gap))+'px;top:'+(y+r*42)+'px;width:'+bw+'px;--c:'+col);
-    el('div','led',t); var s=el('div','t',t); s.textContent=name;
-    t.addEventListener('mousedown',function(e){ e.preventDefault(); setP(id,i,true); refreshKnobs(); });
-    tabs.push(t);
-  });
-  var prev=ctrls[id];
-  ctrls[id]={set:function(){ tabs.forEach(function(t,i){ t.className='tab'+((P[id]|0)===i?' on':''); }); if(prev) prev.set(); }}; ctrls[id].set();
+function col(g,cls){ return el('div','sel'+(cls?' '+cls:''),g); }
+// on/off push button with lamp
+function tog(parent,id,text){
+  var b=el('button','btn tg',parent); el('i','lamp',b); var s=el('span','',b); s.textContent=text;
+  b.addEventListener('click',function(){ setP(id,P[id]>.5?0:1,true); });
+  var prevT=ctrls[id]; ctrls[id]={set:function(){ b.className='btn tg'+(P[id]>.5?' on':''); if(prevT) prevT.set(); }}; ctrls[id].set();
+  return b;
 }
-// --- power switch in module header
-function power(m,id){
-  var h=m.querySelector('.mhead'); var s=el('div','pwr',h,'right:12px;top:8px'); el('i','',s);
-  s.addEventListener('mousedown',function(e){ e.preventDefault(); setP(id,P[id]>.5?0:1,true); });
-  ctrls[id]={set:function(){ s.className='pwr'+(P[id]>.5?' on':''); m.style.opacity=P[id]>.5?1:0.82; }}; ctrls[id].set();
+// choice parameter: a menu that opens on click (no arrow selectors)
+function choice(parent,id,label,items){
+  var l=el('label','',parent); var t=el('span','',l); t.textContent=label;
+  var s=el('select','lcdsel',l);
+  items.forEach(function(name,i){ var o=el('option','',s); o.value=String(i); o.textContent=name; });
+  s.addEventListener('change',function(){ setP(id,+s.value,true); refreshKnobs(); });
+  s.addEventListener('keydown',function(e){ e.stopPropagation(); });
+  ctrls[id]={set:function(){ s.value=String(P[id]|0); }}; ctrls[id].set();
+  return s;
 }
-// --- machined knob (SVG)
+// ---------- machined knob ----------
 var NS='http://www.w3.org/2000/svg';
 function sv(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var a in attrs) e.setAttribute(a,attrs[a]); if(parent) parent.appendChild(e); return e; }
-var knobs={}, gradDone=false, defs=null;
-function ensureDefs(){
-  if(gradDone) return; gradDone=true;
-  var s=sv('svg',{width:0,height:0,style:'position:absolute'},document.body); defs=sv('defs',{},s);
-  var g=sv('radialGradient',{id:'kbody',cx:'40%',cy:'30%',r:'75%'},defs);
-  sv('stop',{offset:'0%','stop-color':'#f4f4f2'},g); sv('stop',{offset:'45%','stop-color':'#b9b8b4'},g); sv('stop',{offset:'100%','stop-color':'#5e5d5a'},g);
-  var g2=sv('linearGradient',{id:'kcap',x1:'0',y1:'0',x2:'0',y2:'1'},defs);
-  sv('stop',{offset:'0%','stop-color':'#2e2d31'},g2); sv('stop',{offset:'100%','stop-color':'#0d0d0f'},g2);
-  var g3=sv('radialGradient',{id:'kshine',cx:'35%',cy:'25%',r:'60%'},defs);
-  sv('stop',{offset:'0%','stop-color':'#ffffff','stop-opacity':'.35'},g3); sv('stop',{offset:'100%','stop-color':'#ffffff','stop-opacity':'0'},g3);
-}
-function arcPath(r,a0,a1){ // angles in degrees, 0 = up, clockwise
+function arcPath(r,a0,a1){ // degrees, 0 = up, clockwise
   if(Math.abs(a1-a0)<0.5) a1=a0+0.5;
   var s=Math.min(a0,a1), e=Math.max(a0,a1);
   var x0=50+r*Math.sin(s*Math.PI/180), y0=50-r*Math.cos(s*Math.PI/180), x1=50+r*Math.sin(e*Math.PI/180), y1=50-r*Math.cos(e*Math.PI/180);
   return 'M'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+r+' '+r+' 0 '+(e-s>180?1:0)+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2);
 }
-function knob(parent,id,x,y,size,col,modType){
-  ensureDefs();
-  var d=el('div','knob',parent,'left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px');
-  var s=sv('svg',{width:size,height:size,viewBox:'0 0 100 100'},d);
-  // scale ticks
-  for(var i=0;i<=10;i++){ var a=(-135+i*27)*Math.PI/180; sv('line',{x1:50+43*Math.sin(a),y1:50-43*Math.cos(a),x2:50+(i%5===0?48:46)*Math.sin(a),y2:50-(i%5===0?48:46)*Math.cos(a),stroke:'#6f6656','stroke-width':i%5===0?2:1.2,'stroke-linecap':'round'},s); }
-  var track=sv('path',{d:arcPath(46,-135,135),fill:'none',stroke:'#0a0a0b','stroke-width':3.2,'stroke-linecap':'round'},s);
-  var valArc=sv('path',{d:'',fill:'none',stroke:col,'stroke-width':2.2,'stroke-linecap':'round',opacity:.75},s);
-  var modArc=null, modDot=null;
-  if(modType){ modArc=sv('path',{d:'',fill:'none',stroke:'#fff3d6','stroke-width':3,'stroke-linecap':'round',opacity:.9},s); modDot=sv('circle',{r:3.2,fill:'#fff3d6',cx:50,cy:4},s); }
-  // shadow + body
-  sv('circle',{cx:51,cy:53,r:38,fill:'#000',opacity:.55},s);
-  var rot=sv('g',{},s);
-  sv('circle',{cx:50,cy:50,r:38,fill:'url(#kbody)'},rot);
-  for(i=0;i<48;i++){ var b=i*7.5*Math.PI/180; sv('line',{x1:50+33.5*Math.sin(b),y1:50-33.5*Math.cos(b),x2:50+38*Math.sin(b),y2:50-38*Math.cos(b),stroke:i%2?'#4a4946':'#e6e5e1','stroke-width':1.3,opacity:.75},rot); }
-  sv('circle',{cx:50,cy:50,r:33,fill:'none',stroke:'#3a3936','stroke-width':1},rot);
-  sv('circle',{cx:50,cy:50,r:30,fill:'#9d9c98'},rot);
-  for(i=0;i<5;i++) sv('circle',{cx:50,cy:50,r:28-i*5,fill:'none',stroke:i%2?'#c9c8c4':'#8c8b87','stroke-width':.8,opacity:.6},rot);
-  sv('circle',{cx:50,cy:50,r:22,fill:'url(#kcap)'},rot);
-  sv('line',{x1:50,y1:31,x2:50,y2:12,stroke:col,'stroke-width':4.2,'stroke-linecap':'round'},rot);
-  sv('circle',{cx:50,cy:50,r:22,fill:'none',stroke:col,'stroke-width':1.2,opacity:.55},rot);
-  sv('circle',{cx:50,cy:50,r:38,fill:'url(#kshine)',style:'pointer-events:none'},s);
-  var val=el('div','kval',d,'top:'+(size+15)+'px');
-  var K={id:id,el:d,col:col,mod:modType,modArc:modArc,modDot:modDot,
-    set:function(){ var v=P[id]; var a=-135+v*270; rot.setAttribute('transform','rotate('+a.toFixed(1)+' 50 50)'); valArc.setAttribute('d',arcPath(46,-135,a)); val.textContent=FMT[PFMT[id]](v); }};
+var knobs={}, SHORT={g_sens:'Velo sens',g_after:'Aftertch',g_vib_rate:'Vib rate',g_vib_depth:'Vib depth',perc_bril:'Brilliance',str_bril:'Brilliance',ens_bril:'Brilliance',ph_vol:'Depth'};
+function knob(parent,id,modType,mini){
+  var w, lb, d, val;
+  if(mini){ w=el('div','mk',parent); d=el('div','knob',w); var tt=el('div','t',w); lb=el('label','',tt); lb.textContent=mini; val=el('div','val',tt); }
+  else { w=el('div','kw',parent); lb=el('label','',w); lb.textContent=SHORT[id]||PLBL[id]; d=el('div','knob',w); }
+  d.setAttribute('data-id',id);
+  var s=sv('svg',{viewBox:'0 0 100 100'},d);
+  sv('path',{'class':'tr',d:arcPath(48,-135,135)},s);
+  var va=sv('path',{'class':'va',d:''},s);
+  var ma=sv('path',{'class':'ma',d:''},s), md=sv('circle',{'class':'md',r:3.6,cx:50,cy:2,opacity:0},s);
+  el('div','base',d); var rot=el('div','rot',d); el('div','face',rot); el('div','ind',rot);
+  if(!mini) val=el('div','val',w);
+  var K={id:id,mod:modType,modArc:ma,modDot:md,valArc:va,rot:rot,el:d,lb:lb,
+    set:function(){ var v=P[id]; var a=-135+v*270; rot.style.transform='rotate('+a.toFixed(1)+'deg)'; va.setAttribute('d',arcPath(48,-135,a)); val.textContent=FMT[PFMT[id]](v); }};
   knobs[id]=K; ctrls[id]=K; K.set();
-  // interaction
-  var dragging=false, sy=0, sv0=0;
-  d.addEventListener('mousedown',function(e){ e.preventDefault(); dragging=true; sy=e.clientY; sv0=P[id]; d.className='knob show'; setP(id,P[id],false,'begin'); document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
-  function mv(e){ if(!dragging) return; var sc=stageScale||1; var dv=(sy-e.clientY)/sc/(e.shiftKey?900:180); var nv=Math.max(0,Math.min(1,sv0+dv)); setP(id,nv,true,'drag'); }
-  function up(){ dragging=false; d.className='knob'; setP(id,P[id],false,'end'); document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
+  var dragging=false, sy=0, sx=0, sv0=0;
+  d.addEventListener('mousedown',function(e){ e.preventDefault(); dragging=true; sy=e.clientY; sx=e.clientX; sv0=P[id]; setP(id,P[id],false,'begin'); document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
+  function mv(e){ if(!dragging) return; var sc=stageScale||1; var dv=((sy-e.clientY)+(e.clientX-sx))/sc/(e.shiftKey?900:180); /* up or right = more, down or left = less */ setP(id,Math.max(0,Math.min(1,sv0+dv)),true,'drag'); }
+  function up(){ dragging=false; setP(id,P[id],false,'end'); document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); }
   d.addEventListener('dblclick',function(){ setP(id,DEF[id],true); });
-  d.addEventListener('mouseenter',function(){ d.className='knob show'; });
-  d.addEventListener('mouseleave',function(){ if(!dragging) d.className='knob'; });
-  d.addEventListener('wheel',function(e){ e.preventDefault(); setP(id,Math.max(0,Math.min(1,P[id]-(e.deltaY>0?1:-1)*(e.shiftKey?.005:.02))),true); },{passive:false});
+  d.addEventListener('wheel',function(e){ e.preventDefault(); var dd=Math.abs(e.deltaX)>Math.abs(e.deltaY)?-e.deltaX:e.deltaY; if(!dd) return; setP(id,Math.max(0,Math.min(1,P[id]-(dd>0?1:-1)*(e.shiftKey?.005:.02))),true); },{passive:false});
   return K;
 }
 function refreshKnobs(){ for(var k in knobs) knobs[k].set(); }
-function kn(parent,id,x,y,size,col,mod){ knob(parent,id,x,y,size,col,mod); lbl(parent,x-14,y+size+3,size+28,PLBL[id]); }
+function knobs_(g,list){ var r=el('div','kn-row',g); list.forEach(function(x){ if(typeof x==='string') knob(r,x); else knob(r,x[0],x[1]); }); return r; }
 
-// ---------------- build modules ----------------
+// ---------------- per-panel LFO: rate, depth, and a jack dragged onto a knob of the same panel ----------------
+var lfoUI={};
+function lfoStrip(main,pn){
+  var g=main.__g, st=el('div','lfo',g);
+  var j=el('div','jack',st); j.title='Drag onto a knob of this panel'; var sk=el('div','sk',j); var lv=el('i','lv',sk); var b=el('b','',j); b.textContent='LFO';
+  knob(st,pn+'_lfo_rate',null,'Rate'); knob(st,pn+'_lfo_depth',null,'Depth');
+  var tg=el('div','ltg',st);
+  var U={pn:pn,led:lv,tgt:tg,jack:sk,group:g}; lfoUI[pn]=U;
+  var did=pn+'_lfo_dest';
+  ctrls[did]={set:function(){ var d=P[did]|0, id=d>0?LFO_T[pn][d-1]:''; tg.textContent=id?'\u2192 '+(SHORT[id]||PLBL[id]).toUpperCase()+' \u2715':'DRAG TO A KNOB'; tg.className='ltg'+(id?' set':''); tg.title=id?'Click to unassign':'';
+    for(var q=0;q<LFO_T[pn].length;q++){ var K=knobs[LFO_T[pn][q]]; if(K) K.el.className='knob'+(LFO_T[pn][q]===id?' lt':''); } }};
+  tg.addEventListener('click',function(){ if(P[did]>0){ setP(did,0,true); } });
+  j.addEventListener('mousedown',function(e){ e.preventDefault(); startCable(U,e); });
+}
+var cableSvg=null, cablePath=null, dragLfo=null, dragHover=null;
+function stagePt(e){ var st=$('stage'), r=st.getBoundingClientRect(), sc=stageScale||1; return {x:(e.clientX-r.left)/sc, y:(e.clientY-r.top)/sc}; }
+function startCable(U,e){
+  if(!cableSvg){ cableSvg=sv('svg',{id:'cable',viewBox:'0 0 1600 900'},$('stage')); cablePath=sv('path',{fill:'none',stroke:'#b46cff','stroke-width':4,'stroke-linecap':'round',opacity:.9},cableSvg); sv('path',{fill:'none',stroke:'#1a0d2e','stroke-width':1.5,opacity:.6},cableSvg); }
+  var jr=U.jack.getBoundingClientRect(), st=$('stage').getBoundingClientRect(), sc=stageScale||1;
+  dragLfo={U:U, x0:(jr.left+jr.width/2-st.left)/sc, y0:(jr.top+jr.height/2-st.top)/sc};
+  cableSvg.style.display='block'; moveCable(e);
+  document.addEventListener('mousemove',moveCable); document.addEventListener('mouseup',endCable);
+}
+function knobUnder(e){ var t=document.elementFromPoint(e.clientX,e.clientY); while(t&&t!==document.body){ if(t.getAttribute&&t.getAttribute('data-id')&&t.className&&String(t.className).indexOf('knob')===0) return t; t=t.parentNode; } return null; }
+function moveCable(e){
+  if(!dragLfo) return; var p=stagePt(e), x0=dragLfo.x0, y0=dragLfo.y0, sag=Math.min(120,Math.abs(p.x-x0)*0.25+40);
+  cablePath.setAttribute('d','M'+x0+' '+y0+' C'+x0+' '+(y0+sag)+' '+p.x+' '+(p.y+sag)+' '+p.x+' '+p.y);
+  var k=knobUnder(e);
+  if(dragHover&&dragHover!==k){ dragHover.className=dragHover.className.replace(/ (drop|nodrop)/g,''); dragHover=null; }
+  if(k&&k!==dragHover){ var ok=LFO_T[dragLfo.U.pn].indexOf(k.getAttribute('data-id'))>=0; k.className+=ok?' drop':' nodrop'; dragHover=k; }
+}
+function endCable(e){
+  document.removeEventListener('mousemove',moveCable); document.removeEventListener('mouseup',endCable);
+  if(cableSvg) cableSvg.style.display='none';
+  if(dragHover){ dragHover.className=dragHover.className.replace(/ (drop|nodrop)/g,''); dragHover=null; }
+  var U=dragLfo&&dragLfo.U; dragLfo=null; if(!U) return;
+  var k=knobUnder(e); if(!k) return;
+  var id=k.getAttribute('data-id'), i=LFO_T[U.pn].indexOf(id);
+  if(i<0){ toast(id.indexOf('_lfo_')>0?'The LFO cannot drive its own knobs':'This LFO drives the knobs of its own panel'); return; }
+  setP(U.pn+'_lfo_dest',i+1,true); toast('LFO \u2192 '+(SHORT[id]||PLBL[id]));
+}
+
+// ---------------- build the panel ----------------
 (function build(){
-  var x=0, m, c;
-  // PERCUSSIVE
-  c=COL.perc; m=module(0,300,'PERCUSSIVE',c); power(m,'perc_on');
-  sect(m,14,46,272,'Voices');
-  radio(m,'perc_preset',['PIANO','HARPSI','HONKY','CLAVI','E.GUITAR','C.GUITAR','FREE'],14,64,272,4,c);
-  sect(m,14,160,272,'Filter · envelope');
-  kn(m,'perc_vol',22,184,52,c); kn(m,'perc_decay',90,184,52,c); kn(m,'perc_bril',158,184,52,c); kn(m,'perc_emph',226,184,52,c);
-  sect(m,14,282,272,'Modulation');
-  kn(m,'perc_trem',22,306,52,c,'trem');
-  tab(m,'perc_sus',96,312,58,'SUSTAIN',c); tab(m,'perc_phase',160,312,58,'PHASER',COL.ph); tab(m,'perc_mod',224,312,62,'MODUL.',c);
-  lbl(m,96,352,190,'→ PHASER · SLOW DELAYS').style.color='#6f6656';
-  // STRINGS
-  x=310; c=COL.str; m=module(x,220,'STRINGS',c); power(m,'str_on');
-  sect(m,14,46,192,'Footage');
-  tab(m,'str_16',14,64,60,"16'",c); tab(m,'str_8',80,64,60,"8'",c); tab(m,'str_4',146,64,60,"4'",c);
-  sect(m,14,116,192,'Envelope · filter');
-  kn(m,'str_att',30,140,52,c); kn(m,'str_rel',136,140,52,c);
-  kn(m,'str_bril',30,226,52,c); kn(m,'str_vol',136,226,52,c);
-  sect(m,14,316,192,'Fast delay lines');
-  kn(m,'str_ens',30,338,52,c,'ens');
-  tab(m,'str_phase',120,346,86,'PHASER',COL.ph);
-  // ENSEMBLE
-  x=540; c=COL.ens; m=module(x,262,'ENSEMBLE',c); power(m,'ens_on');
-  sect(m,14,46,234,'Voices');
-  radio(m,'ens_preset',['BRASS','REED','ACCORDION'],14,64,234,3,c);
-  sect(m,14,116,234,'VCF · envelope');
-  kn(m,'ens_att',24,140,52,c); kn(m,'ens_sus',105,140,52,c); kn(m,'ens_vol',186,140,52,c);
-  kn(m,'ens_bril',58,226,52,c); kn(m,'ens_emph',152,226,52,c);
-  sect(m,14,316,234,'Routing');
-  tab(m,'ens_phase',14,346,112,'PHASER',COL.ph); tab(m,'ens_mod',136,346,112,'MODULATION',c);
-  // VOCAL CHORUS
-  x=812; c=COL.cho; m=module(x,306,'VOCAL CHORUS',c); power(m,'cho_on');
-  sect(m,14,46,278,'Voices');
-  radio(m,'cho_preset',['CHORUS I','CHORUS II','CHORUS III','FREE'],14,64,278,4,c);
-  sect(m,14,116,278,'Footage');
-  tab(m,'cho_16',14,134,62,"16'",c); tab(m,'cho_8',82,134,62,"8'",c); tab(m,'cho_4',150,134,62,"4'",c); tab(m,'cho_double',218,134,74,'DOUBLE',c);
-  sect(m,14,186,278,'VCF · VCA · tuning');
-  kn(m,'cho_att',30,210,52,c); kn(m,'cho_sus',127,210,52,c); kn(m,'cho_vol',224,210,52,c);
-  kn(m,'cho_cut',30,300,52,c); kn(m,'cho_res',127,300,52,c); kn(m,'cho_tune',224,300,52,c);
-  lbl(m,14,392,278,'OWN OUTPUT PATH · NOT PHASED').style.color='#6f6656';
-  // PHASER
-  x=1128; c=COL.ph; m=module(x,186,'PHASER',c);
-  sect(m,14,46,158,'Sweep');
-  var sw=el('div','sweep',m,'left:22px;top:70px;width:142px'); var leds=[]; for(var i=0;i<10;i++){ leds.push(el('i','',sw,'left:'+(i*15)+'px')); }
+  var g, c, b;
+  // row 1
+  g=group('row1','PERCUSSIVE',1.3,'perc_on');
+  c=col(g); choice(c,'perc_preset','Voice',['Piano','Harpsichord','Honky tonk','Clavichord','E. guitar','C. guitar','Free']);
+  b=el('div','g3',c); tog(b,'perc_sus','Sus'); tog(b,'perc_phase','Phas'); tog(b,'perc_mod','Mod');
+  knobs_(g,['perc_vol','perc_decay','perc_bril','perc_emph',['perc_trem','trem']]); lfoStrip(g,'perc');
+  g=group('row1','STRINGS',1.15,'str_on');
+  c=col(g,'');  c.style.minWidth='132px';
+  b=el('div','g3',c); tog(b,'str_16',"16'"); tog(b,'str_8',"8'"); tog(b,'str_4',"4'");
+  tog(c,'str_phase','To phaser');
+  knobs_(g,['str_att','str_rel','str_bril','str_vol',['str_ens','ens']]); lfoStrip(g,'str');
+  g=group('row1','ENSEMBLE',1.2,'ens_on');
+  c=col(g); choice(c,'ens_preset','Voice',['Brass','Reed','Accordion']);
+  b=el('div','g2',c); tog(b,'ens_phase','Phaser'); tog(b,'ens_mod','Modul.');
+  knobs_(g,['ens_att','ens_sus','ens_bril','ens_emph','ens_vol']); lfoStrip(g,'ens');
+  // row 2
+  g=group('row2','VOCAL CHORUS',1.2,'cho_on');
+  c=col(g); choice(c,'cho_preset','Voice',['Chorus I','Chorus II','Chorus III','Free']);
+  b=el('div','g2',c); tog(b,'cho_16',"16'"); tog(b,'cho_8',"8'"); tog(b,'cho_4',"4'"); tog(b,'cho_double','Double');
+  knobs_(g,['cho_att','cho_sus','cho_cut','cho_res','cho_tune','cho_vol']); lfoStrip(g,'cho');
+  g=group('row2','PHASER',1.2);
+  (function(gm){ var gg=gm.__g, pb=el('button','btn xs tpow',gg,'left:'+(28+6*10.2)+'px'); el('i','lamp',pb); var ps=el('span','',pb); ps.textContent='ON';
+    var SECS=['perc','str','ens'];
+    pb.addEventListener('click',function(){ if(phRouted()){ SECS.forEach(function(x){ setP(x+'_phase',0,true); }); } else phAutoRoute(); });
+    var upd=function(){ var on=phRouted(); pb.className='btn xs tpow'+(on?' on':''); gg.className='group'+(on?'':' off'); };
+    SECS.forEach(function(x){ var pv=ctrls[x+'_phase']; ctrls[x+'_phase']={set:function(){ if(pv) pv.set(); upd(); }}; });
+    window.__phUpd=upd; })(g);
+  c=col(g); c.style.minWidth='150px';
+  var lab=el('label','',c); lab.textContent='Sweep'; var sw=el('div','sweep',c); var leds=[]; for(var i=0;i<9;i++) leds.push(el('i','',sw));
   window.__sweepLeds=leds;
-  kn(m,'ph_speed',67,98,52,c,'phaser');
-  kn(m,'ph_vol',22,192,52,c); kn(m,'ph_emph',112,192,52,c);
-  sect(m,14,282,158,'Rate');
-  tab(m,'ph_fast',14,306,158,'FAST / SLOW',c);
-  lbl(m,14,352,158,'PERC · STRINGS · ENSEMBLE').style.color='#6f6656';
-  // GENERAL
-  x=1324; c=COL.gen; m=module(x,210,'GENERAL',c);
-  sect(m,14,46,182,'Keyboard');
-  tab(m,'g_double',14,64,88,'DBL OCTAVE',c); tab(m,'g_touch',108,64,88,'TOUCH',c);
-  kn(m,'g_sens',30,114,46,c); kn(m,'g_after',134,114,46,c);
-  sect(m,14,184,182,'Pedal vibrato');
-  kn(m,'g_vib_rate',30,208,46,c); kn(m,'g_vib_depth',134,208,46,c,'vib');
-  sect(m,14,278,182,'Noise → / Master');
-  tab(m,'g_noise_perc',14,298,56,'PERC',c); tab(m,'g_noise_ens',77,298,56,'ENS',c); tab(m,'g_noise_ph',140,298,56,'PHAS',c);
-  kn(m,'g_tune',30,350,46,c); kn(m,'g_vol',134,350,46,c);
+  tog(c,'ph_fast','Fast');
+  var il=el('label','',c); il.textContent='Input'; b=el('div','g3 phin',c); tog(b,'perc_phase','Perc'); tog(b,'str_phase','Str'); tog(b,'ens_phase','Ens');
+  knobs_(g,[['ph_speed','phaser'],'ph_vol','ph_emph']); lfoStrip(g,'ph');
+  g=group('row2','GENERAL',1.6); g.__g.className+=' gcomp';
+  c=col(g); c.style.minWidth='138px';
+  b=el('div','g2',c); tog(b,'g_double','Dbl oct'); tog(b,'g_touch','Touch');
+  var nl=el('label','',c); nl.textContent='Noise to';
+  b=el('div','g3',c); tog(b,'g_noise_perc','Perc'); tog(b,'g_noise_ens','Ens'); tog(b,'g_noise_ph','Phas');
+  knobs_(g,['g_sens','g_after','g_vib_rate',['g_vib_depth','vib'],'g_tune','g_vol','g_space']); lfoStrip(g,'g');
+  for(var q=0;q<LFO_PANELS.length;q++) ctrls[LFO_PANELS[q]+'_lfo_dest'].set();
+  // row 3: global ADSR (shapes every section when ON; off = each section keeps its own envelope)
+  g=group('row3','ADSR \u00b7 GLOBAL ENVELOPE',0.85,'adsr_on');
+  var av=el('div','adsrv',g); var acv=el('canvas','',av); window.__adsrCv=acv;
+  knobs_(g,['adsr_att','adsr_dec','adsr_sus','adsr_rel']);
+  // XY EQ: draw a path in the window; the bell band (X = frequency, Y = gain) replays it at every key strike
+  g=group('row3','XY EQ \u00b7 PATH PER KEY STRIKE',1,'eq_on');
+  var xv=el('div','adsrv eqv',g); xv.style.width='430px'; var xcv=el('canvas','',xv); window.__eqCv=xcv; eqPad(xv);
+  c=col(g); c.style.minWidth='96px'; tog(c,'eq_loop','Loop'); var rb=el('button','btn tg',c); el('i','lamp',rb); var rs=el('span','',rb); rs.textContent='Reset';
+  rb.addEventListener('click',function(){ for(var q=0;q<16;q++){ setP('eq_p'+q+'x',DEF['eq_p'+q+'x'],true); setP('eq_p'+q+'y',DEF['eq_p'+q+'y'],true); } toast('XY EQ: default path'); });
+  knobs_(g,['eq_time','eq_q']);
+  // FX page: WaveTape echo -> WaveSky reverb
+  g=group('fxrow','WAVETAPE \u00b7 TAPE ECHO',1,'tp_on');
+  g.style.flexDirection='column'; var fv=el('div','fxv',g); var fcv=el('canvas','',fv); window.__tapeCv=fcv; var fr=el('div','fxctl',g); g=fr;
+  c=col(g); choice(c,'tp_mode','Heads',TAPE_MODES); choice(c,'tp_type','Delay type',['L / R','Ping-pong','M / S']);
+  var tn=el('div','fxnote',c); tn.innerHTML='3-head tape echo with spring reverb.<br>Modes 5-12 add the spring.';
+  var ks=el('div','kstack',g); knobs_(ks,['tp_rate','tp_fb','tp_echo','tp_spring','tp_mix']); knobs_(ks,['tp_bass','tp_treble','tp_flutter','tp_noise','tp_width']);
+  g=group('fxrow','WAVESKY \u00b7 REVERB',1.2,'sk_on');
+  g.style.flexDirection='column'; fv=el('div','fxv',g); fcv=el('canvas','',fv); window.__skyCv=fcv; fr=el('div','fxctl',g); g=fr;
+  c=col(g); choice(c,'sk_mach','Machine',SKY_MACH); tog(c,'sk_freeze','Freeze');
+  var sn=el('div','fxnote',c); sn.innerHTML='A and B change with the machine.';
+  ks=el('div','kstack',g); knobs_(ks,['sk_decay','sk_size','sk_pre','sk_diff','sk_a','sk_mix']); knobs_(ks,['sk_tone','sk_low','sk_width','sk_mdepth','sk_mrate','sk_b']);
+  var prevM=ctrls.sk_mach; ctrls.sk_mach={set:function(){ prevM.set(); var ab=SKY_AB[P.sk_mach|0]; knobs.sk_a.lb.textContent=ab[0]; knobs.sk_b.lb.textContent=ab[1]; knobs.sk_a.set(); knobs.sk_b.set(); }}; ctrls.sk_mach.set();
+  var fxLamp=function(){ $('fxBtn').className='btn'+(document.body.className.indexOf('fx')>=0?' on':'')+(P.tp_on>.5||P.sk_on>.5?' lit':''); };
+  ['tp_on','sk_on'].forEach(function(id){ var pv=ctrls[id]; ctrls[id]={set:function(){ pv.set(); fxLamp(); }}; });
+  $('fxBtn').addEventListener('click',function(){ var on=document.body.className.indexOf('fx')<0; document.body.className=on?'fx':''; $('fxPage').className=on?'on':''; fxLamp(); });
+  $('fxBack').addEventListener('click',function(){ document.body.className=''; $('fxPage').className=''; fxLamp(); });
+  fxLamp();
 })();
 
+// ======================================================================
+// LCD INFO + VU METERS (crisp: canvases rendered at device pixels x stage scale)
+// ======================================================================
+var NOTE_N=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var heldKeys={}, lastNote=-1;
+function drawInfo(){
+  var parts=[], PV=['PIANO','HARPSI','HONKY','CLAVI','E.GTR','C.GTR','FREE'], EV=['BRASS','REED','ACCORD.'], CV=['CHORUS I','CHORUS II','CHORUS III','FREE CHOIR'];
+  if(P.perc_on>.5) parts.push(PV[P.perc_preset|0]);
+  if(P.str_on>.5){ var f=[]; if(P.str_16>.5)f.push("16'"); if(P.str_8>.5)f.push("8'"); if(P.str_4>.5)f.push("4'"); parts.push('STRINGS '+(f.join('+')||'--')); }
+  if(P.ens_on>.5) parts.push(EV[P.ens_preset|0]);
+  if(P.cho_on>.5) parts.push(CV[P.cho_preset|0]+(P.cho_double>.5?' DBL':''));
+  if(P.perc_phase>.5||P.str_phase>.5||P.ens_phase>.5) parts.push('PHASER');
+  if(P.g_double>.5) parts.push('DBL OCT');
+  $('pline').textContent=parts.join(' \u00b7 ')||'ALL SECTIONS OFF';
+}
+function drawNote(){
+  var n=0; for(var k in heldKeys) n++;
+  $('noteN').textContent=lastNote<0?'--':NOTE_N[lastNote%12]+(Math.floor(lastNote/12)-1);
+  $('noteS').textContent=n?n+(n>1?' KEYS':' KEY'):'NO KEYS';
+}
+var VU=(function(){
+  var M=[{cv:$('vuL'),lab:'L',v:-30,pk:-90,pkT:0,led:0},{cv:$('vuR'),lab:'R',v:-30,pk:-90,pkT:0,led:0}];
+  var REF=-18, A0=-55*Math.PI/180, A1=55*Math.PI/180, W=216, H=102, last=performance.now(), face=null, faceKey='';
+  function cl(x,a,b){ return Math.max(a,Math.min(b,x)); }
+  function frac(db){ return (Math.pow(10,cl(db,-24,4)/20)-0.1)/(1.4125-0.1); }
+  function ang(db){ return A0+(A1-A0)*frac(db); }
+  var cx=W/2, R=114, cy=R+10;
+  function drawFace(d){
+    var c=document.createElement('canvas'); c.width=Math.round(W*d); c.height=Math.round(H*d); var g=c.getContext('2d'); g.scale(d,d);
+    var bg=g.createRadialGradient(W/2,H*.62,4,W/2,H*.62,W*.62); bg.addColorStop(0,'#5c1612'); bg.addColorStop(.4,'#36100c'); bg.addColorStop(.75,'#1e0907'); bg.addColorStop(1,'#0c0403'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+    var vg=g.createLinearGradient(0,0,0,H); vg.addColorStop(0,'rgba(0,0,0,.45)'); vg.addColorStop(.25,'rgba(0,0,0,0)'); vg.addColorStop(.8,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.5)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
+    g.lineCap='butt';
+    g.lineWidth=5; g.strokeStyle='#ff2a1a'; g.beginPath(); g.arc(cx,cy,R-3,ang(0)-Math.PI/2,ang(3)-Math.PI/2); g.stroke();
+    g.lineWidth=1.2; g.strokeStyle='rgba(255,240,232,.75)'; g.beginPath(); g.arc(cx,cy,R-5,ang(-20)-Math.PI/2,ang(0)-Math.PI/2); g.stroke();
+    var majors=[-20,-10,-7,-5,-3,-2,-1,0,1,2,3], labels=[-20,-10,-7,-5,-3,0,3];
+    for(var db=-20;db<=3;db+=0.5){ var isM=majors.indexOf(db)>=0; if(!isM&&(db<-10?(db%2!==0):(Math.abs(db%1)!==0.5))) continue;
+      var a=ang(db)-Math.PI/2, r0=R-(isM?14:10), r1=R-5; g.strokeStyle=db>0?'#ff3a28':'#fff3ec'; g.lineWidth=isM?1.8:1;
+      g.beginPath(); g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0); g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1); g.stroke(); }
+    // numerals: bigger, bold, dark halo for contrast, fewer labels so they never crowd
+    g.font='700 13px "Saira Semi Condensed",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
+    labels.forEach(function(db){ var a=ang(db)-Math.PI/2, r=R-27, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r, t=(db>0?'+':'')+db;
+      g.lineWidth=3; g.strokeStyle='rgba(20,4,2,.85)'; g.strokeText(t,x,y); g.fillStyle=db>0?'#ff5a44':'#fff6f0'; g.fillText(t,x,y); });
+    g.font='400 12px "Michroma",sans-serif'; g.fillStyle='#ff2a1a'; g.fillText('VU',W/2,H*0.62);
+    var sh=g.createLinearGradient(0,0,W,H); sh.addColorStop(0,'rgba(255,255,255,.08)'); sh.addColorStop(.45,'rgba(255,255,255,0)'); g.fillStyle=sh; g.fillRect(0,0,W,H*.5);
+    return c;
+  }
+  function frame(){
+    var now=performance.now(), dt=Math.min(.1,(now-last)/1000); last=now;
+    var d=(window.devicePixelRatio||1)*(stageScale||1); d=Math.max(1,Math.min(4,d)); var key=d.toFixed(3);
+    if(faceKey!==key){ faceKey=key; face=drawFace(d); M.forEach(function(m){ m.cv.width=Math.round(W*d); m.cv.height=Math.round(H*d); }); }
+    var rms=[mon.rl||0,mon.rr||0], pks=[mon.pl||0,mon.pr||0];
+    M.forEach(function(m,i){
+      var g=m.cv.getContext('2d'); g.setTransform(d,0,0,d,0,0);
+      var rdb=20*Math.log(rms[i]+1e-6)/Math.LN10, pdb=20*Math.log(pks[i]+1e-9)/Math.LN10, vu=rdb-REF, k=1-Math.exp(-dt/.3);
+      m.v+=(Math.max(-24,vu)-m.v)*k;
+      if(pdb>m.pk||now-m.pkT>1500){ m.pk=pdb; m.pkT=now; } if(pdb>-1) m.led=now;
+      g.drawImage(face,0,0,W,H);
+      var a=ang(m.v)-Math.PI/2, tip=R-4, base=R*.55;
+      g.strokeStyle='rgba(0,0,0,.5)'; g.lineWidth=2.2; g.beginPath(); g.moveTo(cx+2+Math.cos(a)*base,cy+2+Math.sin(a)*base); g.lineTo(cx+2+Math.cos(a)*tip,cy+2+Math.sin(a)*tip); g.stroke();
+      g.strokeStyle='#ffe9de'; g.shadowColor='rgba(255,60,30,.9)'; g.shadowBlur=4; g.lineWidth=1.5; g.beginPath(); g.moveTo(cx+Math.cos(a)*base,cy+Math.sin(a)*base); g.lineTo(cx+Math.cos(a)*tip,cy+Math.sin(a)*tip); g.stroke(); g.shadowBlur=0;
+      // readout strip
+      g.fillStyle='rgba(6,2,1,.92)'; g.fillRect(0,H-20,W,20); g.fillStyle='rgba(255,60,30,.35)'; g.fillRect(0,H-20,W,1);
+      g.font='700 12px "SF Mono",Menlo,Consolas,monospace'; g.textBaseline='middle';
+      g.textAlign='left'; g.fillStyle='#8f7268'; g.fillText('PK',6,H-10); g.fillStyle='#fff3ec'; g.fillText(m.pk<-60?'-INF':m.pk.toFixed(1),26,H-10);
+      g.textAlign='right'; g.fillStyle='#ff5a44'; g.fillText((m.v>0?'+':'')+Math.max(-20,m.v).toFixed(1)+' VU',W-6,H-10);
+      g.textAlign='center'; g.font='400 11px "Michroma",sans-serif'; g.fillStyle='#e8c8be'; g.fillText(m.lab,W/2,H-10);
+      var on=now-m.led<600; g.beginPath(); g.arc(W-10,10,3.6,0,Math.PI*2); g.fillStyle=on?'#ff2a1a':'#3a1210'; g.fill(); if(on){ g.shadowColor='#ff2a1a'; g.shadowBlur=8; g.fill(); g.shadowBlur=0; }
+      g.lineWidth=.8; g.strokeStyle='rgba(0,0,0,.7)'; g.stroke();
+      g.font='600 8px "Saira Semi Condensed",sans-serif'; g.textAlign='right'; g.fillStyle='rgba(255,200,190,.7)'; g.fillText('PEAK',W-17,10);
+    });
+  }
+  return {frame:frame, reset:function(){ faceKey=''; }};
+})();
 // ======================================================================
 // KEYBOARD, WHEELS, MIDI, QWERTY
 // ======================================================================
-var LOW=36, HIGH=96, keyEls={}, down={};
-(function(){
-  var K=$('keys'); var nW=0; for(var n=LOW;n<=HIGH;n++) if([1,3,6,8,10].indexOf(n%12)<0) nW++;
-  var ww=1402/nW, wi=0;
-  for(n=LOW;n<=HIGH;n++){
-    var isB=[1,3,6,8,10].indexOf(n%12)>=0, e;
-    if(!isB){ e=el('div','wk',K,'left:'+(wi*ww)+'px;width:'+(ww-1.5)+'px'); wi++; }
-    else { e=el('div','bk',K,'left:'+(wi*ww-ww*0.32)+'px;width:'+(ww*0.62)+'px'); }
-    (function(nn,ee){ ee.addEventListener('mousedown',function(ev){ ev.preventDefault(); firstGesture(); var vv=isB?Math.min(127,40+ev.offsetY/166*87):Math.min(127,40+ev.offsetY/270*87); noteOn(nn,Math.round(vv)); mouseNote=nn; });
-      ee.addEventListener('mouseenter',function(ev){ if(ev.buttons&1&&mouseNote!==null&&mouseNote!==nn){ noteOff(mouseNote); noteOn(nn,96); mouseNote=nn; } }); })(n,e);
-    keyEls[n]=e;
-  }
-})();
+var keyEls={}; // the on-screen keyboard was removed (v1.1): computer keys and MIDI play the synth
 var mouseNote=null;
 document.addEventListener('mouseup',function(){ if(mouseNote!==null){ noteOff(mouseNote); mouseNote=null; } });
 function keyVis(n,on){ var e=keyEls[n]; if(!e) return; var b=e.className.indexOf('bk')===0; e.className=(b?'bk':'wk')+(on?' dn':''); }
-function noteOn(n,v){ if(PLUGIN){ send({t:'on',n:n,v:v}); keyVis(n,true); return; } if(!audioOn){ startAudio(); hideStart(); } send({t:'on',n:n,v:v}); keyVis(n,true); }
-function noteOff(n){ send({t:'off',n:n}); keyVis(n,false); }
+function noteOn(n,v){ heldKeys[n]=1; lastNote=n; drawNote(); if(PLUGIN){ send({t:'on',n:n,v:v}); keyVis(n,true); return; } if(!audioOn){ startAudio(); hideStart(); } send({t:'on',n:n,v:v}); keyVis(n,true); }
+function noteOff(n){ delete heldKeys[n]; drawNote(); send({t:'off',n:n}); keyVis(n,false); }
 // wheels
 var bendV=0, modV=0;
-function wheel(id,markId,spring,cb){
-  var w=$(id), mk=$(markId), val=spring?0.5:0, drag=false, sy=0, v0=0;
-  function draw(){ mk.style.top=(160-val*154)+'px'; }
-  w.addEventListener('mousedown',function(e){ e.preventDefault(); drag=true; sy=e.clientY; v0=val; });
-  document.addEventListener('mousemove',function(e){ if(!drag) return; val=Math.max(0,Math.min(1,v0+(sy-e.clientY)/(stageScale||1)/150)); draw(); cb(val); });
-  document.addEventListener('mouseup',function(){ if(!drag) return; drag=false; if(spring){ val=0.5; draw(); cb(val); } });
-  draw(); return {set:function(v){ val=v; draw(); }};
-}
-var wB=wheel('wBend','mBend',true,function(v){ bendV=v*2-1; send({t:'pb',v:bendV}); });
-var wM=wheel('wMod','mMod',false,function(v){ modV=v; send({t:'mw',v:v}); });
+var wB={set:function(){}}, wM={set:function(){}}; // wheels removed with the keyboard: MIDI bend / mod wheel still work
 // qwerty
 var QMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15}; var oct=0, qDown={};
 function dialogOpen(){ return $('dlgBack').style.display==='block'; }
 document.addEventListener('keydown',function(e){
-  if(dialogOpen()||e.metaKey||e.ctrlKey) return;
+  if(e.metaKey||e.ctrlKey||e.altKey){ releaseQ(); return; }
+  if(dialogOpen()) return;
   var k=(e.key||'').toLowerCase();
-  if(k===' '){ e.preventDefault(); send({t:'panic'}); for(var n in keyEls) keyVis(+n,false); return; }
-  if(k==='z'){ oct=Math.max(-2,oct-1); $('octLbl').textContent='OCT '+oct; return; }
-  if(k==='x'){ oct=Math.min(2,oct+1); $('octLbl').textContent='OCT '+(oct>0?'+':'')+oct; return; }
+  if(k===' '){ e.preventDefault(); qDown={}; send({t:'panic'}); for(var n in keyEls) keyVis(+n,false); heldKeys={}; drawNote(); return; }
+  if(k==='z'){ oct=Math.max(-2,oct-1); toast('Computer keys: octave '+oct); return; }
+  if(k==='x'){ oct=Math.min(2,oct+1); toast('Computer keys: octave '+(oct>0?'+':'')+oct); return; }
   if(QMAP.hasOwnProperty(k)&&!qDown[k]){ firstGesture(); var n2=60+oct*12+QMAP[k]; qDown[k]=n2; noteOn(n2,100); }
 });
-document.addEventListener('keyup',function(e){ var k=(e.key||'').toLowerCase(); if(qDown[k]){ noteOff(qDown[k]); delete qDown[k]; } });
+function releaseQ(){ for(var qk in qDown){ noteOff(qDown[qk]); } qDown={}; }
+document.addEventListener('keyup',function(e){ var k=(e.key||'').toLowerCase(); if(k==='meta'||k==='control'||k==='alt'||k==='os'){ releaseQ(); return; } if(qDown[k]){ noteOff(qDown[k]); delete qDown[k]; } });
+// a held key whose keyup never arrives (Cmd/Ctrl shortcut, focus moved to a menu, window hidden) would hang: release them all
+window.addEventListener('blur',function(){ releaseQ(); });
+document.addEventListener('visibilitychange',function(){ if(document.hidden) releaseQ(); });
+document.addEventListener('focusin',function(e){ var t=e.target&&e.target.tagName; if(t==='SELECT'||t==='INPUT') releaseQ(); });
 // MIDI
 var midiT=0;
 function midiMsg(d){
@@ -508,8 +752,8 @@ if(!PLUGIN&&navigator.requestMIDIAccess){
 // ======================================================================
 var cur={bank:'F',idx:0,name:'Init'}, dirty=false, userP=[];
 function markDirty(){ if(!dirty){ dirty=true; drawPName(); emit({type:'presetName',presetName:cur.name+' *'}); } }
-function drawPName(){ $('pname').textContent=cur.name+(dirty?' *':''); $('pbank').textContent=cur.bank==='F'?'FACTORY '+(cur.idx+1)+'/'+FACTORY.length:'USER '+(cur.idx+1)+'/'+userP.length; }
-function applyPreset(obj){ for(var k in DEF){ P[k]=(obj&&obj[k]!==undefined)?obj[k]:DEF[k]; } for(var c in ctrls) ctrls[c].set(); send({t:'all',v:P}); }
+function drawPName(){ $('pname').textContent=cur.name+(dirty?' *':''); var n=cur.idx+1; $('pbank').textContent='PRESET '+(n<10?'0':'')+n+' \u00b7 '+(cur.bank==='F'?'FACTORY':'USER'); drawInfo(); }
+function applyPreset(obj){ for(var k in DEF){ P[k]=(obj&&obj[k]!==undefined)?obj[k]:DEF[k]; } for(var c in ctrls) ctrls[c].set(); send({t:'all',v:P}); drawInfo(); }
 function loadF(i){ cur={bank:'F',idx:i,name:FACTORY[i].name}; dirty=false; applyPreset(FACTORY[i].p); drawPName(); }
 function loadU(i){ var u=userP[i]; if(!u) return; cur={bank:'U',idx:i,name:u.name}; dirty=false; applyPreset(u.p); drawPName(); }
 var DB=null;
@@ -519,6 +763,7 @@ function dbOpen(cb){
 function lsGet(){ try{ return JSON.parse(localStorage.getItem('wavepolychrome_presets')||'[]'); }catch(e){ return []; } }
 function lsSet(a){ try{ localStorage.setItem('wavepolychrome_presets',JSON.stringify(a)); }catch(e){} }
 function userList(cb){
+  if(DEMO){ userP=[]; cb(userP); return; }
   if(PLUGIN){ cb(userP); return; }
   if(DB){ try{ var out=[]; var tx=DB.transaction('presets','readonly'); var rq=tx.objectStore('presets').openCursor(); rq.onsuccess=function(){ var c=rq.result; if(c){ out.push(c.value); c.continue(); } else { out.sort(function(a,b){return a.name.toLowerCase()<b.name.toLowerCase()?-1:1;}); userP=out; cb(out); } }; rq.onerror=function(){ userP=lsGet(); cb(userP); }; return; }catch(e){} }
   userP=lsGet(); cb(userP);
@@ -546,6 +791,7 @@ $('dlgNo').addEventListener('click',function(){ dlgClose(false); });
 $('dlgIn').addEventListener('keydown',function(e){ e.stopPropagation(); if(e.key==='Enter') dlgClose(true); if(e.key==='Escape') dlgClose(false); });
 $('dlgIn').addEventListener('keyup',function(e){ e.stopPropagation(); });
 function doSave(){
+  if(DEMO){ try{ window.open(KOFI,'_blank','noopener'); }catch(e){} return; }
   dialog('Save preset as',true,cur.bank==='U'?cur.name:(cur.name==='Init'?'My Preset':cur.name+' (user)'),function(ok,name){
     if(!ok) return; name=(name||'').replace(/^\s+|\s+$/g,'').slice(0,32); if(!name) return;
     var exists=userP.some(function(u){return u.name===name;});
@@ -559,21 +805,26 @@ function step(dir){
 }
 function buildMenu(){
   var m=$('menu'); m.innerHTML='';
-  var g=el('div','grp',m); g.textContent='FACTORY';
-  FACTORY.forEach(function(f,i){ var it=el('div','it'+(cur.bank==='F'&&cur.idx===i?' sel':''),m); it.textContent=f.name; it.addEventListener('click',function(){ loadF(i); m.style.display='none'; }); });
-  g=el('div','grp',m); g.textContent='USER';
-  if(!userP.length){ var e=el('div','it',m,'color:#6f5a3c;cursor:default'); e.textContent='— none yet (SAVE) —'; }
-  userP.forEach(function(u,i){ var it=el('div','it'+(cur.bank==='U'&&cur.idx===i?' sel':''),m); it.textContent=u.name; var x=el('span','x',it); x.textContent='✕';
+  var top=el('div','mtop',m); var tt=el('span','ttl',top); tt.textContent='FACTORY PRESETS \u00b7 '+FACTORY.length+' SOUNDS';
+  var it0=el('div','it'+(cur.bank==='F'&&cur.idx===0?' sel':''),top); it0.textContent='Init'; it0.addEventListener('click',function(){ loadF(0); m.style.display='none'; });
+  var cols=el('div','cols',m), colEl={};
+  CATS.forEach(function(c){ var cl=el('div','colm',cols); var g=el('div','grp',cl); g.textContent=c; colEl[c]=cl; });
+  FACTORY.forEach(function(f,i){ if(!colEl[f.cat]) return; var it=el('div','it'+(cur.bank==='F'&&cur.idx===i?' sel':''),colEl[f.cat]); it.textContent=f.name; it.addEventListener('click',function(){ loadF(i); m.style.display='none'; }); });
+  if(DEMO){ var dn=el('div','demo-note',m); dn.innerHTML='Demo version: '+FACTORY.length+' of the '+FULL_N+' factory presets, saving disabled. The plugin (VST3 \u00b7 AU \u00b7 Standalone) has every preset and unlimited user presets: <a href="'+KOFI+'" target="_blank" rel="noopener">get the full version on Ko-fi</a>'; return; }
+  var uc=el('div','colm',cols); var g=el('div','grp',uc); g.textContent='USER';
+  if(!userP.length){ var e=el('div','it',uc,'color:#5e4f80;cursor:default'); e.textContent='\u2014 none yet (SAVE) \u2014'; }
+  userP.forEach(function(u,i){ var it=el('div','it'+(cur.bank==='U'&&cur.idx===i?' sel':''),uc); it.textContent=u.name; var x=el('span','x',it); x.textContent='✕';
     it.addEventListener('click',function(ev){ if(ev.target===x) return; loadU(i); m.style.display='none'; });
     x.addEventListener('click',function(ev){ ev.stopPropagation(); m.style.display='none'; dialog('Delete user preset “'+u.name+'”?',false,'',function(ok){ if(ok) userDel(u.name,function(){ userList(function(){ if(cur.bank==='U'){ cur.bank='F'; cur.idx=0; } drawPName(); toast('Deleted'); }); }); }); });
   });
-  if(!PLUGIN){ g=el('div','grp',m); g.textContent='FILE'; var im=el('div','it',m); im.textContent='Import preset file…'; im.addEventListener('click',function(){ m.style.display='none'; $('fileIn').click(); }); }
 }
 $('lcd').addEventListener('click',function(e){ e.stopPropagation(); var m=$('menu'); if(m.style.display==='block'){ m.style.display='none'; return; } userList(function(){ buildMenu(); m.style.display='block'; }); });
 document.addEventListener('mousedown',function(e){ var m=$('menu'); if(m.style.display==='block'&&!m.contains(e.target)&&e.target!==$('lcd')&&!$('lcd').contains(e.target)) m.style.display='none'; });
-$('prevP').addEventListener('click',function(){ step(-1); });
-$('nextP').addEventListener('click',function(){ step(1); });
+$('impP').addEventListener('click',function(){ $('fileIn').click(); });
 $('saveP').addEventListener('click',function(){ doSave(); });
+if(DEMO){ (function(){ var sb=$('saveP'); sb.textContent='Full version'; sb.title='Demo: saving is disabled. Get the full plugin on Ko-fi'; $('expP').style.display='none'; $('impP').style.display='none';
+  var sub=document.querySelector('.brand .sub'); if(sub) sub.innerHTML='Polyphonic combo synthesizer &middot; demo';
+  try{ document.title='WavePolyChrome \u00b7 Demo'; }catch(e){} })(); }
 $('expP').addEventListener('click',function(){
   var name=cur.name||'WavePolyChrome'; var data=JSON.stringify({app:'WavePolyChrome',v:1,name:name,p:P},null,1);
   try{ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download=name.replace(/[^\w\- ]+/g,'_')+'.wpchrome'; document.body.appendChild(a); a.click(); setTimeout(function(){ document.body.removeChild(a); },100); toast('Exported'); }catch(e){ toast('Export failed'); }
@@ -590,11 +841,136 @@ var toastT=0; function toast(t){ var e=$('toast'); e.textContent=t; e.style.opac
 var stageScale=1, lastW=0, lastH=0;
 function fit(){ var w=window.innerWidth||document.documentElement.clientWidth, h=window.innerHeight||document.documentElement.clientHeight; if(!w||!h) return; if(w===lastW&&h===lastH) return; lastW=w; lastH=h;
   var s=Math.min(w/1600,h/900); if(!(s>0)) s=1; stageScale=s; var st=$('stage'); st.style.transform='scale('+s+')'; st.style.left=Math.max(0,(w-1600*s)/2)+'px'; st.style.top=Math.max(0,(h-900*s)/2)+'px'; }
-var lph={ph:0,tr:0,vb:0,en:0}, lastT=0;
+// global ADSR display (VFD style): curve from the knobs + a dot that follows the played keys
+function phRouted(){ return P.perc_phase>.5||P.str_phase>.5||P.ens_phase>.5; }
+// the phaser only treats the sections whose Phaser tab is lit: route the sections that are playing (strings if none)
+function phAutoRoute(){ var any=false; ['perc','str','ens'].forEach(function(x){ if(P[x+'_on']>.5){ setP(x+'_phase',1,true); any=true; } }); if(!any) setP('str_phase',1,true);
+  toast('Phaser on: '+['perc','str','ens'].filter(function(x){ return P[x+'_phase']>.5; }).map(function(x){ return {perc:'Percussive',str:'Strings',ens:'Ensemble'}[x]; }).join(' + ')); }
+var aUI={lv:0,st:0,held:false,key:''};
+// XY EQ pad: mouse path -> 16 points (equal spacing along the drawn line) -> eq_pNx / eq_pNy parameters
+var eqDraw=null;
+function eqPad(box){
+  var pos=function(e){ var r=box.getBoundingClientRect(); return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,1-(e.clientY-r.top)/r.height))]; };
+  box.addEventListener('mousedown',function(e){ e.preventDefault(); eqDraw=[pos(e)];
+    var mv=function(ev){ var p=pos(ev), l=eqDraw[eqDraw.length-1]; if(Math.abs(p[0]-l[0])+Math.abs(p[1]-l[1])>0.004) eqDraw.push(p); };
+    var up=function(){ document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); var pts=eqDraw; eqDraw=null; if(pts.length<2){ toast('Drag to draw a path'); return; }
+      var d=[0]; for(var i=1;i<pts.length;i++) d.push(d[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); var L=d[d.length-1]||1, j=0;
+      for(var q=0;q<16;q++){ var t=L*q/15; while(j<pts.length-2&&d[j+1]<t) j++; var u=(t-d[j])/Math.max(1e-9,d[j+1]-d[j]); u=Math.max(0,Math.min(1,u));
+        setP('eq_p'+q+'x',+(pts[j][0]+(pts[j+1][0]-pts[j][0])*u).toFixed(4),true,q===0?'begin':q===15?'end':'drag'); setP('eq_p'+q+'y',+(pts[j][1]+(pts[j+1][1]-pts[j][1])*u).toFixed(4),true,q===0?'begin':q===15?'end':'drag'); }
+      if(P.eq_on<.5) toast('Path stored: switch the XY EQ on'); };
+    document.addEventListener('mousemove',mv); document.addEventListener('mouseup',up); });
+}
+function drawEQ(){
+  var cv=window.__eqCv; if(!cv) return;
+  var W=430,H=176,dpr=(window.devicePixelRatio||1)*(stageScale||1), bw=Math.round(W*dpr), bh=Math.round(H*dpr);
+  if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
+  var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H); var on=P.eq_on>.5;
+  var X=function(x){ return x*W; }, Y=function(y){ return (1-y)*H; };
+  c.strokeStyle='rgba(180,108,255,.09)'; c.lineWidth=1;
+  [100,1000,10000].forEach(function(fq){ var x=X(Math.log(fq/40)/Math.log(400)); c.beginPath(); c.moveTo(x+.5,0); c.lineTo(x+.5,H); c.stroke(); });
+  for(var gy=0;gy<=4;gy++){ c.beginPath(); c.moveTo(0,gy*H/4+.5); c.lineTo(W,gy*H/4+.5); c.stroke(); }
+  c.font='600 9px "SF Mono",Menlo,Consolas,monospace'; c.fillStyle='rgba(215,190,255,.5)'; c.textAlign='left';
+  c.fillText('100',X(Math.log(100/40)/Math.log(400))+3,H-6); c.fillText('1k',X(Math.log(1000/40)/Math.log(400))+3,H-6); c.fillText('10k',X(Math.log(10000/40)/Math.log(400))+3,H-6);
+  c.fillText('+18 dB',4,11); c.fillText('0',4,H/2-3); c.fillText('-18',4,H-16);
+  c.globalAlpha=on?1:.4;
+  // the drawn path (or the one being drawn)
+  var pts=[]; if(eqDraw) pts=eqDraw; else for(var q=0;q<16;q++) pts.push([P['eq_p'+q+'x'],P['eq_p'+q+'y']]);
+  if(eqDraw){ c.strokeStyle='#ff5a68'; c.lineWidth=2.6; c.shadowColor='rgba(255,40,60,.95)'; c.shadowBlur=10; } else { c.strokeStyle='rgba(255,120,130,.55)'; c.setLineDash([4,4]); c.lineWidth=1.5; }
+  c.beginPath(); for(var i=0;i<pts.length;i++){ if(i) c.lineTo(X(pts[i][0]),Y(pts[i][1])); else c.moveTo(X(pts[i][0]),Y(pts[i][1])); } c.stroke(); c.setLineDash([]); c.shadowBlur=0;
+  if(!eqDraw){ c.fillStyle='rgba(255,140,150,.8)'; c.beginPath(); c.arc(X(pts[0][0]),Y(pts[0][1]),3,0,Math.PI*2); c.fill(); }
+  // current point (engine) and its EQ curve
+  var ex=(mon&&mon.ex!==undefined)?mon.ex:pts[0][0], ey=(mon&&mon.ey!==undefined)?mon.ey:pts[0][1];
+  var A=Math.pow(10,(ey-0.5)*36/40), Q=0.4*Math.pow(25,P.eq_q), f0=eqFreq(ex);
+  c.beginPath(); for(var px=0;px<=W;px+=3){ var fq=eqFreq(px/W), r=fq/f0, re=1-r*r, nm=Math.hypot(re,r*A/Q), dn=Math.hypot(re,r/(A*Q)), db=20*Math.log10(nm/dn); var py=H/2-db/36*H; if(px) c.lineTo(px,py); else c.moveTo(px,py); }
+  c.strokeStyle='#ff3b4e'; c.lineWidth=2; c.shadowColor='rgba(255,40,60,.9)'; c.shadowBlur=8; c.stroke();
+  c.beginPath(); c.arc(X(ex),Y(ey),6,0,Math.PI*2); c.fillStyle=(mon&&mon.eu)?'#ffd0d4':'rgba(255,170,178,.6)'; c.shadowBlur=(mon&&mon.eu)?16:4; c.fill(); c.shadowBlur=0;
+  c.fillStyle='rgba(215,190,255,.85)'; c.textAlign='right'; c.fillText(fmtHz(f0)+'  '+((ey-.5)*36>=0?'+':'')+((ey-.5)*36).toFixed(1)+' dB',W-8,11);
+  if(!eqDraw){ c.textAlign='center'; c.fillStyle='rgba(215,190,255,.4)'; c.fillText(on?'DRAG TO DRAW A PATH \u00b7 REPLAYED AT EVERY KEY':'OFF \u00b7 DRAG TO DRAW A PATH',W/2,H-18); }
+  c.globalAlpha=1;
+}
+function drawADSR(dt){
+  var cv=window.__adsrCv; if(!cv) return;
+  var W=470,H=176,dpr=(window.devicePixelRatio||1)*(stageScale||1), bw=Math.round(W*dpr), bh=Math.round(H*dpr);
+  if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; }
+  var A=0.002*Math.pow(2,P.adsr_att*11), Dd=0.02*Math.pow(2,P.adsr_dec*8), S=P.adsr_sus, Rr=0.02*Math.pow(2,P.adsr_rel*8.5), on=P.adsr_on>.5;
+  var held=false; for(var hk in heldKeys){ held=true; break; }
+  if(held&&!aUI.held) aUI.st=1; if(!held&&aUI.held) aUI.st=3; aUI.held=held;
+  if(aUI.st===1){ aUI.lv+=dt/A; if(aUI.lv>=1){ aUI.lv=1; aUI.st=2; } } else if(aUI.st===2){ aUI.lv=S+(aUI.lv-S)*Math.exp(-dt*4.6/Dd); } else if(aUI.st===3){ aUI.lv*=Math.exp(-dt*6.9/Rr); if(aUI.lv<1e-3){ aUI.lv=0; aUI.st=0; } }
+  var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  c.strokeStyle='rgba(180,108,255,.08)'; c.lineWidth=1; for(var gx=0;gx<=W;gx+=29){ c.beginPath(); c.moveTo(gx+.5,0); c.lineTo(gx+.5,H); c.stroke(); } for(var gy=14;gy<=H;gy+=27){ c.beginPath(); c.moveTo(0,gy+.5); c.lineTo(W,gy+.5); c.stroke(); }
+  var lg=function(t,mn,mx){ return Math.log(t/mn)/Math.log(mx/mn); };
+  var wA=18+90*lg(A,0.002,4.1), wD=18+90*lg(Dd,0.02,5.1), wS=80, wR=18+110*lg(Rr,0.02,7.2), sc=(W-36)/(wA+wD+wS+wR);
+  wA*=sc; wD*=sc; wS*=sc; wR*=sc;
+  var x0=18, yT=26, yB=H-26, yS=yB-(yB-yT)*S, pts=[];
+  for(var i=0;i<=40;i++){ var u=i/40; pts.push([x0+wA*u, yB-(yB-yT)*u]); }
+  for(i=1;i<=40;i++){ u=i/40; var e=S+(1-S)*Math.exp(-4.6*u); pts.push([x0+wA+wD*u, yB-(yB-yT)*e]); }
+  pts.push([x0+wA+wD+wS, yS]);
+  for(i=1;i<=40;i++){ u=i/40; e=S*Math.exp(-6.9*u); pts.push([x0+wA+wD+wS+wR*u, yB-(yB-yT)*e]); }
+  c.globalAlpha=on?1:.35;
+  c.beginPath(); c.moveTo(x0,yB); for(i=0;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); c.lineTo(pts[pts.length-1][0],yB); c.closePath();
+  var gr=c.createLinearGradient(0,yT,0,yB); gr.addColorStop(0,'rgba(255,40,60,.22)'); gr.addColorStop(1,'rgba(255,40,60,0)'); c.fillStyle=gr; c.fill();
+  c.beginPath(); for(i=0;i<pts.length;i++){ if(i) c.lineTo(pts[i][0],pts[i][1]); else c.moveTo(pts[i][0],pts[i][1]); }
+  c.strokeStyle='#ff3b4e'; c.lineWidth=2; c.shadowColor='rgba(255,40,60,.9)'; c.shadowBlur=8; c.stroke(); c.shadowBlur=0;
+  c.font='600 10px "SF Mono",Menlo,Consolas,monospace'; c.fillStyle='rgba(215,190,255,.85)'; c.textAlign='center';
+  c.fillText('A',x0+wA/2,H-9); c.fillText('D',x0+wA+wD/2,H-9); c.fillText('S',x0+wA+wD+wS/2,H-9); c.fillText('R',x0+wA+wD+wS+wR/2,H-9);
+  c.textAlign='left'; c.fillText(on?'GLOBAL ADSR':'OFF \u00b7 SECTION ENVELOPES',10,15);
+  c.textAlign='right'; c.fillText('LEVEL '+Math.round(aUI.lv*100)+'%',W-10,15);
+  if(on&&aUI.st>0){ // dot on the curve
+    var px, py=yB-(yB-yT)*aUI.lv;
+    if(aUI.st===1) px=x0+wA*aUI.lv; else if(aUI.st===2){ var fr=S>0.999?1:-Math.log(Math.max(1e-3,(aUI.lv-S)/(1-S)))/4.6; px=x0+wA+wD*Math.min(1,Math.max(0,fr)); } else px=x0+wA+wD+wS+wR*Math.min(1,Math.log(Math.max(1e-3,S)/Math.max(1e-3,aUI.lv))/6.9);
+    c.beginPath(); c.arc(px,py,5,0,Math.PI*2); c.fillStyle='#ffd0d4'; c.shadowColor='rgba(255,60,80,1)'; c.shadowBlur=14; c.fill(); c.shadowBlur=0; }
+  c.globalAlpha=1;
+}
+// FX page displays (VFD): tape echo impulse response, reverb decay
+function vfd(cv){ var W=cv.parentNode.clientWidth||600, H=cv.parentNode.clientHeight||250, dpr=(window.devicePixelRatio||1)*(stageScale||1), bw=Math.round(W*dpr), bh=Math.round(H*dpr);
+  if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; } var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  c.strokeStyle='rgba(180,108,255,.08)'; c.lineWidth=1; for(var gx=0;gx<=W;gx+=30){ c.beginPath(); c.moveTo(gx+.5,0); c.lineTo(gx+.5,H); c.stroke(); } for(var gy=20;gy<=H;gy+=30){ c.beginPath(); c.moveTo(0,gy+.5); c.lineTo(W,gy+.5); c.stroke(); }
+  c.font='600 10px "SF Mono",Menlo,Consolas,monospace'; return {c:c,W:W,H:H}; }
+var MODES_H=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,1,1,0],[1,0,0,1],[0,1,0,1],[0,0,1,1],[1,1,0,1],[0,1,1,1],[1,0,1,1],[1,1,1,1],[0,0,0,1]];
+var tapeIR=new Float32Array(3000), tapeR=new Float32Array(3000), tapeKey='';
+function drawTape(){
+  var cv=window.__tapeCv; if(!cv) return; var V=vfd(cv), c=V.c, W=V.W, H=V.H, on=P.tp_on>.5;
+  var ms=Math.round(30*Math.pow(500/30,P.tp_rate)), md=MODES_H[P.tp_mode|0], nh=Math.max(1,md[0]+md[1]+md[2]), g=1.3*P.tp_fb/Math.pow(nh,0.8), eg=1.6*P.tp_echo*P.tp_echo/Math.sqrt(nh);
+  var key=ms+'|'+(P.tp_mode|0)+'|'+P.tp_fb+'|'+P.tp_echo;
+  if(key!==tapeKey){ tapeKey=key; tapeIR.fill(0); tapeR.fill(0); tapeR[0]=1; // 1 ms grid: record = input + feedback of the heads, out = heads
+    for(var t=1;t<3000;t++){ var sum=0; for(var k=0;k<3;k++) if(md[k]){ var d=(k+1)*ms; if(t>=d) sum+=tapeR[t-d]; } tapeR[t]+=g*sum; tapeIR[t]=eg*sum; } }
+  var x0=16, x1=W-16, yB=H-30, yT=30, T=3000, sx=(x1-x0)/T;
+  c.globalAlpha=on?1:.35;
+  if(md[3]&&P.tp_spring>0.01){ var sg=c.createLinearGradient(x0,0,x0+(x1-x0)*0.55,0); sg.addColorStop(0,'rgba(180,108,255,'+(0.12+0.3*P.tp_spring)+')'); sg.addColorStop(1,'rgba(180,108,255,0)');
+    c.fillStyle=sg; c.beginPath(); c.moveTo(x0,yB); for(var q=0;q<=60;q++){ var u=q/60; c.lineTo(x0+(x1-x0)*0.55*u, yB-(yB-yT)*0.55*P.tp_spring*Math.exp(-3*u)*(0.75+0.25*Math.sin(q*1.7))); } c.lineTo(x0+(x1-x0)*0.55,yB); c.closePath(); c.fill(); }
+  c.fillStyle='rgba(215,190,255,.35)'; c.fillRect(x0-1,yT,3,yB-yT); // dry
+  c.strokeStyle='#d7a6ff'; c.lineWidth=3; c.shadowColor='rgba(180,108,255,.9)'; c.shadowBlur=8; c.beginPath();
+  for(t=1;t<T;t++){ var a=Math.abs(tapeIR[t]); if(a>0.004){ var y=yB-(yB-yT)*Math.min(1,a); c.moveTo(x0+t*sx,yB); c.lineTo(x0+t*sx,y); } }
+  c.stroke(); c.shadowBlur=0;
+  c.fillStyle='rgba(215,190,255,.85)'; c.textAlign='left'; c.fillText(on?'TAPE ECHO \u00b7 '+TAPE_MODES[P.tp_mode|0].toUpperCase():'OFF',12,18);
+  c.textAlign='right'; c.fillText('REPEAT '+ms+' MS \u00b7 INTENSITY '+Math.round(P.tp_fb*100)+'%'+(g>=0.98?' \u00b7 SELF-OSC':''),W-12,18);
+  c.textAlign='left'; c.fillStyle='rgba(215,190,255,.55)'; for(var s2=0;s2<=3;s2++) c.fillText(s2+' s',x0+s2*1000*sx+(s2===3?-24:3),H-12);
+  c.globalAlpha=1;
+}
+function drawSky(){
+  var cv=window.__skyCv; if(!cv) return; var V=vfd(cv), c=V.c, W=V.W, H=V.H, on=P.sk_on>.5, fz=P.sk_freeze>.5;
+  var rt=0.2*Math.pow(300,P.sk_decay), pre=500*P.sk_pre*P.sk_pre/1000, span=Math.min(30,Math.max(2,pre+rt*1.15)), m=P.sk_mach|0;
+  var x0=16, x1=W-16, yB=H-30, yT=30, sx=(x1-x0)/span, db=function(d){ return yT+(yB-yT)*Math.min(1,-d/66); };
+  c.globalAlpha=on?1:.35;
+  var pts=[], N=160, i, t, d, wob=P.sk_mdepth;
+  for(i=0;i<=N;i++){ t=span*i/N; if(t<pre){ pts.push([x0+t*sx,yB]); continue; } var u=t-pre;
+    d=fz?-6:-60*u/rt; if(m===6) d+= -18*Math.exp(-u/(0.05*Math.pow(80,P.sk_a)))+0; if(m===5) d+= -14*Math.exp(-u/(0.3+P.sk_b))*1;
+    d+=wob*1.5*Math.sin(i*0.9); pts.push([x0+t*sx,db(Math.min(-4,d-4))]); }
+  var gr=c.createLinearGradient(0,yT,0,yB); gr.addColorStop(0,'rgba(180,108,255,.25)'); gr.addColorStop(1,'rgba(180,108,255,0)');
+  c.fillStyle=gr; c.beginPath(); c.moveTo(x0,yB); for(i=0;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); c.lineTo(x1,yB); c.closePath(); c.fill();
+  c.strokeStyle='#d7a6ff'; c.lineWidth=2; c.shadowColor='rgba(180,108,255,.9)'; c.shadowBlur=8; c.beginPath(); for(i=0;i<pts.length;i++){ if(i) c.lineTo(pts[i][0],pts[i][1]); else c.moveTo(pts[i][0],pts[i][1]); } c.stroke(); c.shadowBlur=0;
+  if((m<=1)&&P.sk_a>0.02){ c.strokeStyle='rgba(244,234,255,.8)'; c.lineWidth=2; c.beginPath(); for(i=0;i<8;i++){ var te=pre+0.004+i*0.006*(0.4+0.8*P.sk_size); var ya=db(-8-i*3-(1-P.sk_a)*20); c.moveTo(x0+te*sx,yB); c.lineTo(x0+te*sx,ya); } c.stroke(); }
+  c.fillStyle='rgba(215,190,255,.85)'; c.textAlign='left'; c.fillText(on?'REVERB \u00b7 '+SKY_MACH[m].toUpperCase()+(fz?' \u00b7 FREEZE':''):'OFF',12,18);
+  c.textAlign='right'; c.fillText((fz?'DECAY \u221e':'RT60 '+(rt<10?rt.toFixed(2):rt.toFixed(1))+' S')+' \u00b7 PRE '+Math.round(pre*1000)+' MS \u00b7 MIX '+Math.round(P.sk_mix*100)+'%',W-12,18);
+  c.textAlign='left'; c.fillStyle='rgba(215,190,255,.55)'; var step=span>12?5:span>5?2:span>2.5?1:0.5; for(t=0;t<=span+1e-6;t+=step) c.fillText((step<1?t.toFixed(1):t)+' s',Math.min(x1-30,x0+t*sx+3),H-12);
+  c.fillText('-60 dB',x1-44,db(-60)-4);
+  c.globalAlpha=1;
+}
+var lph={ph:0,tr:0,vb:0,en:0}, lastT=0, lfoLocal=[0,0,0,0,0,0], monT=0;
 function anim(t){
   fit();
   var dt=lastT?Math.min(0.1,(t-lastT)/1000):0; lastT=t;
-  var phRate=0.05*Math.pow(2,P.ph_speed*6)*(P.ph_fast>.5?3:1), trRate=P.ph_fast>.5?6.6:4.2, vbRate=3+P.g_vib_rate*5;
+  var phRate=0.08*Math.pow(2,P.ph_speed*6)*(P.ph_fast>.5?3:1), trRate=P.ph_fast>.5?6.6:4.2, vbRate=3+P.g_vib_rate*5;
   lph.ph+=dt*phRate*2*Math.PI; lph.tr+=dt*trRate*2*Math.PI; lph.vb+=dt*vbRate*2*Math.PI; lph.en+=dt*0.63*2*Math.PI;
   var sPh=Math.sin(lph.ph), sTr=Math.sin(lph.tr), sVb=Math.sin(lph.vb), sEn=Math.sin(lph.en);
   var M={
@@ -603,15 +979,30 @@ function anim(t){
     vib:{c:P.g_vib_depth,amt:sVb*Math.min(1,P.g_vib_depth+modV)*0.45},
     ens:{c:P.str_ens,amt:sEn*P.str_ens*0.35}
   };
-  for(var id in knobs){ var K=knobs[id]; if(!K.mod) continue; var mm=M[K.mod]; var a0=-135+mm.c*270, a1=a0+mm.amt*270; a1=Math.max(-135,Math.min(135,a1));
+  // per-panel LFOs (phase from the engine, extrapolated between its 30 Hz reports)
+  var now=performance.now(), lfoM={};
+  for(var q=0;q<LFO_PANELS.length;q++){ var pn=LFO_PANELS[q], hz=lfoHz(P[pn+'_lfo_rate']), ph;
+    if(mon.lp&&monT) ph=mon.lp[q]+2*Math.PI*hz*(now-monT)/1000; else { lfoLocal[q]=(lfoLocal[q]+dt*hz*2*Math.PI)%(2*Math.PI); ph=lfoLocal[q]; }
+    var sv_=Math.sin(ph), U=lfoUI[pn]; if(U){ U.led.style.opacity=(0.2+0.8*(0.5+0.5*sv_)).toFixed(2); U.led.style.boxShadow='0 0 '+(3+5*(0.5+0.5*sv_)).toFixed(1)+'px rgba(255,40,55,.9)'; }
+    var d=P[pn+'_lfo_dest']|0; if(d>0&&P[pn+'_lfo_depth']>0) lfoM[LFO_T[pn][d-1]]={c:P[LFO_T[pn][d-1]],amt:sv_*P[pn+'_lfo_depth']*0.5}; }
+  for(var id in knobs){ var K=knobs[id], lm=lfoM[id];
+    if(lm){ // panel LFO: the knob's own ring follows the modulated value
+      var vm=Math.max(0,Math.min(1,lm.c+lm.amt)), am=-135+vm*270; K.valArc.setAttribute('d',arcPath(48,-135,am)); K.rot.style.transform='rotate('+am.toFixed(1)+'deg)'; K.ringMod=true;
+      if(K.modArc.getAttribute('d')) K.modArc.setAttribute('d','');
+      K.modDot.setAttribute('cx',(50+48*Math.sin(am*Math.PI/180)).toFixed(2)); K.modDot.setAttribute('cy',(50-48*Math.cos(am*Math.PI/180)).toFixed(2)); K.modDot.setAttribute('opacity',1);
+      continue; }
+    if(K.ringMod){ K.ringMod=false; K.set(); K.modDot.setAttribute('opacity',0); }
+    var mm=K.mod?M[K.mod]:null;
+    if(!mm){ if(K.modArc.getAttribute('d')){ K.modArc.setAttribute('d',''); K.modDot.setAttribute('opacity',0); } continue; }
+    var a0=-135+mm.c*270, a1=a0+mm.amt*270; a1=Math.max(-135,Math.min(135,a1));
     var active=Math.abs(mm.amt)>0.002||K.mod==='phaser';
-    K.modArc.setAttribute('d',active?arcPath(46,a0,a1):''); K.modArc.setAttribute('stroke',K.col);
-    var r=46, ar=a1*Math.PI/180; K.modDot.setAttribute('cx',(50+r*Math.sin(ar)).toFixed(2)); K.modDot.setAttribute('cy',(50-r*Math.cos(ar)).toFixed(2)); K.modDot.setAttribute('opacity',active?1:0); }
+    K.modArc.setAttribute('d',active?arcPath(48,a0,a1):'');
+    var r=48, ar=a1*Math.PI/180; K.modDot.setAttribute('cx',(50+r*Math.sin(ar)).toFixed(2)); K.modDot.setAttribute('cy',(50-r*Math.cos(ar)).toFixed(2)); K.modDot.setAttribute('opacity',active?1:0); }
   // phaser sweep LEDs
-  var L=window.__sweepLeds; if(L){ var pos=(sPh*0.5+0.5)*9; for(var i=0;i<L.length;i++){ var d=Math.abs(i-pos); var b=Math.max(0,1-d/1.6); L[i].style.background=b>0.05?'rgba(47,179,160,'+(0.25+0.75*b).toFixed(2)+')':'#123b35'; L[i].style.boxShadow=b>0.4?'0 0 6px rgba(47,179,160,.8)':'none'; } }
+  var L=window.__sweepLeds; if(L){ var pos=(sPh*0.5+0.5)*9; for(var i=0;i<L.length;i++){ var d=Math.abs(i-pos); var b=Math.max(0,1-d/1.6); L[i].style.background=b>0.05?'radial-gradient(circle at 40% 35%,#fff,rgba(255,74,85,'+(0.35+0.65*b).toFixed(2)+') 40%,rgba(176,16,30,'+(0.3+0.7*b).toFixed(2)+'))':''; L[i].style.boxShadow=b>0.35?'0 0 '+(4+6*b).toFixed(1)+'px rgba(255,40,55,.85)':''; } }
+  drawADSR(dt); drawEQ(); if(document.body.className.indexOf('fx')>=0){ drawTape(); drawSky(); }
   // meter + midi
-  var pk=mon.pk||0; mon.pk*=0.85; var db=20*Math.log(pk+1e-6)/Math.LN10; var w=Math.max(0,Math.min(1,(db+48)/48)); $('meterI').style.width=(w*96)+'px';
-  $('midiLed').className=(performance.now()-midiT<120)?'act':'';
+  VU.frame();
   requestAnimationFrame(anim);
 }
 requestAnimationFrame(anim);
@@ -624,21 +1015,30 @@ $('startOv').addEventListener('mousedown',function(){ firstGesture(); });
 document.addEventListener('keydown',function(){ if(!dialogOpen()) firstGesture(); },true);
 $('audioBtn').addEventListener('click',function(){ toggleAudio(); });
 if(PLUGIN){
-  hideStart(); $('audioBtn').style.display='none'; $('expP').style.display='none';
+  hideStart(); $('audioBtn').style.display='none'; $('expP').style.display='none'; $('impP').style.display='none';
   var be=window.__JUCE__.backend;
-  var applyVals=function(vals){ if(!vals) return; for(var k in vals) if(DEF.hasOwnProperty(k)) P[k]=+vals[k]; for(var c in ctrls) ctrls[c].set(); };
-  be.addEventListener('state',function(s){ try{ if(typeof s==='string') s=JSON.parse(s); applyVals(s.values);
+  var applyVals=function(vals){ if(!vals) return; for(var k in vals) if(DEF.hasOwnProperty(k)) P[k]=+vals[k]; for(var c in ctrls) ctrls[c].set(); drawInfo(); };
+  // plug-in window size (fixed scales, chosen from a menu: no free resizing, stays sharp)
+  var uiSc=1, uiMax=2; $('sizeBtn').style.display=''; $('stage').appendChild($('sizeMenu'));
+  var sizeLbl=function(){ $('sizeBtn').textContent='Size '+Math.round(uiSc*100)+'%'; };
+  $('sizeBtn').addEventListener('click',function(e){ e.stopPropagation(); var m=$('sizeMenu'); if(m.style.display==='block'){ m.style.display='none'; return; }
+    m.innerHTML=''; [0.75,1,1.25,1.5,1.75,2].forEach(function(sc){ var it=el('div','it'+(Math.abs(sc-uiSc)<0.01?' sel':'')+(sc>uiMax+0.001?' dis':''),m); it.textContent=Math.round(sc*100)+'%'+(sc>uiMax+0.001?'  (screen too small)':'');
+      if(sc<=uiMax+0.001) it.addEventListener('click',function(){ uiSc=sc; sizeLbl(); m.style.display='none'; emit({type:'size',scale:sc}); }); });
+    var b=$('sizeBtn').getBoundingClientRect(), st=$('stage').getBoundingClientRect(), k=stageScale||1;
+    m.style.left=((b.left-st.left)/k)+'px'; m.style.top=((b.bottom-st.top)/k+4)+'px'; m.style.display='block'; });
+  document.addEventListener('click',function(){ $('sizeMenu').style.display='none'; });
+  be.addEventListener('state',function(s){ try{ if(typeof s==='string') s=JSON.parse(s); applyVals(s.values); if(s.scale){ uiSc=+s.scale; uiMax=+(s.maxScale||2); sizeLbl(); }
       var nm=String(s.presetName||'Init'); dirty=/ \*$/.test(nm); nm=nm.replace(/ \*$/,''); cur.name=nm; cur.bank='F'; cur.idx=0;
       FACTORY.forEach(function(f,i){ if(f.name===nm) cur.idx=i; }); restored=true; drawPName(); }catch(e){ window.onerror(String(e)); } });
   be.addEventListener('params',function(v){ try{ if(typeof v==='string') v=JSON.parse(v); applyVals(v); }catch(e){} });
   be.addEventListener('presetList',function(l){ try{ if(typeof l==='string') l=JSON.parse(l); var out=[]; (l.presets||[]).forEach(function(x){ try{ var d=JSON.parse(x.data); out.push({name:x.name,p:d.p||d}); }catch(e){} }); userP=out; }catch(e){} });
-  be.addEventListener('mod',function(m){ try{ if(typeof m==='string') m=JSON.parse(m); mon.pk=Math.max(mon.pk||0,m.pk||0); }catch(e){} });
+  be.addEventListener('mod',function(m){ try{ if(typeof m==='string') m=JSON.parse(m); mon=m; monT=performance.now(); }catch(e){} });
   emit({type:'hello'}); // native replies with 'state' then 'presetList'
 } else {
   dbOpen(function(){ userList(function(){}); });
-  $('impP').style.display='none';
 }
-drawPName();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ VU.reset(); });
+drawPName(); drawNote();
 })();
 </script>
 </body>

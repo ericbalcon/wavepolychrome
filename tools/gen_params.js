@@ -8,7 +8,10 @@ const t = fs.readFileSync(path.join(root, 'Resources/ui/src/template.html'), 'ut
 const m = t.match(/var PDEF=\[([\s\S]*?)\n\];/);
 if (!m) throw new Error('PDEF not found');
 const PDEF = eval('[' + m[1] + ']');
-const SECT = { perc: 'Perc', str: 'Strings', ens: 'Ensemble', cho: 'Chorus', ph: 'Phaser', g: '' };
+const lt = t.match(/var LFO_T=(\{[\s\S]*?\});/); if (!lt) throw new Error('LFO_T not found');
+const LFO_T = eval('(' + lt[1] + ')');
+const LBL = {}; PDEF.forEach(d => { LBL[d[0]] = d[3] || d[0]; });
+const SECT = { perc: 'Perc', str: 'Strings', ens: 'Ensemble', cho: 'Chorus', ph: 'Phaser', g: '', adsr: 'ADSR', tp: 'Tape', sk: 'Reverb', eq: 'XY EQ' };
 const NAMES = {
   perc_on: 'Perc On', perc_preset: 'Perc Voice', perc_sus: 'Perc Sustain', perc_phase: 'Perc to Phaser', perc_mod: 'Perc Modulation',
   str_on: 'Strings On', str_16: "Strings 16'", str_8: "Strings 8'", str_4: "Strings 4'", str_phase: 'Strings to Phaser',
@@ -16,10 +19,12 @@ const NAMES = {
   cho_on: 'Chorus On', cho_preset: 'Chorus Voice', cho_16: "Chorus 16'", cho_8: "Chorus 8'", cho_4: "Chorus 4'", cho_double: 'Chorus Double',
   ph_fast: 'Phaser Fast', g_double: 'Double Octave', g_touch: 'Touch', g_noise_perc: 'Noise to Perc', g_noise_ens: 'Noise to Ensemble',
   g_noise_ph: 'Noise to Phaser', g_tune: 'Master Tune', g_vol: 'Master Volume', g_sens: 'Touch Sensitivity', g_after: 'Aftertouch',
-  g_vib_rate: 'Vibrato Rate', g_vib_depth: 'Vibrato Depth'
+  g_vib_rate: 'Vibrato Rate', g_vib_depth: 'Vibrato Depth',
+  adsr_on: 'ADSR On', tp_on: 'Tape Echo On', tp_mode: 'Tape Mode', tp_type: 'Tape Delay Type', sk_on: 'Reverb On', sk_mach: 'Reverb Machine', sk_freeze: 'Reverb Freeze', eq_on: 'XY EQ On', eq_loop: 'XY EQ Loop'
 };
-const CHOICES = { perc_preset: 'Piano|Harpsichord|Honky Tonk|Clavichord|Electric Guitar|Classic Guitar|Free',
+const CHOICES = { tp_mode: "1 Head 1|2 Head 2|3 Head 3|4 Heads 2+3|5 Head 1 + Spring|6 Head 2 + Spring|7 Head 3 + Spring|8 Heads 1+2 + Spring|9 Heads 2+3 + Spring|10 Heads 1+3 + Spring|11 Heads 1+2+3 + Spring|12 Spring Only", tp_type: "L / R|Ping-Pong|M / S", sk_mach: "Room|Hall|Plate|Halo|Nebula|Blossom|Tide|Echoes", perc_preset: 'Piano|Harpsichord|Honky Tonk|Clavichord|Electric Guitar|Classic Guitar|Free',
   ens_preset: 'Brass|Reed|Accordion', cho_preset: 'Chorus I|Chorus II|Chorus III|Free' };
+for (const pn in LFO_T) CHOICES[pn + '_lfo_dest'] = ['None'].concat(LFO_T[pn].map(id => LBL[id])).join('|');
 let enumL = [], rows = [];
 for (const d of PDEF) {
   const [id, def, kind, label] = d;
